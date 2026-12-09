@@ -206,22 +206,94 @@ a.av#hav{width:38px;height:38px;border:2px solid var(--accent);flex:none}
 .cdu b{display:block;font-size:clamp(22px,5vw,30px);line-height:1.25;background:linear-gradient(180deg,#fff3bf,#e3a824);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px #e0a52666)}
 .cdu small{font-size:13px;color:#cfe8da}
 .cdn{grid-column:1/-1;padding:14px 8px;border-radius:12px;font-weight:600;color:#f6d365;background:#e0a5261a;border:1px dashed #e0a52666}
-#paths .card,#rvh .card,#rva .card,#tview .card{position:relative;overflow:hidden;color:#fff;border:1px solid transparent;background:radial-gradient(120% 140% at 0% 0%,#1d5f42 0%,#0d2b20 55%,#06140e 100%);box-shadow:0 10px 26px #0008,0 0 18px #e0a5261a;transition:.25s}
-#paths .card:hover,#rvh .card:hover,#rva .card:hover,#tview .card:hover{border-color:transparent;box-shadow:0 14px 34px #000a,0 0 28px #e0a52640}
-#paths .card::before,#rvh .card::before,#rva .card::before,#tview .card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#f6d365,#a8730d 40%,#f6d365 70%,#8a5e0b);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
-#paths .card::after,#rvh .card::after,#rva .card::after,#tview .card::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff1c,transparent);transform:skewX(-20deg);animation:cds 8s ease-in-out infinite;pointer-events:none}
-#paths .card:nth-child(even)::after,#rvh .card:nth-child(even)::after,#rva .card:nth-child(even)::after,#tview .card:nth-child(even)::after{animation-delay:2s}
-@media (prefers-reduced-motion:reduce){#paths .card::after,#rvh .card::after,#rva .card::after,#tview .card::after{animation:none;display:none}}
-#paths .card h3,#rvh .card h3,#rva .card h3,#tview .card h3{color:#f6d365}
-#paths .card p,#rvh .card p,#rva .card p,#tview .card p{color:#cfe8da}
-#paths .card small,#rvh .card small,#rva .card small,#tview .card small{color:#b9d6c6}
-#paths .card .rv small,#rvh .card .rv small,#rva .card .rv small,#tview .card .rv small{color:#b9d6c6}
-#paths .card a.l,#rvh .card a.l,#rva .card a.l,#tview .card a.l{color:#f6d365}
-#paths .card .ic,#rvh .card .ic,#rva .card .ic,#tview .card .ic{background:#e0a5262b;border:1px solid #e0a52655}
-#paths .card .rv b,#rvh .card .rv b,#rva .card .rv b,#tview .card .rv b{color:#fff}
+#paths .card,#rvh .card,#rva .card,#tview .card,#batches .card,#dview .card,#aview .card,#v-dakhil-27 .card,#v-dakhil-28 .card,#v-alim-27 .card,#v-alim-28 .card,#sview .card,#v-dakhil-notes .card,#v-alim-notes .card,#v-dakhil-marks .card,#v-alim-marks .card,#v-alim-syllabus .card,#v-bangla-1-notes .card,#v-premium .card{position:relative;overflow:hidden;color:#fff;border:1px solid transparent;background:radial-gradient(120% 140% at 0% 0%,#1d5f42 0%,#0d2b20 55%,#06140e 100%);box-shadow:0 10px 26px #0008,0 0 18px #e0a5261a;transition:.25s}
+#paths .card:hover,#rvh .card:hover,#rva .card:hover,#tview .card:hover,#batches .card:hover,#dview .card:hover,#aview .card:hover,#v-dakhil-27 .card:hover,#v-dakhil-28 .card:hover,#v-alim-27 .card:hover,#v-alim-28 .card:hover,#sview .card:hover,#v-dakhil-notes .card:hover,#v-alim-notes .card:hover,#v-dakhil-marks .card:hover,#v-alim-marks .card:hover,#v-alim-syllabus .card:hover,#v-bangla-1-notes .card:hover,#v-premium .card:hover{border-color:transparent;box-shadow:0 14px 34px #000a,0 0 28px #e0a52640}
+#paths .card::before,#rvh .card::before,#rva .card::before,#tview .card::before,#batches .card::before,#dview .card::before,#aview .card::before,#v-dakhil-27 .card::before,#v-dakhil-28 .card::before,#v-alim-27 .card::before,#v-alim-28 .card::before,#sview .card::before,#v-dakhil-notes .card::before,#v-alim-notes .card::before,#v-dakhil-marks .card::before,#v-alim-marks .card::before,#v-alim-syllabus .card::before,#v-bangla-1-notes .card::before,#v-premium .card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#f6d365,#a8730d 40%,#f6d365 70%,#8a5e0b);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+#paths .card::after,#rvh .card::after,#rva .card::after,#tview .card::after,#batches .card::after,#dview .card::after,#aview .card::after,#v-dakhil-27 .card::after,#v-dakhil-28 .card::after,#v-alim-27 .card::after,#v-alim-28 .card::after,#sview .card::after,#v-dakhil-notes .card::after,#v-alim-notes .card::after,#v-dakhil-marks .card::after,#v-alim-marks .card::after,#v-alim-syllabus .card::after,#v-bangla-1-notes .card::after,#v-premium .card::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff1c,transparent);transform:skewX(-20deg);animation:cds 8s ease-in-out infinite;pointer-events:none}
+#paths .card:nth-child(even)::after,#rvh .card:nth-child(even)::after,#rva .card:nth-child(even)::after,#tview .card:nth-child(even)::after,#batches .card:nth-child(even)::after,#dview .card:nth-child(even)::after,#aview .card:nth-child(even)::after,#v-dakhil-27 .card:nth-child(even)::after,#v-dakhil-28 .card:nth-child(even)::after,#v-alim-27 .card:nth-child(even)::after,#v-alim-28 .card:nth-child(even)::after,#sview .card:nth-child(even)::after,#v-dakhil-notes .card:nth-child(even)::after,#v-alim-notes .card:nth-child(even)::after,#v-dakhil-marks .card:nth-child(even)::after,#v-alim-marks .card:nth-child(even)::after,#v-alim-syllabus .card:nth-child(even)::after,#v-bangla-1-notes .card:nth-child(even)::after,#v-premium .card:nth-child(even)::after{animation-delay:2s}
+@media (prefers-reduced-motion:reduce){#paths .card::after,#rvh .card::after,#rva .card::after,#tview .card::after,#batches .card::after,#dview .card::after,#aview .card::after,#v-dakhil-27 .card::after,#v-dakhil-28 .card::after,#v-alim-27 .card::after,#v-alim-28 .card::after,#sview .card::after,#v-dakhil-notes .card::after,#v-alim-notes .card::after,#v-dakhil-marks .card::after,#v-alim-marks .card::after,#v-alim-syllabus .card::after,#v-bangla-1-notes .card::after,#v-premium .card::after{animation:none;display:none}}
+#paths .card h3,#rvh .card h3,#rva .card h3,#tview .card h3,#batches .card h3,#dview .card h3,#aview .card h3,#v-dakhil-27 .card h3,#v-dakhil-28 .card h3,#v-alim-27 .card h3,#v-alim-28 .card h3,#sview .card h3,#v-dakhil-notes .card h3,#v-alim-notes .card h3,#v-dakhil-marks .card h3,#v-alim-marks .card h3,#v-alim-syllabus .card h3,#v-bangla-1-notes .card h3,#v-premium .card h3{color:#f6d365}
+#paths .card p,#rvh .card p,#rva .card p,#tview .card p,#batches .card p,#dview .card p,#aview .card p,#v-dakhil-27 .card p,#v-dakhil-28 .card p,#v-alim-27 .card p,#v-alim-28 .card p,#sview .card p,#v-dakhil-notes .card p,#v-alim-notes .card p,#v-dakhil-marks .card p,#v-alim-marks .card p,#v-alim-syllabus .card p,#v-bangla-1-notes .card p,#v-premium .card p{color:#cfe8da}
+#paths .card small,#rvh .card small,#rva .card small,#tview .card small,#batches .card small,#dview .card small,#aview .card small,#v-dakhil-27 .card small,#v-dakhil-28 .card small,#v-alim-27 .card small,#v-alim-28 .card small,#sview .card small,#v-dakhil-notes .card small,#v-alim-notes .card small,#v-dakhil-marks .card small,#v-alim-marks .card small,#v-alim-syllabus .card small,#v-bangla-1-notes .card small,#v-premium .card small{color:#b9d6c6}
+#paths .card .rv small,#rvh .card .rv small,#rva .card .rv small,#tview .card .rv small,#batches .card .rv small,#dview .card .rv small,#aview .card .rv small,#v-dakhil-27 .card .rv small,#v-dakhil-28 .card .rv small,#v-alim-27 .card .rv small,#v-alim-28 .card .rv small,#sview .card .rv small,#v-dakhil-notes .card .rv small,#v-alim-notes .card .rv small,#v-dakhil-marks .card .rv small,#v-alim-marks .card .rv small,#v-alim-syllabus .card .rv small,#v-bangla-1-notes .card .rv small,#v-premium .card .rv small{color:#b9d6c6}
+#paths .card a.l,#rvh .card a.l,#rva .card a.l,#tview .card a.l,#batches .card a.l,#dview .card a.l,#aview .card a.l,#v-dakhil-27 .card a.l,#v-dakhil-28 .card a.l,#v-alim-27 .card a.l,#v-alim-28 .card a.l,#sview .card a.l,#v-dakhil-notes .card a.l,#v-alim-notes .card a.l,#v-dakhil-marks .card a.l,#v-alim-marks .card a.l,#v-alim-syllabus .card a.l,#v-bangla-1-notes .card a.l,#v-premium .card a.l{color:#f6d365}
+#paths .card .ic,#rvh .card .ic,#rva .card .ic,#tview .card .ic,#batches .card .ic,#dview .card .ic,#aview .card .ic,#v-dakhil-27 .card .ic,#v-dakhil-28 .card .ic,#v-alim-27 .card .ic,#v-alim-28 .card .ic,#sview .card .ic,#v-dakhil-notes .card .ic,#v-alim-notes .card .ic,#v-dakhil-marks .card .ic,#v-alim-marks .card .ic,#v-alim-syllabus .card .ic,#v-bangla-1-notes .card .ic,#v-premium .card .ic{background:#e0a5262b;border:1px solid #e0a52655}
+#paths .card .rv b,#rvh .card .rv b,#rva .card .rv b,#tview .card .rv b,#batches .card .rv b,#dview .card .rv b,#aview .card .rv b,#v-dakhil-27 .card .rv b,#v-dakhil-28 .card .rv b,#v-alim-27 .card .rv b,#v-alim-28 .card .rv b,#sview .card .rv b,#v-dakhil-notes .card .rv b,#v-alim-notes .card .rv b,#v-dakhil-marks .card .rv b,#v-alim-marks .card .rv b,#v-alim-syllabus .card .rv b,#v-bangla-1-notes .card .rv b,#v-premium .card .rv b{color:#fff}
 .tc small{color:#f6d365!important}
 #rvh .card p,#rva .card p{color:#e9f4ee!important}
 #rva .rvdel{background:#ffffff10!important;color:#ff9a8a!important;border-color:#ff9a8a!important}
+.fbb{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:#1877f2;display:grid;place-items:center;box-shadow:0 6px 18px #0004;z-index:30}
+.fbb svg{width:30px;height:30px;fill:#fff}
+
+#sview .sg li,#yview .sg li,#v-dakhil-notes .sg li,#v-alim-notes .sg li,#v-dakhil-marks .sg li,#v-alim-marks .sg li,#v-alim-syllabus .sg li,#sview .sg .pl,#yview .sg .pl,#v-dakhil-notes .sg .pl,#v-alim-notes .sg .pl,#v-dakhil-marks .sg .pl,#v-alim-marks .sg .pl,#v-alim-syllabus .sg .pl,#sview .sg details,#yview .sg details,#v-dakhil-notes .sg details,#v-alim-notes .sg details,#v-dakhil-marks .sg details,#v-alim-marks .sg details,#v-alim-syllabus .sg details{position:relative;overflow:hidden;color:#fff;border:1px solid #e0a52655;background:radial-gradient(120% 160% at 0% 0%,#1d5f42 0%,#0d2b20 55%,#06140e 100%);box-shadow:0 6px 16px #0006,0 0 12px #e0a5261a}
+#sview .sg summary,#yview .sg summary,#v-dakhil-notes .sg summary,#v-alim-notes .sg summary,#v-dakhil-marks .sg summary,#v-alim-marks .sg summary,#v-alim-syllabus .sg summary{position:relative;overflow:hidden}
+#sview .sg li::after,#yview .sg li::after,#v-dakhil-notes .sg li::after,#v-alim-notes .sg li::after,#v-dakhil-marks .sg li::after,#v-alim-marks .sg li::after,#v-alim-syllabus .sg li::after,#sview .sg .pl::after,#yview .sg .pl::after,#v-dakhil-notes .sg .pl::after,#v-alim-notes .sg .pl::after,#v-dakhil-marks .sg .pl::after,#v-alim-marks .sg .pl::after,#v-alim-syllabus .sg .pl::after,#sview .sg summary::before,#yview .sg summary::before,#v-dakhil-notes .sg summary::before,#v-alim-notes .sg summary::before,#v-dakhil-marks .sg summary::before,#v-alim-marks .sg summary::before,#v-alim-syllabus .sg summary::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff1c,transparent);transform:skewX(-20deg);animation:cds 8s ease-in-out infinite;pointer-events:none}
+#sview .sg li:nth-child(even)::after,#yview .sg li:nth-child(even)::after,#v-dakhil-notes .sg li:nth-child(even)::after,#v-alim-notes .sg li:nth-child(even)::after,#v-dakhil-marks .sg li:nth-child(even)::after,#v-alim-marks .sg li:nth-child(even)::after,#v-alim-syllabus .sg li:nth-child(even)::after,#sview .sg .pl:nth-child(even)::after,#yview .sg .pl:nth-child(even)::after,#v-dakhil-notes .sg .pl:nth-child(even)::after,#v-alim-notes .sg .pl:nth-child(even)::after,#v-dakhil-marks .sg .pl:nth-child(even)::after,#v-alim-marks .sg .pl:nth-child(even)::after,#v-alim-syllabus .sg .pl:nth-child(even)::after,#sview .sg details:nth-of-type(even) summary::before,#yview .sg details:nth-of-type(even) summary::before,#v-dakhil-notes .sg details:nth-of-type(even) summary::before,#v-alim-notes .sg details:nth-of-type(even) summary::before,#v-dakhil-marks .sg details:nth-of-type(even) summary::before,#v-alim-marks .sg details:nth-of-type(even) summary::before,#v-alim-syllabus .sg details:nth-of-type(even) summary::before{animation-delay:2s}
+@media (prefers-reduced-motion:reduce){#sview .sg li::after,#yview .sg li::after,#v-dakhil-notes .sg li::after,#v-alim-notes .sg li::after,#v-dakhil-marks .sg li::after,#v-alim-marks .sg li::after,#v-alim-syllabus .sg li::after,#sview .sg .pl::after,#yview .sg .pl::after,#v-dakhil-notes .sg .pl::after,#v-alim-notes .sg .pl::after,#v-dakhil-marks .sg .pl::after,#v-alim-marks .sg .pl::after,#v-alim-syllabus .sg .pl::after,#sview .sg summary::before,#yview .sg summary::before,#v-dakhil-notes .sg summary::before,#v-alim-notes .sg summary::before,#v-dakhil-marks .sg summary::before,#v-alim-marks .sg summary::before,#v-alim-syllabus .sg summary::before{animation:none;display:none}}
+#sview .sg li a.sl,#yview .sg li a.sl,#v-dakhil-notes .sg li a.sl,#v-alim-notes .sg li a.sl,#v-dakhil-marks .sg li a.sl,#v-alim-marks .sg li a.sl,#v-alim-syllabus .sg li a.sl{color:#f6d365}
+#sview .sg summary::after,#yview .sg summary::after,#v-dakhil-notes .sg summary::after,#v-alim-notes .sg summary::after,#v-dakhil-marks .sg summary::after,#v-alim-marks .sg summary::after,#v-alim-syllabus .sg summary::after{color:#f6d365}
+#sview .sg details p,#yview .sg details p,#v-dakhil-notes .sg details p,#v-alim-notes .sg details p,#v-dakhil-marks .sg details p,#v-alim-marks .sg details p,#v-alim-syllabus .sg details p{color:#cfe8da}
+a.back:not(.backb){display:none}
+.backb{display:block;text-align:center;margin:26px auto 0;max-width:760px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+
+#v-premium .pc .bd{top:10px}
+#v-premium .pc{padding-top:44px}
+#v-premium .pr{color:#f6d365}
+#v-premium .pr s{color:#b9d6c6}
+#v-premium .pc li::before{color:#f6d365}
+#v-premium .st{position:relative;overflow:hidden;color:#fff;border:1px solid #e0a52655;border-radius:14px;padding:14px 16px;background:radial-gradient(120% 160% at 0% 0%,#1d5f42 0%,#0d2b20 55%,#06140e 100%);box-shadow:0 6px 16px #0006,0 0 12px #e0a5261a}
+#v-premium .st::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff1c,transparent);transform:skewX(-20deg);animation:cds 8s ease-in-out infinite;pointer-events:none}
+#v-premium .st:nth-child(even)::after{animation-delay:2s}
+@media (prefers-reduced-motion:reduce){#v-premium .st::after{animation:none;display:none}}
+#v-premium .st h3{color:#f6d365}
+#v-premium .st p{color:#cfe8da!important}
+
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spinb{to{--a:360deg}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(.7)}60%{transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+@keyframes glowp{0%,100%{box-shadow:0 0 0 0 #e8a31788}50%{box-shadow:0 0 0 9px #e8a31700}}
+@keyframes glowb{0%,100%{box-shadow:0 0 0 0 #2fb57755}50%{box-shadow:0 0 20px 4px #2fb577aa}}
+@keyframes goldflow{to{background-position:200% 0}}
+@keyframes hueflow{from{background-position:0 50%}to{background-position:100% 50%}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(30deg)}}
+#v-premium .phd{position:relative;overflow:hidden;background:linear-gradient(120deg,#0a5a37,#0f7a4a,#c98a0a,#0f7a4a,#0a5a37);background-size:260% 100%;animation:riseIn .7s ease backwards,hueflow 9s ease-in-out infinite alternate}
+#v-premium .phd::before,#v-premium .phd::after{content:"✦";position:absolute;color:#ffe9a8;pointer-events:none}
+#v-premium .phd::before{top:16px;left:9%;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+#v-premium .phd::after{bottom:18px;right:11%;font-size:30px;animation:twinkle 3.1s .8s ease-in-out infinite}
+#v-premium .crown{display:inline-block;animation:floaty 3s ease-in-out infinite;filter:drop-shadow(0 6px 14px #e8a317aa)}
+#v-premium .card::before{background:conic-gradient(from var(--a),#f6d365,#8a5e0b,#fff3bf,#a8730d,#f6d365);animation:spinb 5s linear infinite}
+#v-premium .pc{animation:riseIn .8s cubic-bezier(.2,.8,.2,1) backwards}
+#v-premium .pc:nth-child(2){animation-delay:.18s}
+#v-premium .pc .bd{animation:glowp 2s ease-in-out infinite,popIn .6s .5s backwards}
+#v-premium .pr{background:linear-gradient(90deg,#f6d365,#fff3bf,#e3a824,#f6d365);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldflow 3s linear infinite,popIn .7s .35s backwards}
+#v-premium .pr s{-webkit-text-fill-color:#b9d6c6;color:#b9d6c6}
+#v-premium .pc li{animation:slideIn .5s ease backwards}
+#v-premium .pc li:nth-child(1){animation-delay:.5s}
+#v-premium .pc li:nth-child(2){animation-delay:.6s}
+#v-premium .pc li:nth-child(3){animation-delay:.7s}
+#v-premium .pc li:nth-child(4){animation-delay:.8s}
+#v-premium .pc li:nth-child(5){animation-delay:.9s}
+#v-premium .pc .btn{position:relative;overflow:hidden;animation:glowb 2.2s ease-in-out infinite}
+#v-premium .pc .btn::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);animation:cds 3.2s ease-in-out infinite;pointer-events:none}
+#v-premium .st{animation:riseIn .7s ease backwards}
+#v-premium .st:nth-child(2){animation-delay:.15s}
+#v-premium .st:nth-child(3){animation-delay:.3s}
+#v-premium .st b{animation:glowp 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#v-premium *,#v-premium *::before,#v-premium *::after{animation:none!important}}
+
+.tm .head{margin-bottom:18px}
+.tmw{overflow:hidden;padding:8px 0 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tmt{display:flex;gap:16px;width:max-content;animation:tmq var(--d,40s) linear infinite}
+.tmw:hover .tmt,.tmw:active .tmt{animation-play-state:paused}
+@keyframes tmq{to{transform:translateX(-50%)}}
+.tmi{flex:none;width:190px;text-align:center;padding:16px 12px 14px;border-radius:18px;color:#fff;border:1px solid #e0a52655;background:radial-gradient(120% 160% at 0% 0%,#1d5f42 0%,#0d2b20 55%,#06140e 100%);box-shadow:0 8px 20px #0007,0 0 14px #e0a5261a}
+.tmi .tp{width:96px;height:96px;margin:0 auto 10px;font-size:40px}
+.tmi b{display:block;color:#f6d365;font-size:16px;line-height:1.35}
+.tmi small{color:#b9d6c6;font-size:13px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.tmt{animation:none}.tmw{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -276,6 +348,7 @@ a.av#hav{width:38px;height:38px;border:2px solid var(--accent);flex:none}
 <div class="grid g3" id="rvh"></div>
 <div style="text-align:center;margin-top:22px"><a class="btn o" href="#reviews">আরও দেখুন →</a> <a class="btn" href="#reviews">⭐ রিভিউ দিন</a></div>
 </div></div></section>
+<section class="tm"><div class="wrap"><div class="head"><h2>আমাদের শিক্ষকবৃন্দ</h2><p>অভিজ্ঞ ও যোগ্য শিক্ষকগণ</p></div></div><div class="tmw"><div class="tmt" id="tmt"></div></div></section>
 </main>
 <div id="tview"><div class="wrap" style="padding-top:30px;padding-bottom:20px">
 <a class="back" href="#">← হোমে ফিরুন</a>
@@ -364,6 +437,7 @@ a.av#hav{width:38px;height:38px;border:2px solid var(--accent);flex:none}
 </div>
 <div class="copy">© 2026 Bangladesh Online Madrasah. সর্বস্বত্ব সংরক্ষিত।</div>
 </div></footer>
+<a class="fbb" href="https://www.facebook.com/profile.php?id=61584647491055" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.5-3.2h-3.2V8.7c0-.9.3-1.6 1.7-1.6h1.6V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.6H7.5V14h2.9v8h3.1z"/></svg></a>
 <a class="wa" href="https://wa.me/8801334443300" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
@@ -550,7 +624,32 @@ function startReviews(){
  renderRv();
 }
 if(db)startReviews();
+try{const nt=(performance.getEntriesByType('navigation')[0]||{}).type;if(nt==='navigate'&&['#batches','#paths'].includes(location.hash)){history.replaceState(history.state,'',location.pathname+location.search);scrollTo(0,0)}}catch(_){}
 addEventListener('hashchange',route);route();
+/* শিক্ষকদের চলমান সারি (শিক্ষকবৃন্দ পেজের কার্ড থেকে নিজে তৈরি হয়) */
+(function(){const tr=document.getElementById('tmt');if(!tr)return;
+const cs=[...document.querySelectorAll('#tview .card.tc')];
+if(!cs.length){tr.closest('section').style.display='none';return}
+const mk=c=>{const a=document.createElement('a');a.className='tmi';a.href='#teachers';const im=c.querySelector('img');
+a.innerHTML='<div class="tp">'+(im?'<img alt="" src="'+im.src+'">':'👤')+'</div><b></b><small></small>';
+a.querySelector('b').textContent=c.querySelector('h3').textContent;a.querySelector('small').textContent=(c.querySelector('small')||{}).textContent||'';return a};
+function build(){const box=tr.parentElement;if(!box.offsetWidth)return;
+tr.style.animation='none';tr.innerHTML='';cs.forEach(c=>tr.appendChild(mk(c)));
+const bw=tr.scrollWidth||1,reps=Math.max(1,Math.ceil(box.offsetWidth/bw)),run=[];
+for(let r=0;r<reps;r++)cs.forEach(c=>run.push(mk(c)));
+tr.innerHTML='';run.forEach(x=>tr.appendChild(x));run.forEach(x=>tr.appendChild(x.cloneNode(true)));
+tr.style.setProperty('--d',Math.max(14,tr.scrollWidth/2/50)+'s');void tr.offsetWidth;tr.style.animation=''}
+build();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(build,250)});
+addEventListener('hashchange',()=>setTimeout(build,80))})();
+
+/* পেছনে ফেরা: মোবাইলের ব্যাক বাটনই সব পেজে এক ধাপ পেছনে নেয় */
+(function(){try{let cur=0;const st=()=>history.state&&typeof history.state.i==='number'?history.state.i:null;
+if(st()===null)history.replaceState({i:0},'');cur=st()||0;
+addEventListener('hashchange',()=>{if(st()===null)history.replaceState({i:cur+1},'');cur=st()||0});
+addEventListener('popstate',()=>{cur=st()||0});
+if(cur===0&&location.hash.length>1){const v=[...document.querySelectorAll('a.back')].find(a=>a.parentElement&&a.parentElement.offsetParent!==null);
+if(v){const here=location.hash;history.replaceState({i:0},'',v.getAttribute('href'));history.pushState({i:1},'',here);cur=1}}}catch(_){}})();
+
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
 </script>
 </body>
