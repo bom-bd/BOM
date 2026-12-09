@@ -293,6 +293,7 @@ function route(){const h=location.hash,t=h==='#teachers',d=h==='#dakhil',a=h==='
 /* ===== লগইন (Firebase) — নিচের কনফিগ আপনার Firebase প্রজেক্টের তথ্য দিয়ে বদলান ===== */
 const FB={apiKey:"AIzaSyDhCiEaQx0W39Jt31caMq62U9PlwKey6Es",authDomain:"bom-madrasah.firebaseapp.com",projectId:"bom-madrasah",appId:"1:569512803493:web:a1b9e20cddd9262debe14c"};
 const $=i=>document.getElementById(i);let auth=null,mode='l';
+let db=null,unsubU=null,unsubA=null,unsubN=null,allUsers=[],adminBuilt=false;const orig=new Map();const ADMIN_UID='bSDewGtl43Vbfh1x2YFY5PYWImv2';
 function msg(t,ok){const m=$('mg');m.textContent=t||'';m.className='msg '+(ok?'o':'e')}
 function setMode(m){mode=m;$('tl').classList.toggle('on',m==='l');$('ts').classList.toggle('on',m==='s');$('fn').style.display=m==='s'?'block':'none';$('sb').textContent=m==='s'?'অ্যাকাউন্ট খুলুন':'লগইন করুন';$('pw').autocomplete=m==='s'?'new-password':'current-password';msg('')}
 $('tl').onclick=()=>setMode('l');$('ts').onclick=()=>setMode('s');
@@ -313,9 +314,6 @@ if(u){$('wl').textContent='স্বাগতম, '+(u.displayName||'ব্য�
 if(window.firebase&&!FB.apiKey.startsWith('YOUR_')){firebase.initializeApp(FB);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{ui(u);gate(u)})}
 
 /* ===== প্রিমিয়াম ও অ্যাডমিন (Firestore) ===== */
-const ADMIN_UID='bSDewGtl43Vbfh1x2YFY5PYWImv2';
-let db=null,unsubU=null,unsubA=null,unsubN=null,allUsers=[],adminBuilt=false;
-const orig=new Map();
 function keep(el){if(!orig.has(el))orig.set(el,{h:el.getAttribute('href'),t:el.innerHTML,tg:el.getAttribute('target')})}
 function restore(el){const o=orig.get(el);if(!o)return;o.h===null?el.removeAttribute('href'):el.setAttribute('href',o.h);o.tg===null?el.removeAttribute('target'):el.setAttribute('target',o.tg);el.innerHTML=o.t}
 function setPrem(p){
