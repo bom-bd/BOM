@@ -7,6 +7,10 @@
 <meta name="claude:search" content="Bangladesh Online Madrasah is a Bengali-language online edtech homepage with course batches, stats, learning paths, student reviews and contact footer. Visitors browse madrasah and general education courses. It uses a green and gold theme with light and dark modes, similar to an online coaching platform.">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+.sp{display:flex;gap:4px;justify-content:center;margin:8px 0}.sp button{background:none;border:0;font-size:36px;line-height:1;color:var(--accent);cursor:pointer;padding:2px}
+.rst{color:var(--accent);letter-spacing:2px;font-size:16px}.rvdel{margin-top:10px;font-size:13px!important;padding:5px 12px!important;color:#c0392b!important;border-color:#c0392b!important;background:transparent}
+.rmsg{min-height:20px;font-size:14px;margin:6px 0;text-align:center}.rmsg.e{color:#c0392b}.rmsg.o{color:var(--primary)}
+.rcd{margin-bottom:12px;word-break:break-word}.rcd:hover{transform:none}
 .lkp{}body.prem .lkp{display:none!important}
 .pmok{display:none;text-align:center;margin:0 auto 18px;max-width:720px}body.prem .pmok{display:block}
 .adm-only{display:none}body.adm .adm-only{display:block}body.adm .adm-no{display:none}
@@ -210,12 +214,10 @@ nav a.pm{color:var(--accent);font-weight:700}
 </div></div></section>
 
 <section><div class="wrap">
-<div class="head"><h2>শিক্ষার্থীরা কী বলছেন</h2><p>নমুনা মতামত — আসল রিভিউ দিয়ে পরিবর্তন করুন</p></div>
-<div class="rating">★★★★★ গড় রেটিং ৫.০</div>
-<div class="grid g3">
-<div class="card"><p>“ক্লাসগুলো খুব গোছানো। কঠিন বিষয়ও সহজে বুঝতে পেরেছি।”</p><div class="rv"><span class="av">খ</span><div><b>খুবাইব আহমদ</b><small>যাচাইকৃত শিক্ষার্থী</small></div></div></div>
-<div class="card"><p>“ঘরে বসে মানসম্মত দ্বীনি শিক্ষা পাচ্ছি, আলহামদুলিল্লাহ।”</p><div class="rv"><span class="av">ফ</span><div><b>ফাতেমা খাতুন</b><small>যাচাইকৃত শিক্ষার্থী</small></div></div></div>
-<div class="card"><p>“নিয়মিত পরীক্ষা হওয়ায় আমার প্রস্তুতি অনেক ভালো হয়েছে।”</p><div class="rv"><span class="av">স</span><div><b>সাইয়্যিদ মুহম্মদ সোয়াদ</b><small>যাচাইকৃত শিক্ষার্থী</small></div></div></div>
+<div class="head"><h2>শিক্ষার্থীরা কী বলছেন</h2><p>আমাদের শিক্ষার্থীদের আসল মতামত</p></div>
+<div class="rating" id="ravg"></div>
+<div class="grid g3" id="rvh"></div>
+<div style="text-align:center;margin-top:22px"><a class="btn o" href="#reviews">আরও দেখুন →</a> <a class="btn" href="#reviews">⭐ রিভিউ দিন</a></div>
 </div></div></section>
 </main>
 <div id="tview"><div class="wrap" style="padding-top:30px;padding-bottom:20px">
@@ -260,6 +262,16 @@ nav a.pm{color:var(--accent);font-weight:700}
 <div id="lin" style="display:none;text-align:center"><h3 id="wl"></h3><p>আপনি লগইন করা আছেন।</p><button class="btn o" id="lo" type="button" style="margin-top:12px">লগআউট</button></div>
 </div></div></div>
 <div class="bv" id="v-premium"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a><div class="card pmok"><b>✅ আপনি প্রিমিয়াম সদস্য</b><p>সব ক্লাস নোটে আপনার অ্যাক্সেস চালু আছে।</p></div><div class="phd"><div class="crown">👑</div><h2>প্রিমিয়াম সাবস্ক্রিপশন</h2><p>সব ক্লাস নোট এক জায়গায়, শুধু প্রিমিয়াম সদস্যদের জন্য</p></div><div class="head"><h2>আপনার প্যাকেজ বেছে নিন</h2></div><div class="grid pg" style="max-width:720px"><div class="card pc hot"><span class="bd">৬০% ছাড়</span><h3>দাখিল প্রিমিয়াম</h3><div class="pr"><s>৳৫০০</s>৳২০০</div><p>আনলিমিটেড • একবার ফি</p><ul><li>সব ক্লাস নোটে আনলিমিটেড অ্যাক্সেস</li><li>কোনো মেয়াদ নেই</li><li>ড্রাইভ লিংকে পড়া ও ডাউনলোড</li><li>নতুন নোট যোগ হলে সঙ্গে সঙ্গে পাবেন</li><li>WhatsApp-এ সরাসরি সহায়তা</li></ul><a class="btn" href="https://wa.me/8801334443300?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%A6%E0%A6%BE%E0%A6%96%E0%A6%BF%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A6%B6%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">এই প্যাকেজ নিন</a></div><div class="card pc hot"><span class="bd">৬০% ছাড়</span><h3>আলিম প্রিমিয়াম</h3><div class="pr"><s>৳৫০০</s>৳২০০</div><p>আনলিমিটেড • একবার ফি</p><ul><li>সব ক্লাস নোটে আনলিমিটেড অ্যাক্সেস</li><li>কোনো মেয়াদ নেই</li><li>ড্রাইভ লিংকে পড়া ও ডাউনলোড</li><li>নতুন নোট যোগ হলে সঙ্গে সঙ্গে পাবেন</li><li>WhatsApp-এ সরাসরি সহায়তা</li></ul><a class="btn" href="https://wa.me/8801334443300?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%86%E0%A6%B2%E0%A6%BF%E0%A6%AE%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A6%B6%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">এই প্যাকেজ নিন</a></div></div><div class="head" style="margin-top:44px"><h2>যেভাবে সাবস্ক্রাইব করবেন</h2></div><div class="steps"><div class="st"><b>১</b><div><h3 style="font-size:18px">প্যাকেজ বেছে নিন</h3><p style="color:var(--muted);font-size:15px">আপনার পছন্দের মেয়াদ বেছে নিন</p></div></div><div class="st"><b>২</b><div><h3 style="font-size:18px">আমাদের জানান ও পেমেন্ট করুন</h3><p style="color:var(--muted);font-size:15px">WhatsApp-এ যোগাযোগ করে পেমেন্ট সম্পন্ন করুন</p></div></div><div class="st"><b>৩</b><div><h3 style="font-size:18px">নোট আনলক করুন</h3><p style="color:var(--muted);font-size:15px">সাবস্ক্রিপশন চালু হলেই সব ক্লাস নোট দেখতে পাবেন</p></div></div></div></div></div>
+<div class="bv" id="v-reviews"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a>
+<div class="head"><h2>⭐ শিক্ষার্থীদের রিভিউ</h2><p id="rvs"></p></div>
+<div class="card rcd" style="max-width:720px;margin:0 auto 24px">
+<div id="rvo" style="text-align:center"><p style="margin-bottom:10px">রিভিউ দিতে আগে লগইন করুন।</p><a class="btn" href="#login">লগইন / সাইন আপ</a></div>
+<div id="rvi" style="display:none;text-align:center"><h3 id="rvt">আপনার রিভিউ দিন</h3><div class="sp" id="sp"></div>
+<textarea class="ai" id="rvx" rows="4" maxlength="300" placeholder="আপনার অভিজ্ঞতা লিখুন (সর্বোচ্চ ৩০০ অক্ষর)" style="text-align:left"></textarea>
+<div class="rmsg" id="rvm"></div><button class="btn" id="rvb" type="button">জমা দিন</button> <button class="btn o" id="rvd" type="button" style="display:none">আমার রিভিউ মুছুন</button></div></div>
+<div id="rva" style="max-width:720px;margin:0 auto"></div>
+<div style="text-align:center"><button class="btn o" id="rvmore" type="button" style="display:none">আরও লোড করুন</button></div>
+</div></div>
 <div class="bv" id="v-admin"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a>
 <div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div>
 <div class="adm-only"><div class="head"><h2>🛠 অ্যাডমিন প্যানেল</h2><p>ইউজারদের প্রিমিয়াম দিন বা বন্ধ করুন</p></div>
@@ -295,7 +307,7 @@ function route(){const h=location.hash,t=h==='#teachers',d=h==='#dakhil',a=h==='
 /* ===== লগইন (Firebase) — নিচের কনফিগ আপনার Firebase প্রজেক্টের তথ্য দিয়ে বদলান ===== */
 const FB={apiKey:"AIzaSyDhCiEaQx0W39Jt31caMq62U9PlwKey6Es",authDomain:"bom-madrasah.firebaseapp.com",projectId:"bom-madrasah",appId:"1:569512803493:web:a1b9e20cddd9262debe14c"};
 const $=i=>document.getElementById(i);let auth=null,mode='l';
-let db=null,unsubU=null,unsubA=null,unsubN=null,allUsers=[],adminBuilt=false;const orig=new Map();const ADMIN_UID='bSDewGtl43Vbfh1x2YFY5PYWImv2';
+let db=null,unsubU=null,unsubA=null,unsubN=null,allUsers=[],adminBuilt=false,cu=null,isAdm=false,rvAll=[],rvShown=10,rvDirty=false,rvStars=0;const orig=new Map();const ADMIN_UID='bSDewGtl43Vbfh1x2YFY5PYWImv2';
 function msg(t,ok){const m=$('mg');m.textContent=t||'';m.className='msg '+(ok?'o':'e')}
 function setMode(m){mode=m;$('tl').classList.toggle('on',m==='l');$('ts').classList.toggle('on',m==='s');$('fn').style.display=m==='s'?'block':'none';$('sb').textContent=m==='s'?'অ্যাকাউন্ট খুলুন':'লগইন করুন';$('pw').autocomplete=m==='s'?'new-password':'current-password';msg('')}
 $('tl').onclick=()=>setMode('l');$('ts').onclick=()=>setMode('s');
@@ -333,7 +345,7 @@ function setPrem(p){
 }
 function gate(u){
  [unsubU,unsubA,unsubN].forEach(f=>f&&f());unsubU=unsubA=unsubN=null;
- const isA=!!u&&u.uid===ADMIN_UID;
+ const isA=!!u&&u.uid===ADMIN_UID;cu=u;isAdm=isA;rvDirty=false;renderRv();
  document.body.classList.toggle('adm',isA);$('adminLi').style.display=isA?'':'none';
  if(!u){setPrem(false);return}
  const ref=db.collection('users').doc(u.uid);
@@ -370,6 +382,52 @@ function adminStart(){
  unsubA=db.collection('users').onSnapshot(s=>{allUsers=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderUsers()},e=>console.error(e));
  unsubN=db.collection('notes').onSnapshot(s=>s.forEach(d=>{const i=$('ni-'+d.id);if(i&&document.activeElement!==i)i.value=d.data().url||''}),e=>console.error(e));
 }
+
+/* ===== রিভিউ ও রেটিং ===== */
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function rvCard(r,admin){
+ const c=document.createElement('div');c.className='card rcd';
+ const st=document.createElement('div');st.className='rst';st.textContent=stars(r.rating);
+ const p=document.createElement('p');p.style.cssText='color:var(--text);margin:6px 0';p.textContent='“'+r.text+'”';
+ const w=document.createElement('div');w.className='rv';const av=document.createElement('span');av.className='av';av.textContent=(r.name||'শ').trim().charAt(0)||'শ';
+ const d=document.createElement('div');const b=document.createElement('b');b.textContent=r.name||'শিক্ষার্থী';const sm=document.createElement('small');sm.textContent=r.date;d.append(b,sm);w.append(av,d);
+ c.append(st,p,w);
+ if(admin){const x=document.createElement('button');x.type='button';x.className='btn o rvdel';x.textContent='🗑 মুছুন';
+  x.onclick=()=>{if(confirm((r.name||'এই')+' এর রিভিউ মুছে ফেলবেন?'))db.collection('reviews').doc(r.id).delete().catch(e=>alert('মোছা যায়নি: '+e.code))};c.appendChild(x)}
+ return c}
+function renderRv(){
+ const n=rvAll.length,sum=rvAll.reduce((a,r)=>a+r.rating,0);
+ const avg=$('ravg');avg.textContent=n?'★ গড় রেটিং '+bn((sum/n).toFixed(1))+' ('+bn(n)+' টি রিভিউ)':'';
+ const h=$('rvh');h.textContent='';
+ if(!n){const c=document.createElement('div');c.className='card';c.style.gridColumn='1/-1';c.style.textAlign='center';c.textContent='এখনো কোনো রিভিউ নেই। প্রথম রিভিউটি আপনিই দিন!';h.appendChild(c)}
+ else rvAll.slice(0,3).forEach(r=>h.appendChild(rvCard(r,false)));
+ $('rvs').textContent=n?'গড় রেটিং '+bn((sum/n).toFixed(1))+' • মোট '+bn(n)+' টি রিভিউ':'এখনো কোনো রিভিউ নেই';
+ const l=$('rva');l.textContent='';rvAll.slice(0,rvShown).forEach(r=>l.appendChild(rvCard(r,isAdm)));
+ $('rvmore').style.display=n>rvShown?'inline-block':'none';
+ $('rvo').style.display=cu?'none':'block';$('rvi').style.display=cu?'block':'none';
+ if(cu){const own=rvAll.find(r=>r.id===cu.uid);$('rvt').textContent=own?'আপনার রিভিউ বদলান':'আপনার রিভিউ দিন';$('rvb').textContent=own?'আপডেট করুন':'জমা দিন';$('rvd').style.display=own?'inline-block':'none';
+  if(own&&!rvDirty){rvStars=own.rating;$('rvx').value=own.text}
+  if(!own&&!rvDirty){rvStars=0;$('rvx').value=''}
+  drawStars()}
+}
+function drawStars(){const sp=$('sp');sp.textContent='';for(let k=1;k<=5;k++){const b=document.createElement('button');b.type='button';b.textContent=k<=rvStars?'★':'☆';b.setAttribute('aria-label',k+' স্টার');b.onclick=()=>{rvStars=k;rvDirty=true;drawStars()};sp.appendChild(b)}}
+function rmsg(t,ok){const m=$('rvm');m.textContent=t||'';m.className='rmsg '+(ok?'o':'e')}
+function startReviews(){
+ $('rvx').oninput=()=>{rvDirty=true};
+ $('rvmore').onclick=()=>{rvShown+=10;renderRv()};
+ $('rvb').onclick=()=>{if(!cu)return;const t=$('rvx').value.trim();
+  if(!rvStars)return rmsg('স্টার বেছে নিন।');if(!t)return rmsg('কিছু মন্তব্য লিখুন।');
+  $('rvb').disabled=true;
+  db.collection('reviews').doc(cu.uid).set({uid:cu.uid,name:(cu.displayName||'শিক্ষার্থী').slice(0,60),rating:rvStars,text:t.slice(0,300),createdAt:firebase.firestore.FieldValue.serverTimestamp()})
+  .then(()=>{rvDirty=false;rmsg('ধন্যবাদ! আপনার রিভিউ প্রকাশিত হয়েছে।',true)}).catch(e=>rmsg('সংরক্ষণ হয়নি: '+e.code)).finally(()=>$('rvb').disabled=false)};
+ $('rvd').onclick=()=>{if(cu&&confirm('আপনার রিভিউ মুছে ফেলবেন?'))db.collection('reviews').doc(cu.uid).delete().then(()=>{rvDirty=false;rmsg('রিভিউ মুছে ফেলা হয়েছে।',true)}).catch(e=>rmsg('মোছা যায়নি: '+e.code))};
+ db.collection('reviews').orderBy('createdAt','desc').limit(200).onSnapshot(s=>{
+  rvAll=s.docs.map(d=>{const x=d.data({serverTimestamps:'estimate'});return {id:d.id,name:x.name,rating:Math.min(5,Math.max(1,x.rating|0)),text:x.text||'',date:x.createdAt?x.createdAt.toDate().toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}):''}});renderRv()
+ },e=>console.error(e));
+ renderRv();
+}
+if(db)startReviews();
 addEventListener('hashchange',route);route();
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
 </script>
