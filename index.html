@@ -275,7 +275,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return
 document.querySelectorAll('[data-n]').forEach(e=>io.observe(e));
 function route(){const h=location.hash,t=h==='#teachers',d=h==='#dakhil',a=h==='#alim',s=h==='#syllabus',y=h==='#dakhil-syllabus',z=h==='#arabic-1',b=h==='#bangla-1',e=h==='#english-1',m=h==='#math',q=h==='#aqaid',k=h==='#hadith',c=document.body.classList;c.toggle('t',t);c.toggle('d',d);c.toggle('a',a);c.toggle('s',s);c.toggle('y',y);c.toggle('z',z);c.toggle('b',b);c.toggle('e',e);c.toggle('m',m);c.toggle('q',q);c.toggle('k',k);let x=false;document.querySelectorAll('.bv').forEach(v=>{const o=v.id==='v-'+h.slice(1);v.classList.toggle('on',o);if(o)x=true});c.toggle('x',x);if(t||d||a||s||y||z||b||e||m||q||k||x||!h){scrollTo(0,0)}else{const e=document.querySelector(h);e&&e.scrollIntoView()}}
 /* ===== লগইন (Firebase) — নিচের কনফিগ আপনার Firebase প্রজেক্টের তথ্য দিয়ে বদলান ===== */
-const FB={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"};
+const FB={apiKey:"AIzaSyDhCiEaQx0W39Jt31caMq62U9PlwKey6Es",authDomain:"bom-madrasah.firebaseapp.com",projectId:"bom-madrasah",appId:"1:569512803493:web:a1b9e20cddd9262debe14c"};
 const $=i=>document.getElementById(i);let auth=null,mode='l';
 function msg(t,ok){const m=$('mg');m.textContent=t||'';m.className='msg '+(ok?'o':'e')}
 function setMode(m){mode=m;$('tl').classList.toggle('on',m==='l');$('ts').classList.toggle('on',m==='s');$('fn').style.display=m==='s'?'block':'none';$('sb').textContent=m==='s'?'অ্যাকাউন্ট খুলুন':'লগইন করুন';$('pw').autocomplete=m==='s'?'new-password':'current-password';msg('')}
