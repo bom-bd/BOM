@@ -19,7 +19,7 @@
 .qs{background:var(--accent);color:#2a1c00;border-radius:99px;padding:1px 11px;font-weight:700;font-size:14px;white-space:nowrap}
 .qx{color:var(--muted);font-size:13.5px;padding:8px 6px;overflow-wrap:anywhere}
 .qt{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--primary);color:#fff;font-weight:700}
-.lkp{}body.prem .lkp{display:none!important}
+.lkp{}body.pd .lkd{display:none!important}body.pa .lka{display:none!important}.pown{margin-top:4px;padding:12px 14px;border-radius:10px;text-align:center;font-weight:700;color:var(--primary);background:color-mix(in srgb,var(--primary) 14%,transparent);border:1.5px solid var(--primary)}.pown small{display:block;font-weight:500;color:var(--muted);margin-top:2px}.pdy,.pay{display:none}body.pd .pdy,body.pa .pay{display:block}body.pd .pdn,body.pa .pan{display:none}
 .pmok{display:none;text-align:center;margin:0 auto 18px;max-width:720px}body.prem .pmok{display:block}
 .adm-only{display:none}body.adm .adm-only{display:block}body.adm .adm-no{display:none}
 .ar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:8px}
@@ -186,6 +186,9 @@ nav a.pm{color:var(--accent);font-weight:700}
 .dr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:15px}.dr span{color:var(--muted)}.dr b{text-align:right;word-break:break-all}
 .dpm{display:none}body.prem .dpm{display:block}body.prem .dnp{display:none}
 .dl{display:grid;gap:8px;margin-top:10px}.dl .btn{text-align:center}
+.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}
+a.av#hav{width:38px;height:38px;border:2px solid var(--accent);flex:none}
+.dpb{display:inline-block;background:#ffffff26;color:#fff;border:0;padding:6px 14px;border-radius:99px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;margin-right:6px}.dpb:hover{background:#ffffff40}
 </style>
 </head>
 <body>
@@ -194,6 +197,7 @@ nav a.pm{color:var(--accent);font-weight:700}
 <nav id="nav"><ul>
 <li><a href="#">হোম</a></li><li><a href="#paths">কোর্স</a></li><li><a href="#syllabus">সিলেবাস</a></li><li><a href="#premium" class="pm">⭐ প্রিমিয়াম<span class="fl"> সাবস্ক্রিপশন</span></a></li><li id="adminLi" style="display:none"><a href="#admin">🛠 অ্যাডমিন</a></li><li id="dashLi" style="display:none"><a href="#dashboard" class="pm">👤 ড্যাশবোর্ড</a></li><li><a href="#">শিখুন</a></li><li><a href="#teachers">শিক্ষকবৃন্দ</a></li><li><a href="#">পরীক্ষা</a></li><li><a href="#">ই-বুক</a></li><li><a href="#">ফলাফল</a></li><li class="mo"><a href="#login">লগইন / সাইন আপ</a></li>
 </ul></nav>
+<a href="#dashboard" class="av" id="hav" style="display:none" aria-label="আমার ড্যাশবোর্ড"></a>
 <a href="#login" class="btn hd" id="lb">লগইন</a>
 <button id="menu" aria-label="মেনু">☰</button>
 </div></header>
@@ -278,7 +282,7 @@ nav a.pm{color:var(--accent);font-weight:700}
 </div>
 <div id="lin" style="display:none;text-align:center"><h3 id="wl"></h3><p>আপনি লগইন করা আছেন।</p><a class="btn" href="#dashboard" style="margin-top:12px">👤 আমার ড্যাশবোর্ড</a> <button class="btn o" id="lo" type="button" style="margin-top:12px">লগআউট</button></div>
 </div></div></div>
-<div class="bv" id="v-premium"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a><div class="card pmok"><b>✅ আপনি প্রিমিয়াম সদস্য</b><p>সব ক্লাস নোটে আপনার অ্যাক্সেস চালু আছে।</p></div><div class="phd"><div class="crown">👑</div><h2>প্রিমিয়াম সাবস্ক্রিপশন</h2><p>সব ক্লাস নোট এক জায়গায়, শুধু প্রিমিয়াম সদস্যদের জন্য</p></div><div class="head"><h2>আপনার প্যাকেজ বেছে নিন</h2></div><div class="grid pg" style="max-width:720px"><div class="card pc hot"><span class="bd">৬০% ছাড়</span><h3>দাখিল প্রিমিয়াম</h3><div class="pr"><s>৳৫০০</s>৳২০০</div><p>আনলিমিটেড • একবার ফি</p><ul><li>সব ক্লাস নোটে আনলিমিটেড অ্যাক্সেস</li><li>কোনো মেয়াদ নেই</li><li>ড্রাইভ লিংকে পড়া ও ডাউনলোড</li><li>নতুন নোট যোগ হলে সঙ্গে সঙ্গে পাবেন</li><li>WhatsApp-এ সরাসরি সহায়তা</li></ul><a class="btn" href="https://wa.me/8801334443300?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%A6%E0%A6%BE%E0%A6%96%E0%A6%BF%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A6%B6%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">এই প্যাকেজ নিন</a></div><div class="card pc hot"><span class="bd">৬০% ছাড়</span><h3>আলিম প্রিমিয়াম</h3><div class="pr"><s>৳৫০০</s>৳২০০</div><p>আনলিমিটেড • একবার ফি</p><ul><li>সব ক্লাস নোটে আনলিমিটেড অ্যাক্সেস</li><li>কোনো মেয়াদ নেই</li><li>ড্রাইভ লিংকে পড়া ও ডাউনলোড</li><li>নতুন নোট যোগ হলে সঙ্গে সঙ্গে পাবেন</li><li>WhatsApp-এ সরাসরি সহায়তা</li></ul><a class="btn" href="https://wa.me/8801334443300?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%86%E0%A6%B2%E0%A6%BF%E0%A6%AE%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A6%B6%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">এই প্যাকেজ নিন</a></div></div><div class="head" style="margin-top:44px"><h2>যেভাবে সাবস্ক্রাইব করবেন</h2></div><div class="steps"><div class="st"><b>১</b><div><h3 style="font-size:18px">প্যাকেজ বেছে নিন</h3><p style="color:var(--muted);font-size:15px">আপনার পছন্দের মেয়াদ বেছে নিন</p></div></div><div class="st"><b>২</b><div><h3 style="font-size:18px">আমাদের জানান ও পেমেন্ট করুন</h3><p style="color:var(--muted);font-size:15px">WhatsApp-এ যোগাযোগ করে পেমেন্ট সম্পন্ন করুন</p></div></div><div class="st"><b>৩</b><div><h3 style="font-size:18px">নোট আনলক করুন</h3><p style="color:var(--muted);font-size:15px">সাবস্ক্রিপশন চালু হলেই সব ক্লাস নোট দেখতে পাবেন</p></div></div></div></div></div>
+<div class="bv" id="v-premium"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a><div class="card pmok"><b>✅ আপনি প্রিমিয়াম সদস্য</b><p id="pmt">আপনার অ্যাক্সেস চালু আছে।</p></div><div class="phd"><div class="crown">👑</div><h2>প্রিমিয়াম সাবস্ক্রিপশন</h2><p>সব ক্লাস নোট এক জায়গায়, শুধু প্রিমিয়াম সদস্যদের জন্য</p></div><div class="head"><h2>আপনার প্যাকেজ বেছে নিন</h2></div><div class="grid pg" style="max-width:720px"><div class="card pc hot"><span class="bd">৬০% ছাড়</span><h3>দাখিল প্রিমিয়াম</h3><div class="pr"><s>৳৫০০</s>৳২০০</div><p>আনলিমিটেড • একবার ফি</p><ul><li>সব ক্লাস নোটে আনলিমিটেড অ্যাক্সেস</li><li>কোনো মেয়াদ নেই</li><li>ড্রাইভ লিংকে পড়া ও ডাউনলোড</li><li>নতুন নোট যোগ হলে সঙ্গে সঙ্গে পাবেন</li><li>WhatsApp-এ সরাসরি সহায়তা</li></ul><a class="btn pdn" href="https://wa.me/8801334443300?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%A6%E0%A6%BE%E0%A6%96%E0%A6%BF%E0%A6%B2%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A6%B6%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">এই প্যাকেজ নিন</a><div class="pdy pown">✅ এই প্যাকেজের অ্যাক্সেস চালু আছে<small>আপনি এটি আগেই নিয়েছেন, আবার নেওয়ার দরকার নেই।</small></div></div><div class="card pc hot"><span class="bd">৬০% ছাড়</span><h3>আলিম প্রিমিয়াম</h3><div class="pr"><s>৳৫০০</s>৳২০০</div><p>আনলিমিটেড • একবার ফি</p><ul><li>সব ক্লাস নোটে আনলিমিটেড অ্যাক্সেস</li><li>কোনো মেয়াদ নেই</li><li>ড্রাইভ লিংকে পড়া ও ডাউনলোড</li><li>নতুন নোট যোগ হলে সঙ্গে সঙ্গে পাবেন</li><li>WhatsApp-এ সরাসরি সহায়তা</li></ul><a class="btn pan" href="https://wa.me/8801334443300?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%86%E0%A6%B2%E0%A6%BF%E0%A6%AE%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%20%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A6%B6%E0%A6%A8%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">এই প্যাকেজ নিন</a><div class="pay pown">✅ এই প্যাকেজের অ্যাক্সেস চালু আছে<small>আপনি এটি আগেই নিয়েছেন, আবার নেওয়ার দরকার নেই।</small></div></div></div><div class="head" style="margin-top:44px"><h2>যেভাবে সাবস্ক্রাইব করবেন</h2></div><div class="steps"><div class="st"><b>১</b><div><h3 style="font-size:18px">প্যাকেজ বেছে নিন</h3><p style="color:var(--muted);font-size:15px">আপনার পছন্দের মেয়াদ বেছে নিন</p></div></div><div class="st"><b>২</b><div><h3 style="font-size:18px">আমাদের জানান ও পেমেন্ট করুন</h3><p style="color:var(--muted);font-size:15px">WhatsApp-এ যোগাযোগ করে পেমেন্ট সম্পন্ন করুন</p></div></div><div class="st"><b>৩</b><div><h3 style="font-size:18px">নোট আনলক করুন</h3><p style="color:var(--muted);font-size:15px">সাবস্ক্রিপশন চালু হলেই সব ক্লাস নোট দেখতে পাবেন</p></div></div></div></div></div>
 <div class="bv" id="v-reviews"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a>
 <div class="head"><h2>⭐ শিক্ষার্থীদের রিভিউ</h2><p id="rvs"></p></div>
 <div class="card rcd" style="max-width:720px;margin:0 auto 24px">
@@ -292,15 +296,14 @@ nav a.pm{color:var(--accent);font-weight:700}
 <div class="bv" id="v-dashboard"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a>
 <div class="card" id="dout" style="max-width:520px;margin:0 auto;text-align:center"><p style="margin-bottom:10px">ড্যাশবোর্ড দেখতে আগে লগইন করুন।</p><a class="btn" href="#login">লগইন / সাইন আপ</a></div>
 <div id="din" style="display:none">
-<div class="dpf"><span class="av dav" id="dav"></span><div><h2 id="dnm"></h2><small id="did"></small><span class="dbd" id="dbd"></span></div></div>
+<div class="dpf"><span class="av dav" id="dav"></span><div><h2 id="dnm"></h2><small id="did"></small><span class="dbd" id="dbd"></span><div style="margin-top:12px"><label class="dpb">📷 ছবি বদলান<input type="file" id="dfile" accept="image/*" hidden></label><button class="dpb" id="dpr" type="button">↺ ডিফল্ট ছবি</button><small id="dpg"></small></div></div></div>
 <div class="grid dg">
 <div class="card"><div class="ic">👤</div><h3>আমার তথ্য</h3>
 <div class="dr"><span>নাম</span><b id="dr1"></b></div><div class="dr"><span>মোবাইল / ইমেইল</span><b id="dr2"></b></div><div class="dr"><span>অ্যাকাউন্ট খোলা হয়েছে</span><b id="dr3"></b></div><div class="dr"><span>সদস্যপদ</span><b id="dr4"></b></div>
 <label class="fld" style="margin-top:14px"><span>নাম বদলান</span><input id="dni" maxlength="60" autocomplete="name"></label>
 <div class="msg" id="dms"></div><button class="btn" id="dsv" type="button">নাম সংরক্ষণ করুন</button></div>
 <div class="card"><div class="ic">👑</div><h3>প্রিমিয়াম ও নোট</h3>
-<div class="dpm"><p>✅ আপনার প্রিমিয়াম চালু আছে। সব ক্লাস নোটে অ্যাক্সেস পাবেন।</p><div class="dl"><a class="btn" href="#dakhil-notes">দাখিল নোট</a><a class="btn" href="#alim-notes">আলিম নোট</a></div></div>
-<div class="dnp"><p>আপনি এখন সাধারণ সদস্য। প্রিমিয়াম নিলে সব ক্লাস নোট পড়তে ও ডাউনলোড করতে পারবেন।</p><div class="dl"><a class="btn" href="#premium">⭐ প্রিমিয়াম সাবস্ক্রিপশন নিন</a></div></div></div>
+<div class="dl"><div class="pdy"><a class="btn" href="#dakhil-notes">✅ দাখিল নোট খুলুন</a></div><div class="pdn"><a class="btn o" href="#premium">🔒 দাখিল প্রিমিয়াম নিন</a></div><div class="pay"><a class="btn" href="#alim-notes">✅ আলিম নোট খুলুন</a></div><div class="pan"><a class="btn o" href="#premium">🔒 আলিম প্রিমিয়াম নিন</a></div></div></div>
 <div class="card"><div class="ic">⭐</div><h3>আমার রিভিউ</h3><div id="drv"></div><div class="dl"><a class="btn o" href="#reviews">রিভিউ পেজে যান</a></div></div>
 <div class="card"><div class="ic">🔗</div><h3>দ্রুত লিংক</h3><div class="dl"><a class="btn o" href="#paths">কোর্স সমূহ</a><a class="btn o" href="#syllabus">সিলেবাস</a><a class="btn o" href="#teachers">শিক্ষকবৃন্দ</a><button class="btn o" id="dlo" type="button">লগআউট</button></div></div>
 </div></div></div></div>
@@ -308,12 +311,12 @@ nav a.pm{color:var(--accent);font-weight:700}
 <div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div>
 <div class="adm-only"><div class="head"><h2>🛠 অ্যাডমিন প্যানেল</h2><p>ইউজারদের প্রিমিয়াম দিন বা বন্ধ করুন</p></div>
 <div class="ab"><h3 style="margin-bottom:10px">ইউজার তালিকা</h3><input class="ai" id="aq" placeholder="নাম, মোবাইল বা ইমেইল দিয়ে খুঁজুন"><div id="al"></div>
-<h3 style="margin:18px 0 8px">UID দিয়ে প্রিমিয়াম দিন</h3><input class="ai" id="au" placeholder="ইউজারের UID পেস্ট করুন"><button class="btn" id="aub" type="button">প্রিমিয়াম দিন</button></div>
+<h3 style="margin:18px 0 8px">UID দিয়ে প্রিমিয়াম দিন</h3><input class="ai" id="au" placeholder="ইউজারের UID পেস্ট করুন"><select class="ai" id="aus"><option value="d">দাখিল প্রিমিয়াম</option><option value="a">আলিম প্রিমিয়াম</option><option value="da">দাখিল + আলিম</option></select><button class="btn" id="aub" type="button">প্রিমিয়াম দিন</button></div>
 <div class="ab"><h3 style="margin-bottom:4px">নোটের লিংক (Google Drive)</h3><p style="color:var(--muted);font-size:14px;margin-bottom:10px">এখানে দেওয়া লিংক শুধু প্রিমিয়াম সদস্যরা দেখতে পাবেন।</p><div id="an"></div></div>
 </div></div></div>
-<div class="bv" id="v-dakhil-notes"><div class="wrap" style="padding-top:30px;padding-bottom:20px"><a class="back" href="#dakhil">← দাখিল ব্যাচ সমূহে ফিরুন</a><div class="head"><h2>দাখিল প্রিমিয়াম নোট</h2><p>প্রতিটি বিষয়ের ক্লাস নোট</p></div><div class="card lkp" style="max-width:760px;margin:0 auto 22px;text-align:center"><p style="margin-bottom:10px">🔒 নোট দেখতে প্রিমিয়াম সাবস্ক্রিপশন লাগবে</p><a class="btn" href="#premium">⭐ প্রিমিয়াম সাবস্ক্রিপশন নিন</a></div><div class="sg"><h3>ভাষা ও সাহিত্য</h3><ul><li><a class="sl" href="#premium"><span>১. আরবি ১ম পত্র</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>২. আরবি ২য় পত্র</span><span>🔒</span></a></li><li><a class="sl" href="#bangla-1-notes"><span>৩. বাংলা ১ম পত্র</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>৪. বাংলা ২য় পত্র</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>৫. ইংরেজি ১ম পত্র</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>৬. ইংরেজি ২য় পত্র</span><span>🔒</span></a></li></ul></div><div class="sg"><h3>ইসলামি শিক্ষা</h3><ul><li><a class="sl" href="#premium"><span>৭. কুরআন মাজীদ ও তাজভীদ</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>৮. হাদীস শরীফ</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>৯. আকাইদ ও ফিকহ</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>১০. ইসলামের ইতিহাস</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>১১. মানতিক</span><span>🔒</span></a></li></ul></div><div class="sg"><h3>গণিত</h3><ul><li><a class="sl" href="#premium"><span>১২. গণিত</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>১৩. উচ্চতর গণিত</span><span>🔒</span></a></li></ul></div><div class="sg"><h3>বিজ্ঞান</h3><ul><li><a class="sl" href="#premium"><span>১৪. পদার্থবিজ্ঞান</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>১৫. রসায়ন</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>১৬. জীববিজ্ঞান</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>১৭. কৃষিশিক্ষা</span><span>🔒</span></a></li></ul></div><div class="sg"><h3>সাধারণ বিষয়</h3><ul><li><a class="sl" href="#premium"><span>১৮. তথ্য ও যোগাযোগ প্রযুক্তি</span><span>🔒</span></a></li></ul></div></div></div>
-<div class="bv" id="v-alim-notes"><div class="wrap" style="padding-top:30px;padding-bottom:20px"><a class="back" href="#alim">← আলিম ব্যাচ সমূহে ফিরুন</a><div class="head"><h2>আলিম প্রিমিয়াম নোট</h2><p>প্রতিটি বিষয়ের ক্লাস নোট</p></div><div class="card lkp" style="max-width:760px;margin:0 auto 22px;text-align:center"><p style="margin-bottom:10px">🔒 নোট দেখতে প্রিমিয়াম সাবস্ক্রিপশন লাগবে</p><a class="btn" href="#premium">⭐ প্রিমিয়াম সাবস্ক্রিপশন নিন</a></div><div class="grid bg2"><div class="card batch"><span class="tag">আলিম</span><h3>বিষয়ের তালিকা</h3><p>আলিমের বিষয়সমূহ শীঘ্রই যোগ করা হবে</p></div></div></div></div>
-<div class="bv" id="v-bangla-1-notes"><div class="wrap" style="padding-top:30px;padding-bottom:20px"><a class="back" href="#dakhil-notes">← প্রিমিয়াম নোটে ফিরুন</a><div class="head"><h2>বাংলা ১ম পত্র</h2><p>সৃজনশীল হ্যাক্স নোট</p></div><div class="card lkp" style="max-width:760px;margin:0 auto 22px;text-align:center"><p style="margin-bottom:10px">🔒 নোট দেখতে প্রিমিয়াম সাবস্ক্রিপশন লাগবে</p><a class="btn" href="#premium">⭐ প্রিমিয়াম সাবস্ক্রিপশন নিন</a></div><div class="grid bg2"><a class="card batch" href="#premium" data-note="bangla1-gadya"><span class="tag">বাংলা ১ম পত্র</span><h3>গদ্য — সৃজনশীল হ্যাক্স নোট</h3><p>🔒 শুধু প্রিমিয়াম সদস্যদের জন্য</p><span class="wb" style="background:var(--accent);color:#2a1c00">🔒 আনলক করুন →</span></a><a class="card batch" href="#premium" data-note="bangla1-podya"><span class="tag">বাংলা ১ম পত্র</span><h3>পদ্য — সৃজনশীল হ্যাক্স নোট</h3><p>🔒 শুধু প্রিমিয়াম সদস্যদের জন্য</p><span class="wb" style="background:var(--accent);color:#2a1c00">🔒 আনলক করুন →</span></a></div></div></div>
+<div class="bv" id="v-dakhil-notes"><div class="wrap" style="padding-top:30px;padding-bottom:20px"><a class="back" href="#dakhil">← দাখিল ব্যাচ সমূহে ফিরুন</a><div class="head"><h2>দাখিল প্রিমিয়াম নোট</h2><p>প্রতিটি বিষয়ের ক্লাস নোট</p></div><div class="card lkd" style="max-width:760px;margin:0 auto 22px;text-align:center"><p style="margin-bottom:10px">🔒 নোট দেখতে প্রিমিয়াম সাবস্ক্রিপশন লাগবে</p><a class="btn" href="#premium">⭐ প্রিমিয়াম সাবস্ক্রিপশন নিন</a></div><div class="sg"><h3>ভাষা ও সাহিত্য</h3><ul><li><a class="sl" href="#premium"><span>১. আরবি ১ম পত্র</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>২. আরবি ২য় পত্র</span><span>🔒</span></a></li><li><a class="sl" href="#bangla-1-notes"><span>৩. বাংলা ১ম পত্র</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>৪. বাংলা ২য় পত্র</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>৫. ইংরেজি ১ম পত্র</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>৬. ইংরেজি ২য় পত্র</span><span>🔒</span></a></li></ul></div><div class="sg"><h3>ইসলামি শিক্ষা</h3><ul><li><a class="sl" href="#premium"><span>৭. কুরআন মাজীদ ও তাজভীদ</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>৮. হাদীস শরীফ</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>৯. আকাইদ ও ফিকহ</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>১০. ইসলামের ইতিহাস</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>১১. মানতিক</span><span>🔒</span></a></li></ul></div><div class="sg"><h3>গণিত</h3><ul><li><a class="sl" href="#premium"><span>১২. গণিত</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>১৩. উচ্চতর গণিত</span><span>🔒</span></a></li></ul></div><div class="sg"><h3>বিজ্ঞান</h3><ul><li><a class="sl" href="#premium"><span>১৪. পদার্থবিজ্ঞান</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>১৫. রসায়ন</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>১৬. জীববিজ্ঞান</span><span>🔒</span></a></li><li><a class="sl" href="#premium"><span>১৭. কৃষিশিক্ষা</span><span>🔒</span></a></li></ul></div><div class="sg"><h3>সাধারণ বিষয়</h3><ul><li><a class="sl" href="#premium"><span>১৮. তথ্য ও যোগাযোগ প্রযুক্তি</span><span>🔒</span></a></li></ul></div></div></div>
+<div class="bv" id="v-alim-notes"><div class="wrap" style="padding-top:30px;padding-bottom:20px"><a class="back" href="#alim">← আলিম ব্যাচ সমূহে ফিরুন</a><div class="head"><h2>আলিম প্রিমিয়াম নোট</h2><p>প্রতিটি বিষয়ের ক্লাস নোট</p></div><div class="card lka" style="max-width:760px;margin:0 auto 22px;text-align:center"><p style="margin-bottom:10px">🔒 নোট দেখতে প্রিমিয়াম সাবস্ক্রিপশন লাগবে</p><a class="btn" href="#premium">⭐ প্রিমিয়াম সাবস্ক্রিপশন নিন</a></div><div class="grid bg2"><div class="card batch"><span class="tag">আলিম</span><h3>বিষয়ের তালিকা</h3><p>আলিমের বিষয়সমূহ শীঘ্রই যোগ করা হবে</p></div></div></div></div>
+<div class="bv" id="v-bangla-1-notes"><div class="wrap" style="padding-top:30px;padding-bottom:20px"><a class="back" href="#dakhil-notes">← প্রিমিয়াম নোটে ফিরুন</a><div class="head"><h2>বাংলা ১ম পত্র</h2><p>সৃজনশীল হ্যাক্স নোট</p></div><div class="card lkd" style="max-width:760px;margin:0 auto 22px;text-align:center"><p style="margin-bottom:10px">🔒 নোট দেখতে প্রিমিয়াম সাবস্ক্রিপশন লাগবে</p><a class="btn" href="#premium">⭐ প্রিমিয়াম সাবস্ক্রিপশন নিন</a></div><div class="grid bg2"><a class="card batch" href="#premium" data-note="bangla1-gadya"><span class="tag">বাংলা ১ম পত্র</span><h3>গদ্য — সৃজনশীল হ্যাক্স নোট</h3><p>🔒 শুধু প্রিমিয়াম সদস্যদের জন্য</p><span class="wb" style="background:var(--accent);color:#2a1c00">🔒 আনলক করুন →</span></a><a class="card batch" href="#premium" data-note="bangla1-podya"><span class="tag">বাংলা ১ম পত্র</span><h3>পদ্য — সৃজনশীল হ্যাক্স নোট</h3><p>🔒 শুধু প্রিমিয়াম সদস্যদের জন্য</p><span class="wb" style="background:var(--accent);color:#2a1c00">🔒 আনলক করুন →</span></a></div></div></div>
 <footer><div class="wrap">
 <div class="fg">
 <div><a href="#" class="logo"><i class="lg" role="img" aria-label="BOM লোগো"></i>Bangladesh Online Madrasah</a><p style="color:var(--muted);margin-top:10px;font-size:15px">দেশের সব প্রান্তের শিক্ষার্থীর জন্য মানসম্মত অনলাইন একাডেমিক ও দ্বীনি শিক্ষা।</p></div>
@@ -362,12 +365,13 @@ if(window.firebase&&!FB.apiKey.startsWith('YOUR_')){firebase.initializeApp(FB);a
 /* ===== প্রিমিয়াম ও অ্যাডমিন (Firestore) ===== */
 function keep(el){if(!orig.has(el))orig.set(el,{h:el.getAttribute('href'),t:el.innerHTML,tg:el.getAttribute('target')})}
 function restore(el){const o=orig.get(el);if(!o)return;o.h===null?el.removeAttribute('href'):el.setAttribute('href',o.h);o.tg===null?el.removeAttribute('target'):el.setAttribute('target',o.tg);el.innerHTML=o.t}
-function setPrem(p){
- document.body.classList.toggle('prem',p);renderDash();
+function lv(x){if(!x)return{d:false,a:false};if(x.pDakhil!==undefined||x.pAlim!==undefined)return{d:x.pDakhil===true,a:x.pAlim===true};return x.premium===true?{d:true,a:true}:{d:false,a:false}}
+function lvT(L){return L.d&&L.a?'⭐ দাখিল + আলিম':L.d?'⭐ দাখিল':L.a?'⭐ আলিম':'সাধারণ'}
+function setPrem(d,a){const p=!!(d||a),c=document.body.classList;c.toggle('prem',p);c.toggle('pd',!!d);c.toggle('pa',!!a);renderDash();
  const w=$('wl');if(w)w.textContent=w.textContent.replace(' ⭐','')+(p?' ⭐':'');
  const cards=[...document.querySelectorAll('[data-note]')],subs=[...document.querySelectorAll('#v-dakhil-notes a.sl')];
  cards.forEach(restore);subs.forEach(restore);
- if(!p)return;
+ if(!d)return;
  subs.forEach(a=>{keep(a);const sp=a.querySelectorAll('span')[1];if(a.getAttribute('href')==='#premium'){a.removeAttribute('href');sp.textContent='শীঘ্রই'}else sp.textContent='›'});
  cards.forEach(a=>{keep(a);const pp=a.querySelector('p'),wb=a.querySelector('.wb');
   db.collection('notes').doc(a.dataset.note).get().then(d=>{const url=d.exists&&d.data().url;
@@ -379,13 +383,13 @@ function gate(u){
  [unsubU,unsubA,unsubN].forEach(f=>f&&f());unsubU=unsubA=unsubN=null;
  const isA=!!u&&u.uid===ADMIN_UID;cu=u;ud=null;isAdm=isA;rvDirty=false;renderRv();$('dashLi').style.display=u?'':'none';
  document.body.classList.toggle('adm',isA);$('adminLi').style.display=isA?'':'none';
- if(!u){setPrem(false);return}
+ if(!u){setPrem(false,false);return}
  const ref=db.collection('users').doc(u.uid);
  unsubU=ref.onSnapshot(s=>{
-  if(!s.exists){ref.set({name:u.displayName||'',email:u.email||'',premium:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});setPrem(isA);return}
+  if(!s.exists){ref.set({name:u.displayName||'',email:u.email||'',premium:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});setPrem(isA,isA);return}
   const x=s.data();ud=x;renderDash();if(!x.name&&u.displayName)ref.update({name:u.displayName,email:u.email||''}).catch(()=>{});
-  setPrem(x.premium===true||isA)
- },()=>setPrem(isA));
+  const L=lv(x);setPrem(L.d||isA,L.a||isA)
+ },()=>setPrem(isA,isA));
  if(isA)adminStart();
 }
 function who(x){let id=x.email||'';if(/@phone\.bom\.invalid$/.test(id))id=id.replace(/^88/,'').replace('@phone.bom.invalid','');return id}
@@ -394,16 +398,17 @@ function renderUsers(){
  const list=allUsers.filter(x=>!q||((x.name||'')+' '+who(x)+' '+x.id).toLowerCase().includes(q)).sort((a,b)=>(b.premium===true)-(a.premium===true)||((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));
  if(!list.length){const p=document.createElement('p');p.style.color='var(--muted)';p.textContent='কোনো ইউজার পাওয়া যায়নি।';box.appendChild(p);return}
  list.forEach(x=>{const r=document.createElement('div');r.className='ar';const l=document.createElement('div');
-  const b=document.createElement('b');b.textContent=x.name||'(নাম নেই)';const tg=document.createElement('span');tg.className='tg'+(x.premium===true?' on':'');tg.textContent=x.premium===true?'⭐ প্রিমিয়াম':'সাধারণ';b.appendChild(tg);
+  const b=document.createElement('b');b.textContent=x.name||'(নাম নেই)';const tg=document.createElement('span');const L=lv(x);tg.className='tg'+(L.d||L.a?' on':'');tg.textContent=lvT(L);b.appendChild(tg);
   const sm=document.createElement('small');sm.textContent=who(x)||x.id;l.append(b,sm);
-  const bt=document.createElement('button');bt.type='button';bt.className='btn'+(x.premium===true?' o':'');bt.textContent=x.premium===true?'প্রিমিয়াম বন্ধ করুন':'প্রিমিয়াম দিন';
-  bt.onclick=()=>{const on=x.premium!==true;if(!confirm((x.name||who(x)||x.id)+(on?' কে প্রিমিয়াম দেবেন?':' এর প্রিমিয়াম বন্ধ করবেন?')))return;db.collection('users').doc(x.id).set({premium:on},{merge:true}).catch(e=>alert('সংরক্ষণ হয়নি: '+e.code))};
-  r.append(l,bt);box.appendChild(r)})
+  const bw=document.createElement('div');bw.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
+   [['d','দাখিল'],['a','আলিম']].forEach(([k,t])=>{const on=L[k],bt=document.createElement('button');bt.type='button';bt.className='btn'+(on?' o':'');bt.style.fontSize='14px';bt.textContent=t+(on?' বন্ধ করুন':' দিন');
+    bt.onclick=()=>{if(!confirm((x.name||who(x)||x.id)+' — '+t+(on?' প্রিমিয়াম বন্ধ করবেন?':' প্রিমিয়াম দেবেন?')))return;const nd=k==='d'?!on:L.d,na=k==='a'?!on:L.a;db.collection('users').doc(x.id).set({pDakhil:nd,pAlim:na,premium:nd||na},{merge:true}).catch(e=>alert('সংরক্ষণ হয়নি: '+e.code))};bw.appendChild(bt)});
+   r.append(l,bw);box.appendChild(r)})
 }
 function adminStart(){
  if(!adminBuilt){adminBuilt=true;
   $('aq').oninput=renderUsers;
-  $('aub').onclick=()=>{const id=$('au').value.trim();if(!id)return;db.collection('users').doc(id).set({premium:true},{merge:true}).then(()=>{$('au').value='';alert('প্রিমিয়াম দেওয়া হয়েছে')}).catch(e=>alert('সংরক্ষণ হয়নি: '+e.code))};
+  $('aub').onclick=()=>{const id=$('au').value.trim();if(!id)return;db.collection('users').doc(id).set({pDakhil:/d/.test($('aus').value),pAlim:/a/.test($('aus').value),premium:true},{merge:true}).then(()=>{$('au').value='';alert('প্রিমিয়াম দেওয়া হয়েছে')}).catch(e=>alert('সংরক্ষণ হয়নি: '+e.code))};
   const nb=$('an');nb.textContent='';
   document.querySelectorAll('[data-note]').forEach(a=>{const w=document.createElement('div');w.style.marginBottom='10px';
    const t=document.createElement('b');t.textContent=a.querySelector('.tag').textContent+' — '+a.querySelector('h3').textContent;
@@ -418,12 +423,12 @@ function adminStart(){
 /* ===== ইউজার ড্যাশবোর্ড ===== */
 function dmsg(t,ok){const m=$('dms');m.textContent=t||'';m.className='msg '+(ok?'o':'e')}
 function renderDash(){
- const u=cu;$('dout').style.display=u?'none':'block';$('din').style.display=u?'block':'none';if(!u)return;
- const nm=((ud&&ud.name)||u.displayName||'ব্যবহারকারী'),p=document.body.classList.contains('prem'),id=who({email:u.email||''});
+ const u=cu;$('hav').style.display=u?'grid':'none';$('dout').style.display=u?'none':'block';$('din').style.display=u?'block':'none';if(!u)return;
+ const nm=((ud&&ud.name)||u.displayName||'ব্যবহারকারী'),p=document.body.classList.contains('prem'),L={d:document.body.classList.contains('pd'),a:document.body.classList.contains('pa')},id=who({email:u.email||''});
  const dt=ud&&ud.createdAt&&ud.createdAt.toDate?ud.createdAt.toDate():(u.metadata&&u.metadata.creationTime?new Date(u.metadata.creationTime):null);
- $('dav').textContent=nm.trim().charAt(0)||'শ';$('dnm').textContent=nm;$('did').textContent=id;
- $('dbd').textContent=p?'⭐ প্রিমিয়াম সদস্য':'সাধারণ সদস্য';$('dbd').className='dbd'+(p?' on':'');
- $('dr1').textContent=nm;$('dr2').textContent=id;$('dr3').textContent=dt?dt.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}):'—';$('dr4').textContent=isAdm?'অ্যাডমিন':(p?'প্রিমিয়াম':'সাধারণ');
+ setAv($('dav'),nm);setAv($('hav'),nm);$('dnm').textContent=nm;$('did').textContent=id;
+ $('dbd').textContent=p?lvT(L)+' প্রিমিয়াম':'সাধারণ সদস্য';$('dbd').className='dbd'+(p?' on':'');
+ $('pmt').textContent=L.d&&L.a?'দাখিল ও আলিম — দুটো প্যাকেজেরই অ্যাক্সেস চালু আছে।':L.d?'আপনার দাখিল প্রিমিয়াম চালু আছে। চাইলে আলিম প্যাকেজটিও নিতে পারেন।':L.a?'আপনার আলিম প্রিমিয়াম চালু আছে। চাইলে দাখিল প্যাকেজটিও নিতে পারেন।':'';$('dr1').textContent=nm;$('dr2').textContent=id;$('dr3').textContent=dt?dt.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}):'—';$('dr4').textContent=isAdm?'অ্যাডমিন':(p?lvT(L).replace('⭐ ','')+' প্রিমিয়াম':'সাধারণ');
  if(document.activeElement!==$('dni'))$('dni').value=nm;
  const own=rvAll.find(r=>r.id===u.uid),b=$('drv');b.textContent='';
  if(own){const st=document.createElement('div');st.className='rst';st.textContent=stars(own.rating);const t=document.createElement('p');t.style.margin='6px 0';t.textContent='“'+own.text+'”';b.append(st,t)}
@@ -434,6 +439,17 @@ $('dsv').onclick=()=>{if(!cu)return;const n=$('dni').value.trim().slice(0,60);if
  cu.updateProfile({displayName:n}).then(()=>db.collection('users').doc(cu.uid).set({name:n},{merge:true})).then(()=>{ud=Object.assign({},ud,{name:n});$('wl').textContent='স্বাগতম, '+n;renderDash();dmsg('নাম আপডেট হয়েছে।',true)}).catch(e=>dmsg('সংরক্ষণ হয়নি: '+(e.code||'')))
  .finally(()=>$('dsv').disabled=false)};
 $('dlo').onclick=()=>auth&&auth.signOut();
+function setAv(el,nm){const f=nm.trim().charAt(0)||'শ',src=(ud&&ud.photo)||(cu&&cu.photoURL)||'';el.textContent='';
+ if(src){const i=document.createElement('img');i.alt='';i.referrerPolicy='no-referrer';i.onerror=()=>{el.textContent=f};i.src=src;el.appendChild(i)}else el.textContent=f}
+function pmsg(t,ok){const m=$('dpg');m.textContent=t||'';m.style.cssText='display:block;margin-top:8px;color:'+(ok?'#ffd466':'#ffb4a8')}
+$('dfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!cu)return;
+ if(!/^image\//.test(f.type))return pmsg('শুধু ছবি দিন।');if(f.size>8e6)return pmsg('ছবি ৮ MB-এর বেশি হতে পারবে না।');
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const S=128,c=document.createElement('canvas');c.width=c.height=S;const m=Math.min(im.width,im.height);
+  c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);
+  pmsg('সংরক্ষণ হচ্ছে...',true);
+  db.collection('users').doc(cu.uid).set({photo:c.toDataURL('image/jpeg',.82)},{merge:true}).then(()=>pmsg('ছবি আপডেট হয়েছে।',true)).catch(er=>pmsg('সংরক্ষণ হয়নি: '+(er.code||'')))};
+  im.onerror=()=>pmsg('ছবিটি পড়া যায়নি।');im.src=r.result};r.onerror=()=>pmsg('ছবিটি পড়া যায়নি।');r.readAsDataURL(f)};
+$('dpr').onclick=()=>{if(!cu)return;db.collection('users').doc(cu.uid).set({photo:firebase.firestore.FieldValue.delete()},{merge:true}).then(()=>pmsg('ডিফল্ট ছবিতে ফিরে এসেছে।',true)).catch(er=>pmsg('সংরক্ষণ হয়নি: '+(er.code||'')))};
 
 /* ===== রিভিউ ও রেটিং ===== */
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
