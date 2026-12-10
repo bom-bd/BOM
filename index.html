@@ -401,6 +401,7 @@ a.back:not(.backb){display:none}
 body.adm .ebe{display:inline-block}
 .ebed{display:none;flex-basis:100%;gap:8px;flex-wrap:wrap}
 .ebed.on{display:flex}.ebed .ai{flex:1;min-width:180px}
+body:not(.adm) .ebed{display:none!important}
 </style>
 </head>
 <body>
@@ -892,7 +893,7 @@ function render(){
   if(inp&&document.activeElement!==inp)inp.value=url})}
 window.ebGate=function(u,isA){
  document.body.classList.toggle('li',!!u);
- if(unsub){unsub();unsub=null}EB={};bad=false;render();
+ if(unsub){unsub();unsub=null}EB={};bad=false;if(!isA)page.querySelectorAll('.ebed.on').forEach(x=>x.classList.remove('on'));render();
  if(!u||typeof db==='undefined'||!db)return;
  unsub=db.collection('ebooks').onSnapshot(s=>{EB={};s.forEach(d=>{EB[d.id]=(d.data()&&d.data().url)||''});bad=false;render()},e=>{console.error(e);bad=true;render()})};
 page.addEventListener('click',e=>{
