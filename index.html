@@ -317,13 +317,56 @@ a.back:not(.backb){display:none}
 @keyframes fdShine{to{background-position:-200% 0}}
 @keyframes fdTw{0%,100%{opacity:0;transform:translateY(0) scale(.6)}50%{opacity:1;transform:translateY(-10px) scale(1)}}
 @media (prefers-reduced-motion:reduce){.card.tc.fd,.card.tc.fd *,.card.tc.fd .tp::before,.card.tc.fd .tp::after,.fdb{animation:none!important}.fd .fds{display:none}}
+#v-routine .rtg{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 8px}
+#v-routine .rtg button{font:inherit;font-weight:700;padding:10px 20px;border-radius:99px;border:1.5px solid #e0a52688;background:var(--surface);color:var(--text);cursor:pointer}
+#v-routine .rtg button.on{background:linear-gradient(180deg,#f6d365,#e0a526);color:#2a1c00;border-color:transparent}
+#v-routine .rtsub{text-align:center;color:var(--muted);font-size:14.5px;margin:0 auto 16px;max-width:620px}
+#v-routine .rts{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:18px;margin:0 auto 18px;max-width:760px;background:radial-gradient(120% 140% at 0% 0%,#1d5f42 0%,#0d2b20 55%,#06140e 100%);box-shadow:0 10px 28px #0008,0 0 0 1px #e0a52655}
+#v-routine .rts b{color:#f6d365}
+#v-routine .rtbar{height:12px;border-radius:99px;background:#ffffff22;overflow:hidden;margin:10px 0}
+#v-routine .rtbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6d365,#e0a526);transition:width .4s}
+#v-routine .rtr{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:14.5px}
+#v-routine .rtr label{display:flex;gap:8px;align-items:center}
+#v-routine .rtr input{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid #e0a52666;background:#0008;color:#fff;color-scheme:dark}
+#v-routine .rtgo{font:inherit;font-weight:700;padding:8px 16px;border-radius:99px;border:0;background:linear-gradient(180deg,#f6d365,#e0a526);color:#2a1c00;cursor:pointer}
+#v-routine .rth{max-width:760px;margin:0 auto 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 16px}
+#v-routine .rth summary{cursor:pointer;font-weight:700}
+#v-routine .rth p{color:var(--muted);font-size:14.5px;margin-top:8px}
+#v-routine .rtc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#v-routine .rtc span{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--border)}
+#v-routine .rtw{max-width:980px;margin:0 auto 14px;border:1px solid var(--border);border-radius:16px;background:var(--surface);overflow:hidden}
+#v-routine .rtw>summary{cursor:pointer;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#v-routine .rtw>summary small{color:var(--muted);font-weight:600}
+#v-routine .rtds{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;padding:0 12px 14px}
+#v-routine .rtd{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--bg)}
+#v-routine .rtd.today{border-color:#e0a526;box-shadow:0 0 0 2px #e0a52666}
+#v-routine .rtd.ok{opacity:.7}
+#v-routine .rtd h4{display:flex;justify-content:space-between;gap:6px;font-size:16px;margin-bottom:4px}
+#v-routine .rtd h4 small{color:var(--muted);font-weight:600;font-size:13px}
+#v-routine .rtt{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--border);cursor:pointer}
+#v-routine .rtt input{width:20px;height:20px;accent-color:#e0a526;margin-top:2px;flex:none}
+#v-routine .rtk{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:99px;background:color-mix(in srgb,var(--primary) 16%,transparent);color:var(--primary);margin-right:6px}
+#v-routine .rtk.r,#v-routine .rtk.v{background:#e0a52624;color:#b7791f}
+#v-routine .rtk.t,#v-routine .rtk.p{background:#d6336c20;color:#d6336c}
+#v-routine .rtn{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.7;word-break:break-word}
+#v-routine .rtl{unicode-bidi:plaintext;text-align:start}
+#v-routine .rtt{display:block;padding:9px 0;border-top:1px dashed var(--border);cursor:default}
+#v-routine .rtq{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+#v-routine .rtrw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 6px;border-radius:8px;cursor:pointer}
+#v-routine .rtrw:hover{background:color-mix(in srgb,var(--primary) 8%,transparent)}
+#v-routine .rtlx{flex:1;font-size:14.5px;line-height:1.6;unicode-bidi:plaintext;text-align:start;word-break:break-word}
+#v-routine .rtrw input{width:22px;height:22px;accent-color:#e0a526;flex:none;margin:0}
+#v-routine .rtrw input:disabled{opacity:.4;cursor:not-allowed}
+#v-routine .rtacc{margin-top:12px;font-size:13.5px}
+#v-routine .rts a.rtgo{text-decoration:none;display:inline-block}
+#v-routine .rtm{color:#ffb4a8;font-size:13.5px;margin-top:8px}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a href="#" class="logo"><i class="lg" role="img" aria-label="BOM লোগো"></i>Bangladesh Online Madrasah</a>
 <nav id="nav"><ul>
-<li><a href="#">হোম</a></li><li><a href="#paths">কোর্স</a></li><li><a href="#syllabus">সিলেবাস</a></li><li><a href="#premium" class="pm">⭐ প্রিমিয়াম<span class="fl"> সাবস্ক্রিপশন</span></a></li><li id="adminLi" style="display:none"><a href="#admin">🛠 অ্যাডমিন</a></li><li id="dashLi" style="display:none"><a href="#dashboard" class="pm">👤 প্রোফাইল</a></li><li><a href="#">শিখুন</a></li><li><a href="#teachers">শিক্ষকবৃন্দ</a></li><li><a href="#">পরীক্ষা</a></li><li><a href="#">ই-বুক</a></li><li><a href="#">ফলাফল</a></li><li class="mo"><a href="#login">লগইন / সাইন আপ</a></li>
+<li><a href="#">হোম</a></li><li><a href="#paths">কোর্স</a></li><li><a href="#syllabus">সিলেবাস</a></li><li><a href="#routine">📅 রুটিন</a></li><li><a href="#premium" class="pm">⭐ প্রিমিয়াম<span class="fl"> সাবস্ক্রিপশন</span></a></li><li id="adminLi" style="display:none"><a href="#admin">🛠 অ্যাডমিন</a></li><li id="dashLi" style="display:none"><a href="#dashboard" class="pm">👤 প্রোফাইল</a></li><li><a href="#">শিখুন</a></li><li><a href="#teachers">শিক্ষকবৃন্দ</a></li><li><a href="#">পরীক্ষা</a></li><li><a href="#">ই-বুক</a></li><li><a href="#">ফলাফল</a></li><li class="mo"><a href="#login">লগইন / সাইন আপ</a></li>
 </ul></nav>
 <a href="#dashboard" class="av" id="hav" style="display:none" aria-label="আমার প্রোফাইল"></a>
 <a href="#login" class="btn hd" id="lb">লগইন</a>
@@ -442,6 +485,16 @@ a.back:not(.backb){display:none}
 <div class="card"><div class="ic">⭐</div><h3>আমার রিভিউ</h3><div id="drv"></div><div class="dl"><a class="btn o" href="#reviews">রিভিউ পেজে যান</a></div></div>
 <div class="card"><div class="ic">🔗</div><h3>দ্রুত লিংক</h3><div class="dl"><a class="btn o" href="#paths">কোর্স সমূহ</a><a class="btn o" href="#syllabus">সিলেবাস</a><a class="btn o" href="#teachers">শিক্ষকবৃন্দ</a><button class="btn o" id="dlo" type="button">লগআউট</button></div></div>
 </div></div></div></div>
+<div class="bv" id="v-routine"><div class="wrap" style="padding-top:30px;padding-bottom:30px">
+<div class="head"><h2>📅 ৯০ দিনের রুটিন</h2><p>দাখিল ২০২৭ — Mission Golden A+। আপনার বিভাগ বেছে নিন, প্রতিদিনের কাজ শেষ হলে টিক দিন।</p></div>
+<div class="rtg" id="rtg"><button type="button" data-g="sci">🔬 বিজ্ঞান বিভাগ</button><button type="button" data-g="hum">📖 মানবিক বিভাগ</button></div>
+<div class="rtg" id="rto" style="display:none"><button type="button" data-o="mn">ঐচ্ছিক: মানতিক</button><button type="button" data-o="ag">ঐচ্ছিক: কৃষিশিক্ষা</button></div>
+<p class="rtsub" id="rtsub"></p>
+<div class="rts" id="rts"></div>
+<details class="rth"><summary>কীভাবে ব্যবহার করবে</summary><p>১) রুটিনের দিন ধরে পড়ো, ঐ দিনেই টপিক শুরু করো। ২) প্রতিটা টপিক এই ধাপে শেষ করো: পড়া → MCQ → CQ → SQ। ৩) অধ্যায়ের MCQ-তে ৮০%-এর কম পেলে সেটা "দুর্বল টপিক" হিসেবে লিখে রাখো। ৪) রিভিশন ১: পড়ার ৭ দিন পর (রুটিনে নিজে থেকে আসবে)। রিভিশন ২: শেষ দিকে পুরো বিষয় ধরে। আরবি ১ম পত্র ও হাদীস শরীফে দিনে ৬টি করে অধ্যায় আছে, শেষে ২ দিন করে রিভিশন। টিক চিহ্ন আপনার ফোন/ব্রাউজারেই সংরক্ষিত থাকে।</p><div class="rtc" id="rtc"></div></details>
+<div id="rtb"></div>
+<a class="back backb" href="#">← হোমে ফিরুন</a>
+</div></div>
 <div class="bv" id="v-admin"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a>
 <div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div>
 <div class="adm-only"><div class="head"><h2>🛠 অ্যাডমিন প্যানেল</h2><p>ইউজারদের প্রিমিয়াম দিন বা বন্ধ করুন</p></div>
@@ -488,6 +541,71 @@ function tick(){const now=Date.now();cs.forEach(({e,r})=>{r.textContent='';
  const s=Math.floor(t/1000),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60],l=['দিন','ঘণ্টা','মিনিট','সেকেন্ড'];
  v.forEach((x,i)=>{const u=document.createElement('div');u.className='cdu';const b=document.createElement('b');b.textContent=bn(x,i>0);const m=document.createElement('small');m.textContent=l[i];u.append(b,m);r.appendChild(u)})})}
 tick();setInterval(tick,1000)})();
+/* ===== ৯০ দিনের রুটিন ===== */
+(function(){const R={"S":[{"i":"ar1","n":"আরবি ১ম পত্র","c":"#e5533d","t":["عبادة الله بالإخلاص","القرآن كتاب الله","الإسلام ديننا","عبقرية سيدنا عمر (رضي الله عنه)","زيارة حصن لال باغ","الرفق بالحيوان","العدل والإنصاف","الرحلة إلى مكة المكرمة","خلق حسن","دعوة الإسلام في بنغلاديش","تلويث البيئة","الوطن","المحافظة على بيئتنا الطبيعية","البيع والشراء","المساواة","الإمام الأعظم أبو حنيفة (رحمه الله)","في المطار","حضن الأمهات","الشبكة العالمية","الحوار مع الأجنبي","الدعاء","بلاد الحرمين الشريفين"],"s":""},{"i":"hd","n":"হাদীস শরীফ","c":"#2e9b6a","t":["تعريف الحديث","باب السلام","باب الإستيذان","باب المصافحة والمعانقة","باب القيام","باب العطاس والتثاؤب","باب الضحك وأقسامه","باب الإسمامي","باب حفظ اللسان والغيبة والشتم","باب الوعد","باب المزاح","باب المفاخرة والعصبية","باب البر والصلة","باب الشفقة والرحمة على الخلق","باب الحب في الله ومن الله","باب ما ينهى عنه من التهاجر والتقاطع واتباع العورات","باب الحذر والتأني في الأمور","باب الرفق والحياء وحسن الخلق","باب الغضب والكبر","باب الظلم","باب الأمر بالمعروف والنهي عن المنكر","باب آداب الأطعمة","باب الصدقة","باب عذاب النار","باب نعم الجنة","باب كسب الحلال","باب الصدق في التجارة","باب الفتن","باب السكران","باب الإرهاب","باب إيذاء النساء","হাদীস পরিচিতি ও উসূলে হাদীস","হাদীস মুখস্থ"],"s":""},{"i":"ar2","n":"আরবি ২য় পত্র","c":"#d9822b","t":["علم الصرف","علم النحو","কাওয়াইদ যাচাই","আরবি থেকে বাংলায় অনুবাদ","বাংলা থেকে আরবি অনুবাদ","الطلب والرسالة والأمثال","الإنشاء"],"s":""},{"i":"bn1","n":"বাংলা ১ম পত্র","c":"#9b3fbf","t":["প্রত্যুপকার","সুভা","বই পড়া","নিরীহ বাঙালি","পল্লিসাহিত্য","মানুষ মুহম্মদ (স.)","নিমগাছ","উপেক্ষিত শক্তির উদ্বোধন","প্রবাস বন্ধু","মমতাদি","একুশের গল্প","আমাদের নতুন গৌরবগাথা","বন্দনা","কপোতাক্ষ নদ","প্রাণ","জীবন বিনিময়","উমর ফারুক","সেইদিন এই মাঠ","যাব আমি তোমার দেশে","আমার দেশ","বৃষ্টি","আমি কোনো আগন্তুক নই","তোমাকে পাওয়ার জন্যে হে স্বাধীনতা","বোশেখ"],"s":""},{"i":"bn2","n":"বাংলা ২য় পত্র","c":"#c2287a","t":["MCQ: পরিচ্ছেদ ১–৫","অনুচ্ছেদ","MCQ: পরিচ্ছেদ ৬–১০","চিঠি / সংবাদ","MCQ: পরিচ্ছেদ ১১–১৫","সারাংশ / সারমর্ম","MCQ: পরিচ্ছেদ ১৬–২০","ভাবসম্প্রসারণ","MCQ: পরিচ্ছেদ ২১–২৫","প্রতিবেদন / রচনা","MCQ: পরিচ্ছেদ ২৬–৩০","MCQ: পরিচ্ছেদ ৩১–৩৫","MCQ: পরিচ্ছেদ ৩৬–৪০","MCQ: পরিচ্ছেদ ৪১–৪৩"],"s":""},{"i":"en1","n":"ইংরেজি ১ম পত্র","c":"#1f8f5f","t":["Unit 1: Sense of Self","Unit 2: Climate Change","Unit 3: Pastimes","Unit 4: Events and Festivals","Unit 5: Problems Around Us","Unit 6: Our Neighbours","Unit 7: People Who Stand Out","Unit 8: World Heritage","Unit 9: Unconventional Jobs","Unit 10: Dreams","Unit 11: Reading from English Literature","Unit 12: Roots","Unit 13: Loneliness","Unit 14: Renewable Energy","Unit 15: Media and Modes of E-communication","Unit 16: Graffiti","Information Transfer","Summary","Column / Table Completion","Re-arranging","Poem Questions","Story Question","Story Writing","Dialogue Writing"],"s":""},{"i":"en2","n":"ইংরেজি ২য় পত্র","c":"#2b5fd9","t":["Gap Filling With Clues","Substitution Table","Right Forms of Verbs","Changing Sentence","Tag Questions","Suffix & Prefix","Preposition","Connectors","Punctuation","Paragraph Writing","E-mail / Application","Composition"],"s":""},{"i":"qr","n":"কুরআন মাজীদ ও তাজভীদ","c":"#8a5a2b","t":["সূরা বাকারা","সূরা আলে ইমরান","নির্বাচিত বিষয়সমূহ","তাজভিদ শিক্ষা"],"s":""},{"i":"aq","n":"আকাইদ ও ফিকহ","c":"#7b3fa0","t":["আদ দীন","আল্লাহর উপর বিশ্বাস","রসুলগণের উপর বিশ্বাস","আসমানি কিতাবসমূহের উপর বিশ্বাস","পরকালের উপর বিশ্বাস","ঈমান বিল কদর","ইলমুল বেলায়েত","ইলমে ফিকহের পরিচয় ও ইতিহাস","আল ফিকহ- কুদুরি","আল আখলাক (নৈতিক চরিত্র)","উসূলুল ফিকহ"],"s":""},{"i":"ih","n":"ইসলামের ইতিহাস","c":"#3a7bd5","t":["প্রাক-ইসলামি পটভূমি ও রসুল (স.) এর মক্কা জীবন","হযরত মুহাম্মদ (স.) এর মদিনা জীবন","খুলাফায়ে রাশেদিন","ভারতীয় উপমহাদেশে মুসলমানদের আগমন","বাংলাদেশে ইসলাম"],"s":""},{"i":"mn","n":"মানতিক","c":"#c026d3","t":["علم المنطق","تصديق و تصور","دلالة","مركب","مفهوم","كلي و جزئي","معرف","قضية","عكس","تناقض","قياس","برهان و استقراء، تمثيل"],"s":""},{"i":"mt","n":"গণিত","c":"#1d6fd8","t":["বাস্তব সংখ্যা","পরিসংখ্যান","সেট ও ফাংশন","বীজগাণিতিক রাশি","সূচক ও লগারিদম","এক চলকবিশিষ্ট সমীকরণ","রেখা, কোণ ও ত্রিভুজ","ব্যবহারিক জ্যামিতি","বৃত্ত","ত্রিকোণমিতিক অনুপাত","দূরত্ব ও উচ্চতা","বীজগাণিতিক অনুপাত ও সমানুপাত","দুই চলকবিশিষ্ট সরল সহসমীকরণ","সসীম ধারা","অনুপাত, সদৃশতা ও প্রতিসমতা","ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য","পরিমিতি"],"s":"03232032332102003"},{"i":"hm","n":"উচ্চতর গণিত","c":"#6d3fd9","t":["সেট ও ফাংশন","বীজগাণিতিক রাশি","জ্যামিতি","জ্যামিতিক অঙ্কন","সমীকরণ","অসমতা","ত্রিকোণমিতি","সূচকীয় ও লগারিদমীয় ফাংশন","দ্বিপদী বিস্তৃতি","স্থানাঙ্ক জ্যামিতি","সমতলীয় ভেক্টর","অসীম ধারা","ঘন জ্যামিতি","সম্ভাবনা"],"s":"23230033322213"},{"i":"ph","n":"পদার্থবিজ্ঞান","c":"#e8590c","t":["ভৌত রাশি এবং তাদের পরিমাপ","তরঙ্গ ও শব্দ","গতি","বল","কাজ, ক্ষমতা ও শক্তি","পদার্থের অবস্থা ও চাপ","বস্তুর ওপর তাপের প্রভাব","আলোর প্রতিফলন","আলোর প্রতিসরণ","স্থির বিদ্যুৎ","চল বিদ্যুৎ","বিদ্যুতের চৌম্বক ক্রিয়া","তেজস্ক্রিয়তা ও ইলেকট্রনিকস"],"s":"0133322333300"},{"i":"ch","n":"রসায়ন","c":"#d6336c","t":["রসায়নের ধারণা","পদার্থের অবস্থা","পদার্থের গঠন","পর্যায় সারণি","এসিড-ক্ষারক সমতা","রাসায়নিক বন্ধন","আমাদের জীবনে রসায়ন","মোলের ধারণা ও রাসায়নিক গণনা","রাসায়নিক বিক্রিয়া","রসায়ন ও শক্তি","খনিজ সম্পদ: ধাতু-অধাতু","খনিজ সম্পদ: জীবাশ্ম"],"s":"002330131333"},{"i":"bi","n":"জীববিজ্ঞান","c":"#2f9e44","t":["জীবকোষ ও টিস্যু","জীবনীশক্তি","খাদ্য, পুষ্টি এবং পরিপাক","সমন্বয়","জীবের প্রজনন","জীবের বংশগতি ও জৈব অভিব্যক্তি","জীবন পাঠ","কোষ বিভাজন","জীবপ্রযুক্তি","জীবে পরিবহন","গ্যাসীয় বিনিময়","রেচন প্রক্রিয়া","দৃঢ়তা প্রদান ও চলন","জীবের পরিবেশ"],"s":"33233302121310"},{"i":"ag","n":"কৃষিশিক্ষা","c":"#5c940d","t":["কৃষি প্রযুক্তি","কৃষি উপকরণ","কৃষি ও জলবায়ু","কৃষিজ উৎপাদন","বনায়ন","কৃষি সমবায়","পারিবারিক খামার"],"s":""},{"i":"ic","n":"তথ্য ও যোগাযোগ প্রযুক্তি","c":"#0c8599","t":["তথ্য ও যোগাযোগ প্রযুক্তি ও আমাদের বাংলাদেশ","কম্পিউটার রক্ষণাবেক্ষণ ও সাইবার নিরাপত্তা","ইন্টারনেট ও ওয়েব পরিচিতি","আমার লেখালেখি ও হিসাব","মাল্টিমিডিয়া ও গ্রাফিক্স","প্রোগ্রামিংয়ের মাধ্যমে সমস্যার সমাধান"],"s":""}],"G":{"sci":[0,1,2,3,4,5,6,7,8,11,17,12,13,14,15],"hmn":[0,1,2,3,4,5,6,7,8,11,17,9,10],"hag":[0,1,2,3,4,5,6,7,8,11,17,9,16]},"D":{"sci":[[["n",0,1,6,""]],[["n",0,7,12,""]],[["n",0,13,18,""]],[["n",0,19,22,""]],[["r",0,1,11]],[["r",0,12,22]],[["n",1,1,6,""]],[["n",1,7,12,""]],[["n",1,13,18,""]],[["n",1,19,24,""]],[["n",1,25,30,""]],[["n",1,31,33,""]],[["r",1,1,16]],[["r",1,17,33]],[["n",5,1,4,""]],[["n",11,1,2,""]],[["n",12,1,2,""]],[["n",15,1,2,""],["n",3,1,4,""]],[["n",13,1,2,""]],[["n",14,1,2,""]],[["n",4,1,3,""],["n",7,1,1,"১ম অংশ"]],[["n",7,1,1,"২য় অংশ"],["r",5,1,4,""]],[["n",6,1,3,""],["n",8,1,3,""],["r",11,1,2,""]],[["n",2,1,4,""],["r",12,1,2,""]],[["n",17,1,3,""],["r",15,1,2,""],["r",3,1,4,""]],[["n",5,5,8,""],["r",13,1,2,""]],[["n",11,3,4,""],["r",14,1,2,""]],[["n",12,3,4,""],["r",4,1,3,""],["r",7,1,1,"১ম অংশ"]],[["n",15,3,4,""],["n",3,5,8,""],["r",7,1,1,"২য় অংশ"]],[["n",13,3,4,""],["r",6,1,3,""],["r",8,1,3,""]],[["n",14,3,4,""],["r",2,1,4,""]],[["n",4,4,6,""],["r",17,1,3,""]],[["n",5,9,12,""],["r",5,5,8,""]],[["n",11,5,6,""],["r",11,3,4,""]],[["n",6,4,6,""],["n",8,4,6,""],["r",12,3,4,""]],[["n",12,5,6,""],["r",15,3,4,""],["r",3,5,8,""]],[["n",15,5,6,""],["n",3,9,12,""],["r",13,3,4,""]],[["n",13,5,6,""],["r",14,3,4,""]],[["n",14,5,6,""],["r",4,4,6,""]],[["n",5,13,16,""],["r",5,9,12,""]],[["n",11,7,8,""],["r",11,5,6,""]],[["n",4,7,9,""],["n",7,2,2,"১ম অংশ"],["r",6,4,6,""],["r",8,4,6,""]],[["n",7,2,2,"২য় অংশ"],["r",12,5,6,""]],[["n",12,7,8,""],["r",15,5,6,""],["r",3,9,12,""]],[["n",15,7,8,""],["r",13,5,6,""]],[["n",5,17,18,""],["r",14,5,6,""]],[["n",11,9,10,""],["n",3,13,16,""],["r",5,13,16,""]],[["n",13,7,8,""],["r",11,7,8,""]],[["n",14,7,8,""],["r",4,7,9,""],["r",7,2,2,"১ম অংশ"]],[["n",6,7,9,""],["n",8,7,9,""],["r",7,2,2,"২য় অংশ"]],[["n",2,5,7,""],["r",12,7,8,""]],[["n",17,4,6,""],["r",15,7,8,""]],[["n",12,9,10,""],["r",5,17,18,""]],[["n",15,9,10,""],["r",11,9,10,""],["r",3,13,16,""]],[["n",4,10,12,""],["r",13,7,8,""]],[["n",5,19,20,""],["r",14,7,8,""]],[["n",11,11,12,""],["n",3,17,20,""],["r",6,7,9,""],["r",8,7,9,""]],[["n",13,9,10,""],["r",2,5,7,""]],[["n",14,9,10,""],["r",17,4,6,""]],[["n",12,11,12,""],["r",12,9,10,""]],[["n",15,11,12,""],["r",15,9,10,""]],[["n",5,21,22,""],["r",4,10,12,""]],[["n",11,13,14,""],["r",5,19,20,""]],[["n",6,10,12,""],["n",8,10,11,""],["r",11,11,12,""],["r",3,17,20,""]],[["n",4,13,14,""],["n",7,3,4,""],["r",13,9,10,""]],[["n",3,21,24,""],["r",14,9,10,""]],[["n",13,11,13,""],["r",12,11,12,""]],[["n",14,11,12,""],["r",15,11,12,""]],[["n",12,13,14,""],["r",5,21,22,""]],[["n",15,13,14,""],["r",11,13,14,""]],[["n",5,23,24,""],["r",6,10,12,""],["r",8,10,11,""]],[["n",11,15,17,""],["r",4,13,14,""],["r",7,3,4,""]],[["v",4,1,14],["v",0,1,22]],[["v",5,1,24],["v",1,1,33]],[["v",6,1,12],["v",2,1,7]],[["v",11,1,17],["v",3,1,24]],[["v",12,1,14],["v",7,1,4]],[["v",13,1,13],["v",8,1,11]],[["v",14,1,12],["v",17,1,6]],[["v",15,1,14]],[["w",0,0,0]],[["t",0,0,0,1]],[["v",4,1,14],["v",0,1,22]],[["w",0,0,0]],[["t",0,0,0,2]],[["v",5,1,24],["v",1,1,33]],[["w",0,0,0]],[["t",0,0,0,3]],[["w",0,0,0]],[["f",0,0,0]]],"hmn":[[["n",0,1,6,""]],[["n",0,7,12,""]],[["n",0,13,18,""]],[["n",0,19,22,""]],[["r",0,1,11]],[["r",0,12,22]],[["n",1,1,6,""]],[["n",1,7,12,""]],[["n",1,13,18,""]],[["n",1,19,24,""]],[["n",1,25,30,""]],[["n",1,31,33,""]],[["r",1,1,16]],[["r",1,17,33]],[["n",5,1,4,""]],[["n",11,1,2,""],["n",3,1,4,""]],[["n",4,1,3,""],["n",7,1,1,"১ম অংশ"]],[["n",7,1,1,"২য় অংশ"]],[["n",6,1,3,""],["n",8,1,3,""]],[["n",10,1,3,""],["n",2,1,4,""]],[["k",0,0,0]],[["n",17,1,3,""],["r",5,1,4,""]],[["n",9,1,3,""],["r",11,1,2,""],["r",3,1,4,""]],[["n",5,5,8,""],["r",4,1,3,""],["r",7,1,1,"১ম অংশ"]],[["n",11,3,4,""],["n",3,5,8,""],["r",7,1,1,"২য় অংশ"]],[["n",4,4,6,""],["r",6,1,3,""],["r",8,1,3,""]],[["n",5,9,12,""],["r",10,1,3,""],["r",2,1,4,""]],[["k",0,0,0]],[["n",11,5,6,""],["r",17,1,3,""]],[["n",6,4,6,""],["n",8,4,6,""],["r",9,1,3,""]],[["n",10,4,6,""],["n",3,9,12,""],["r",5,5,8,""]],[["n",5,13,16,""],["r",11,3,4,""],["r",3,5,8,""]],[["n",11,7,8,""],["r",4,4,6,""]],[["n",4,7,9,""],["n",7,2,2,"১ম অংশ"],["r",5,9,12,""]],[["k",0,0,0]],[["n",7,2,2,"২য় অংশ"],["r",11,5,6,""]],[["n",5,17,18,""],["r",6,4,6,""],["r",8,4,6,""]],[["n",11,9,10,""],["n",3,13,16,""],["r",10,4,6,""],["r",3,9,12,""]],[["n",6,7,9,""],["n",8,7,9,""],["r",5,13,16,""]],[["n",10,7,9,""],["n",2,5,7,""],["r",11,7,8,""]],[["n",17,4,6,""],["r",4,7,9,""],["r",7,2,2,"১ম অংশ"]],[["k",0,0,0]],[["n",9,4,5,""],["r",7,2,2,"২য় অংশ"]],[["n",4,10,12,""],["r",5,17,18,""]],[["n",5,19,20,""],["r",11,9,10,""],["r",3,13,16,""]],[["n",11,11,12,""],["n",3,17,20,""],["r",6,7,9,""],["r",8,7,9,""]],[["n",5,21,22,""],["r",10,7,9,""],["r",2,5,7,""]],[["n",11,13,14,""],["r",17,4,6,""]],[["k",0,0,0]],[["n",6,10,12,""],["n",8,10,11,""],["r",9,4,5,""]],[["n",10,10,12,""],["r",4,10,12,""]],[["n",4,13,14,""],["n",7,3,4,""],["r",5,19,20,""]],[["n",3,21,24,""],["r",11,11,12,""],["r",3,17,20,""]],[["n",5,23,24,""],["r",5,21,22,""]],[["n",11,15,17,""],["r",11,13,14,""]],[["v",4,1,14],["v",0,1,22]],[["v",5,1,24],["v",1,1,33]],[["v",6,1,12],["v",2,1,7]],[["v",11,1,17],["v",3,1,24]],[["v",7,1,4]],[["v",8,1,11]],[["v",17,1,6]],[["v",9,1,5]],[["v",10,1,12]],[["p",4,1,14],["p",0,1,22]],[["p",5,1,24],["p",1,1,33]],[["p",6,1,12],["p",2,1,7]],[["p",11,1,17],["p",3,1,24]],[["p",7,1,4]],[["p",8,1,11]],[["p",17,1,6]],[["p",9,1,5]],[["p",10,1,12]],[["v",4,1,14],["v",0,1,22]],[["w",0,0,0]],[["t",0,0,0,1]],[["v",5,1,24],["v",1,1,33]],[["w",0,0,0]],[["t",0,0,0,2]],[["v",6,1,12],["v",2,1,7]],[["w",0,0,0]],[["t",0,0,0,3]],[["v",11,1,17],["v",3,1,24]],[["w",0,0,0]],[["t",0,0,0,4]],[["v",7,1,4]],[["w",0,0,0]],[["t",0,0,0,5]],[["w",0,0,0]],[["f",0,0,0]]],"hag":[[["n",0,1,6,""]],[["n",0,7,12,""]],[["n",0,13,18,""]],[["n",0,19,22,""]],[["r",0,1,11]],[["r",0,12,22]],[["n",1,1,6,""]],[["n",1,7,12,""]],[["n",1,13,18,""]],[["n",1,19,24,""]],[["n",1,25,30,""]],[["n",1,31,33,""]],[["r",1,1,16]],[["r",1,17,33]],[["n",5,1,4,""]],[["n",11,1,2,""],["n",3,1,4,""]],[["n",4,1,3,""],["n",7,1,1,"১ম অংশ"]],[["n",7,1,1,"২য় অংশ"]],[["n",6,1,3,""],["n",8,1,3,""]],[["n",2,1,4,""]],[["k",0,0,0]],[["n",17,1,3,""],["r",5,1,4,""]],[["n",9,1,3,""],["r",11,1,2,""],["r",3,1,4,""]],[["n",16,1,4,""],["r",4,1,3,""],["r",7,1,1,"১ম অংশ"]],[["n",5,5,8,""],["r",7,1,1,"২য় অংশ"]],[["n",11,3,4,""],["n",3,5,8,""],["r",6,1,3,""],["r",8,1,3,""]],[["n",4,4,6,""],["r",2,1,4,""]],[["k",0,0,0]],[["n",5,9,12,""],["r",17,1,3,""]],[["n",11,5,6,""],["r",9,1,3,""]],[["n",6,4,6,""],["n",8,4,6,""],["r",16,1,4,""]],[["n",3,9,12,""],["r",5,5,8,""]],[["n",5,13,16,""],["r",11,3,4,""],["r",3,5,8,""]],[["n",11,7,8,""],["r",4,4,6,""]],[["k",0,0,0]],[["n",4,7,9,""],["n",7,2,2,"১ম অংশ"],["r",5,9,12,""]],[["n",7,2,2,"২য় অংশ"],["r",11,5,6,""]],[["n",5,17,18,""],["r",6,4,6,""],["r",8,4,6,""]],[["n",11,9,10,""],["n",3,13,16,""],["r",3,9,12,""]],[["n",6,7,9,""],["n",8,7,9,""],["r",5,13,16,""]],[["n",2,5,7,""],["r",11,7,8,""]],[["k",0,0,0]],[["n",17,4,6,""],["r",4,7,9,""],["r",7,2,2,"১ম অংশ"]],[["n",9,4,5,""],["r",7,2,2,"২য় অংশ"]],[["n",16,5,7,""],["r",5,17,18,""]],[["n",4,10,12,""],["r",11,9,10,""],["r",3,13,16,""]],[["n",5,19,20,""],["r",6,7,9,""],["r",8,7,9,""]],[["n",11,11,12,""],["n",3,17,20,""],["r",2,5,7,""]],[["k",0,0,0]],[["n",5,21,22,""],["r",17,4,6,""]],[["n",11,13,14,""],["r",9,4,5,""]],[["n",6,10,12,""],["n",8,10,11,""],["r",16,5,7,""]],[["n",4,13,14,""],["n",7,3,4,""],["r",4,10,12,""]],[["n",3,21,24,""],["r",5,19,20,""]],[["n",5,23,24,""],["r",11,11,12,""],["r",3,17,20,""]],[["k",0,0,0]],[["n",11,15,17,""],["r",5,21,22,""]],[["v",4,1,14],["v",0,1,22]],[["v",5,1,24],["v",1,1,33]],[["v",6,1,12],["v",2,1,7]],[["v",11,1,17],["v",3,1,24]],[["v",7,1,4]],[["v",8,1,11]],[["v",17,1,6]],[["v",9,1,5]],[["v",16,1,7]],[["p",4,1,14],["p",0,1,22]],[["p",5,1,24],["p",1,1,33]],[["p",6,1,12],["p",2,1,7]],[["p",11,1,17],["p",3,1,24]],[["p",7,1,4]],[["p",8,1,11]],[["p",17,1,6]],[["p",9,1,5]],[["p",16,1,7]],[["t",0,0,0,1]],[["v",4,1,14],["v",0,1,22]],[["w",0,0,0]],[["t",0,0,0,2]],[["v",5,1,24],["v",1,1,33]],[["w",0,0,0]],[["t",0,0,0,3]],[["v",6,1,12],["v",2,1,7]],[["w",0,0,0]],[["t",0,0,0,4]],[["v",11,1,17],["v",3,1,24]],[["w",0,0,0]],[["t",0,0,0,5]],[["w",0,0,0]],[["f",0,0,0]]]}};
+const $=id=>document.getElementById(id),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},ss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let g=ls('rt_g','sci'),o=ls('rt_o','mn'),st=ls('rt_s','2026-12-11'),dn={},acct=null;
+const gk=()=>g==='sci'?'sci':(o==='ag'?'hag':'hmn');
+const KT={k:'📆 সাপ্তাহিক রিভিউ',n:'📘 নতুন পড়া',r:'🔁 রিভিশন ১',v:'🧠 রিভিশন ২',p:'✍️ MCQ/CQ/SQ অনুশীলন',t:'📝 মডেল টেস্ট',w:'🎯 দুর্বল টপিক পূরণ',f:'🌙 শেষ প্রস্তুতি'};
+const key=(n,j,t)=>gk()+'_'+n+'_'+j+'_'+t,rows=tk=>'nr'.includes(tk[0])?tk[3]-tk[2]+1:1;
+const D0=()=>{const a=new Date(st+'T00:00:00');return isNaN(a)?new Date('2026-12-11T00:00:00'):a};
+function dt(n){const a=D0();a.setDate(a.getDate()+n-1);return a}
+const fd=(a,o)=>a.toLocaleDateString('bn-BD',o);
+function today(){const a=new Date();a.setHours(0,0,0,0);return Math.round((a-D0())/864e5)+1}
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function rm(t){const m=$('rtm');if(m)m.textContent=t||''}
+function sv(){ss('rt_g',g);ss('rt_o',o);ss('rt_s',st);if(acct&&typeof db!=='undefined'&&db)db.collection('users').doc(acct).set({rtG:g,rtO:o,rtS:st},{merge:true}).catch(()=>{})}
+function tx(t){const s=R.S[t[1]];
+ if('nr'.includes(t[0])){const n=t[2]===t[3]?bn(t[2]):bn(t[2])+'–'+bn(t[3]);return[s.n+' — টপিক '+n+(t[4]?' ('+t[4]+')':''),s.t.slice(t[2]-1,t[3]).map((x,k)=>bn(t[2]+k)+'. '+x+(s.s&&+s.s[t[2]+k-1]?' '+'★'.repeat(+s.s[t[2]+k-1]):'')),s.c]}
+ if('vp'.includes(t[0]))return[s.n,t[0]==='v'?'পুরো বিষয় একবার দেখে নিয়েছি':'অধ্যায়ভিত্তিক MCQ, CQ, SQ করেছি',s.c];
+ if(t[0]==='t')return['ফুল সিলেবাস মডেল টেস্ট '+bn(t[4]),'সময় ধরে পরীক্ষা দিয়েছি, ভুলগুলো দেখেছি','#d6336c'];
+ if(t[0]==='k')return['সাপ্তাহিক রিভিউ','এই সপ্তাহের MCQ আবার দেখেছি, দুর্বল টপিক লিখেছি','#e0a526'];
+ if(t[0]==='w')return['দুর্বল টপিক আবার পড়ো','৮০%-এর কম পাওয়া টপিকগুলো পূরণ করেছি','#e0a526'];
+ return['শেষ রিভিশন ও বিশ্রাম','হালকা পড়া, ভালো ঘুম, আর বেশি করে দোয়া। ইনশাআল্লাহ Golden A+!','#e0a526']}
+function cnt(n){const x=R.D[gk()][n-1];let a=0,m=0;x.forEach((tk,j)=>{for(let t=0;t<rows(tk);t++){m++;if(dn[key(n,j,t)])a++}});return[a,m]}
+function upd(){let a=0,b=0,dd=0;for(let n=1;n<=90;n++){const c=cnt(n);a+=c[0];b+=c[1];if(c[0]===c[1])dd++}
+ const p=b?Math.round(a*100/b):0;$('rts').querySelector('.rtbar i').style.width=p+'%';$('rts').querySelector('.rtp').textContent=bn(p)+'% সম্পন্ন — '+bn(dd)+'/৯০ দিন';
+ document.querySelectorAll('#rtb .rtd').forEach(e=>{const c=cnt(+e.dataset.d);e.classList.toggle('ok',c[0]===c[1])});
+ document.querySelectorAll('#rtb .rtw').forEach(e=>{let c=0,m=0;for(let n=+e.dataset.a;n<=+e.dataset.b;n++){const z=cnt(n);c+=z[0];m+=z[1]}e.querySelector('summary small').textContent=bn(c)+'/'+bn(m)+' টিক'})}
+function ticks(){document.querySelectorAll('#rtb input[data-k]').forEach(c=>{c.checked=!!dn[c.dataset.k];c.disabled=!acct});upd()}
+function render(){
+ document.querySelectorAll('#rtg button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));$('rto').style.display=g==='hum'?'flex':'none';document.querySelectorAll('#rto button').forEach(b=>b.classList.toggle('on',b.dataset.o===o));
+ $('rtsub').textContent=g==='sci'?'সাধারণ বিষয় + উচ্চতর গণিত, পদার্থবিজ্ঞান, রসায়ন, জীববিজ্ঞান':'সাধারণ বিষয় + ইসলামের ইতিহাস + ঐচ্ছিক বিষয় (মানতিক বা কৃষিশিক্ষা — যেকোনো একটি)';
+ const c=$('rtc');c.textContent='';R.G[gk()].forEach(i=>{const s=R.S[i];c.appendChild(mk('span','',s.n+' · '+bn(s.t.length)+' টপিক'))});
+ const t=today(),box=$('rts');box.textContent='';
+ const l1=mk('div','rtr'),pp=mk('b','rtp');l1.append(mk('span','','অগ্রগতি: '),pp);box.appendChild(l1);
+ const bar=mk('div','rtbar');bar.appendChild(mk('i'));box.appendChild(bar);
+ const l2=mk('div','rtr'),lb=mk('label','','শুরুর তারিখ'),inp=mk('input');inp.type='date';inp.value=st;inp.onchange=()=>{if(inp.value){st=inp.value;sv();render()}};lb.appendChild(inp);
+ const go=mk('button','rtgo',t<1?'শুরু হবে '+fd(D0(),{day:'numeric',month:'long'}):t>90?'৯০ দিন শেষ':'আজ: দিন '+bn(t)+' এ যাও');go.type='button';
+ go.onclick=()=>{const e=document.getElementById('rt-d'+Math.min(90,Math.max(1,t)));if(e){e.closest('details').open=true;e.scrollIntoView({block:'center'})}};l2.append(lb,go);box.appendChild(l2);
+ const l3=mk('div','rtr rtacc');if(acct)l3.appendChild(mk('span','','✅ আপনার টিক অ্যাকাউন্টে সংরক্ষিত হচ্ছে। ভুল হলে আবার চাপ দিলেই টিক উঠে যাবে।'));else{l3.appendChild(mk('span','','🔒 টিক দিতে ও অগ্রগতি সংরক্ষণ করতে লগইন করুন।'));const a=mk('a','rtgo','লগইন / সাইন আপ');a.href='#login';l3.appendChild(a)}box.appendChild(l3);
+ const ms=mk('div','rtm');ms.id='rtm';box.appendChild(ms);
+ const B=$('rtb');B.textContent='';
+ for(let w=0;w<13;w++){const a=w*7+1,b=Math.min(90,a+6),d=mk('details','rtw');d.dataset.a=a;d.dataset.b=b;d.open=t>=a&&t<=b||(t<1&&w===0)||(t>90&&w===12);
+  const sm=mk('summary');sm.append(mk('span','','সপ্তাহ '+bn(w+1)+' · '+fd(dt(a),{day:'numeric',month:'short'})+' – '+fd(dt(b),{day:'numeric',month:'short'})),mk('small'));d.appendChild(sm);
+  const gr=mk('div','rtds');
+  for(let n=a;n<=b;n++){const x=R.D[gk()][n-1],cd=mk('div','rtd'+(n===t?' today':''));cd.id='rt-d'+n;cd.dataset.d=n;
+   const h=mk('h4','','দিন '+bn(n));h.appendChild(mk('small','',fd(dt(n),{day:'numeric',month:'short',weekday:'short'})));cd.appendChild(h);
+   x.forEach((tk,j)=>{const r=tx(tk),blk=mk('div','rtt'),hd=mk('div','rtq');hd.append(mk('span','rtk '+tk[0],KT[tk[0]]),mk('b','',r[0]));blk.appendChild(hd);
+    for(let i=0;i<rows(tk);i++){const lab=mk('label','rtrw'),ck=mk('input');ck.type='checkbox';ck.dataset.k=key(n,j,i);ck.checked=!!dn[ck.dataset.k];ck.disabled=!acct;
+     lab.append(mk('span','rtlx',Array.isArray(r[1])?r[1][i]:r[1]),ck);blk.appendChild(lab)}
+    cd.appendChild(blk)});
+   gr.appendChild(cd)}
+  d.appendChild(gr);B.appendChild(d)}
+ upd()}
+document.addEventListener('change',e=>{const c=e.target,k=c.dataset&&c.dataset.k;if(!k||!c.closest('#rtb'))return;
+ if(!acct||typeof db==='undefined'||!db){c.checked=false;rm('টিক দিতে আগে লগইন করুন।');return}
+ const v=c.checked,ref=db.collection('users').doc(acct);if(v)dn[k]=1;else delete dn[k];upd();rm('');
+ (v?ref.set({rt:{[k]:true}},{merge:true}):ref.update({['rt.'+k]:firebase.firestore.FieldValue.delete()})).catch(er=>{c.checked=!v;if(v)delete dn[k];else dn[k]=1;upd();rm('সংরক্ষণ হয়নি ('+(er.code||'ত্রুটি')+') — ইন্টারনেট দেখে আবার চেষ্টা করুন।')})});
+$('rto').addEventListener('click',e=>{const b=e.target.closest('button');if(b){o=b.dataset.o;sv();render()}});
+$('rtg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){g=b.dataset.g;sv();render()}});
+window.rtSync=function(u,x){const was=acct;acct=u?u.uid:null;if(!u){dn={};render();return}
+ let ch=was!==acct;if(x&&((x.rtG&&x.rtG!==g)||(x.rtO&&x.rtO!==o)||(x.rtS&&x.rtS!==st))){g=x.rtG||g;o=x.rtO||o;st=x.rtS||st;ss('rt_g',g);ss('rt_o',o);ss('rt_s',st);ch=true}
+ dn=Object.assign({},(x&&x.rt)||{});if(ch)render();else ticks()};
+render();window.addEventListener('hashchange',()=>{if(location.hash==='#routine')render()});
+})();
+
 document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);const t=+x.target.dataset.n;let c=0;const st=Math.ceil(t/60);const h=setInterval(()=>{c=Math.min(t,c+st);x.target.textContent=c.toLocaleString('bn-BD')+'+';if(c>=t)clearInterval(h)},25)}));
 document.querySelectorAll('[data-n]').forEach(e=>io.observe(e));
@@ -536,11 +654,11 @@ function gate(u){
  [unsubU,unsubA,unsubN].forEach(f=>f&&f());unsubU=unsubA=unsubN=null;
  const isA=!!u&&u.uid===ADMIN_UID;cu=u;ud=null;isAdm=isA;rvDirty=false;renderRv();$('dashLi').style.display=u?'':'none';
  document.body.classList.toggle('adm',isA);$('adminLi').style.display=isA?'':'none';
- if(!u){setPrem(false,false);return}
+ if(!u){window.rtSync&&window.rtSync(null);setPrem(false,false);return}
  const ref=db.collection('users').doc(u.uid);
  unsubU=ref.onSnapshot(s=>{
   if(!s.exists){ref.set({name:u.displayName||'',email:u.email||'',premium:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});setPrem(isA,isA);return}
-  const x=s.data();ud=x;renderDash();if(!x.name&&u.displayName)ref.update({name:u.displayName,email:u.email||''}).catch(()=>{});
+  const x=s.data();ud=x;renderDash();window.rtSync&&window.rtSync(u,x);if(!x.name&&u.displayName)ref.update({name:u.displayName,email:u.email||''}).catch(()=>{});
   const L=lv(x);setPrem(L.d||isA,L.a||isA)
  },()=>setPrem(isA,isA));
  if(isA)adminStart();
