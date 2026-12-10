@@ -49,6 +49,33 @@ nav a:hover{background:var(--bg);color:var(--primary)}
 .btn:hover{background:var(--primary-d)}
 .btn.o{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
 #menu{display:none;background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;font-size:20px}
+.nb{position:relative;flex:none;width:38px;height:38px;padding:0;display:grid;place-items:center;background:none;border:1px solid var(--border);color:var(--text);border-radius:50%;font-size:18px;cursor:pointer}
+.nbd{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;display:grid;place-items:center;border-radius:99px;background:#e5533d;color:#fff;font-size:11px;font-weight:700;border:2px solid var(--surface);box-sizing:content-box;line-height:1}
+.nbd[hidden]{display:none}
+.np{position:absolute;right:10px;top:calc(100% + 6px);width:min(400px,calc(100vw - 20px));max-height:72vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 34px #0006;padding:12px;z-index:30}
+.np[hidden]{display:none}
+.np .nfhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:16px}
+.np .nfcl{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 8px}
+.np .nfsb{color:var(--muted);font-size:12.5px;margin-bottom:10px}
+.np .nfem{background:var(--bg);border:1px dashed var(--border);border-radius:10px;padding:10px;font-size:14px;margin-bottom:10px}
+.np .nfc{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--bg)}
+.np .nfc.td{border-color:var(--primary)}
+.np .nfc.tm{border-color:#e0a526}
+.np .nfc h5{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px;margin-bottom:6px}
+.np .nfc h5 small{color:var(--muted);font-weight:600;font-size:12.5px}
+.np .nft{border-top:1px dashed var(--border);padding:7px 0}
+.np .nfh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.np .nfk{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--primary) 16%,transparent);color:var(--primary)}
+.np .nfk.r,.np .nfk.v,.np .nfk.k,.np .nfk.w,.np .nfk.f{background:#e0a52624;color:#b7791f}
+.np .nfk.t,.np .nfk.p{background:#d6336c20;color:#d6336c}
+.np .nfl{list-style:none;padding:0;margin:4px 0 0}
+.np .nfl li{padding:2px 0}
+.np .nfx{unicode-bidi:plaintext;text-align:start;font-size:14px;line-height:1.7;word-break:break-word}
+.np .nfn{color:var(--muted);font-size:13px;margin-top:3px}
+.np .nfp{font-size:13px;font-weight:600;margin-top:6px}
+.np .nflk{display:block;text-align:center;font-weight:600;color:var(--primary);padding:6px}
+@media(max-width:480px){.nav{gap:8px}.logo{font-size:14px;gap:6px;min-width:0}}
+.logo{min-width:0}
 .hero{padding:36px 0}
 .slider{position:relative;border-radius:20px;overflow:hidden;background:none;color:#fff;min-height:0}
 .slide{display:none;padding:48px 44px;max-width:640px}
@@ -355,6 +382,7 @@ a.back:not(.backb){display:none}
 #v-routine .rtrw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 6px;border-radius:8px;cursor:pointer}
 #v-routine .rtrw:hover{background:color-mix(in srgb,var(--primary) 8%,transparent)}
 #v-routine .rtlx{flex:1;font-size:14.5px;line-height:1.6;unicode-bidi:plaintext;text-align:start;word-break:break-word}
+#v-routine .ar-t,#npanel .ar-t{font-family:'UmmiTA','Traditional Arabic','Amiri',serif;font-size:1.4em;line-height:1.5}
 #v-routine .rtrw input{width:22px;height:22px;accent-color:#e0a526;flex:none;margin:0}
 #v-routine .rtrw input:disabled{opacity:.4;cursor:not-allowed}
 #v-routine .rtacc{margin-top:12px;font-size:13.5px}
@@ -370,8 +398,10 @@ a.back:not(.backb){display:none}
 </ul></nav>
 <a href="#dashboard" class="av" id="hav" style="display:none" aria-label="আমার প্রোফাইল"></a>
 <a href="#login" class="btn hd" id="lb">লগইন</a>
+<button id="nbell" class="nb" type="button" aria-label="নোটিফিকেশন" aria-expanded="false" aria-controls="npanel">🔔<span class="nbd" id="nbadge" hidden></span></button>
 <button id="menu" aria-label="মেনু">☰</button>
-</div></header>
+</div>
+<div class="np" id="npanel" role="dialog" aria-label="নোটিফিকেশন" hidden></div></header>
 
 <main>
 <div class="wrap hero"><div class="slider" id="sl"><div class="track" id="tr">
@@ -491,7 +521,7 @@ a.back:not(.backb){display:none}
 <div class="rtg" id="rto" style="display:none"><button type="button" data-o="mn">ঐচ্ছিক: মানতিক</button><button type="button" data-o="ag">ঐচ্ছিক: কৃষিশিক্ষা</button></div>
 <p class="rtsub" id="rtsub"></p>
 <div class="rts" id="rts"></div>
-<details class="rth"><summary>কীভাবে ব্যবহার করবে</summary><p>১) রুটিনের দিন ধরে পড়ো, ঐ দিনেই টপিক শুরু করো। ২) প্রতিটা টপিক এই ধাপে শেষ করো: পড়া → MCQ → CQ → SQ। ৩) অধ্যায়ের MCQ-তে ৮০%-এর কম পেলে সেটা "দুর্বল টপিক" হিসেবে লিখে রাখো। ৪) রিভিশন ১: পড়ার ৭ দিন পর (রুটিনে নিজে থেকে আসবে)। রিভিশন ২: শেষ দিকে পুরো বিষয় ধরে। আরবি ১ম পত্র ও হাদীস শরীফে দিনে ৬টি করে অধ্যায় আছে, শেষে ২ দিন করে রিভিশন। টিক চিহ্ন আপনার ফোন/ব্রাউজারেই সংরক্ষিত থাকে।</p><div class="rtc" id="rtc"></div></details>
+<details class="rth"><summary>কীভাবে ব্যবহার করবে</summary><p>১) রুটিনের দিন ধরে পড়ো, ঐ দিনেই টপিক শুরু করো। ২) প্রতিটা টপিক এই ধাপে শেষ করো: পড়া → MCQ → CQ → SQ। ৩) অধ্যায়ের MCQ-তে ৮০%-এর কম পেলে সেটা "দুর্বল টপিক" হিসেবে লিখে রাখো। ৪) রিভিশন ১: পড়ার ৭ দিন পর (রুটিনে নিজে থেকে আসবে)। রিভিশন ২: শেষ দিকে পুরো বিষয় ধরে। আরবি ১ম পত্র ও হাদীস শরীফে দিনে ৬টি করে অধ্যায় আছে, শেষে ২ দিন করে রিভিশন। টিক চিহ্ন আপনার অ্যাকাউন্টে সংরক্ষিত থাকে, তাই যেকোনো ডিভাইস থেকে লগইন করলেই পাবেন।</p><div class="rtc" id="rtc"></div></details>
 <div id="rtb"></div>
 <a class="back backb" href="#">← হোমে ফিরুন</a>
 </div></div>
@@ -554,6 +584,7 @@ function dt(n){const a=D0();a.setDate(a.getDate()+n-1);return a}
 const fd=(a,o)=>a.toLocaleDateString('bn-BD',o);
 function today(){const a=new Date();a.setHours(0,0,0,0);return Math.round((a-D0())/864e5)+1}
 function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function lx(t,c){const e=mk('span',c||'rtlx'),re=/\(?[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+(?:[\s()\u200c\u200d]+[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+)*\)?/g;let p=0,m;while((m=re.exec(t))){if(m.index>p)e.appendChild(document.createTextNode(t.slice(p,m.index)));e.appendChild(mk('span','ar-t',m[0]));p=m.index+m[0].length}if(p<t.length)e.appendChild(document.createTextNode(t.slice(p)));return e}
 function rm(t){const m=$('rtm');if(m)m.textContent=t||''}
 function sv(){ss('rt_g',g);ss('rt_o',o);ss('rt_s',st);if(acct&&typeof db!=='undefined'&&db)db.collection('users').doc(acct).set({rtG:g,rtO:o,rtS:st},{merge:true}).catch(()=>{})}
 function tx(t){const s=R.S[t[1]];
@@ -589,15 +620,42 @@ function render(){
    const h=mk('h4','','দিন '+bn(n));h.appendChild(mk('small','',fd(dt(n),{day:'numeric',month:'short',weekday:'short'})));cd.appendChild(h);
    x.forEach((tk,j)=>{const r=tx(tk),blk=mk('div','rtt'),hd=mk('div','rtq');hd.append(mk('span','rtk '+tk[0],KT[tk[0]]),mk('b','',r[0]));blk.appendChild(hd);
     for(let i=0;i<rows(tk);i++){const lab=mk('label','rtrw'),ck=mk('input');ck.type='checkbox';ck.dataset.k=key(n,j,i);ck.checked=!!dn[ck.dataset.k];ck.disabled=!acct;
-     lab.append(mk('span','rtlx',Array.isArray(r[1])?r[1][i]:r[1]),ck);blk.appendChild(lab)}
+     lab.append(lx(Array.isArray(r[1])?r[1][i]:r[1]),ck);blk.appendChild(lab)}
     cd.appendChild(blk)});
    gr.appendChild(cd)}
   d.appendChild(gr);B.appendChild(d)}
- upd()}
+ upd();nfBadge()}
 document.addEventListener('change',e=>{const c=e.target,k=c.dataset&&c.dataset.k;if(!k||!c.closest('#rtb'))return;
  if(!acct||typeof db==='undefined'||!db){c.checked=false;rm('টিক দিতে আগে লগইন করুন।');return}
  const v=c.checked,ref=db.collection('users').doc(acct);if(v)dn[k]=1;else delete dn[k];upd();rm('');
  (v?ref.set({rt:{[k]:true}},{merge:true}):ref.update({['rt.'+k]:firebase.firestore.FieldValue.delete()})).catch(er=>{c.checked=!v;if(v)delete dn[k];else dn[k]=1;upd();rm('সংরক্ষণ হয়নি ('+(er.code||'ত্রুটি')+') — ইন্টারনেট দেখে আবার চেষ্টা করুন।')})});
+/* ===== নোটিফিকেশন (আজকের ও আগামীকালের পড়া) ===== */
+const NB=$('nbell'),NP=$('npanel'),NBD=$('nbadge');
+const dk=()=>{const a=new Date();return a.getFullYear()+'-'+(a.getMonth()+1)+'-'+a.getDate()};
+function nfList(){const t=today(),L=[];if(t>=1&&t<=90)L.push({n:t,k:'আজকের পড়া',c:'td'});if(t+1>=1&&t+1<=90)L.push({n:t+1,k:'আগামীকালের পড়া',c:'tm'});return L}
+function nfCard(it){const x=R.D[gk()][it.n-1],cd=mk('div','nfc '+it.c),h=mk('h5','',it.k);
+ h.appendChild(mk('small','','দিন '+bn(it.n)+' · '+fd(dt(it.n),{day:'numeric',month:'long',weekday:'long'})));cd.appendChild(h);
+ x.forEach(tk=>{const r=tx(tk),b=mk('div','nft'),hd=mk('div','nfh');hd.append(mk('span','nfk '+tk[0],KT[tk[0]]),mk('b','',r[0]));b.appendChild(hd);
+  if(Array.isArray(r[1])){const ul=mk('ul','nfl');r[1].forEach(l=>{const li=mk('li');li.appendChild(lx(l,'nfx'));ul.appendChild(li)});b.appendChild(ul)}
+  else b.appendChild(mk('p','nfn',r[1]));
+  cd.appendChild(b)});
+ if(it.c==='td'&&acct){const c=cnt(it.n);cd.appendChild(mk('div','nfp','✅ আজকের টিক: '+bn(c[0])+'/'+bn(c[1])))}
+ return cd}
+function nfClose(){NP.hidden=true;NB.setAttribute('aria-expanded','false')}
+function nfFill(){NP.textContent='';const t=today(),L=nfList();
+ const hd=mk('div','nfhd'),cl=mk('button','nfcl','✕');cl.type='button';cl.setAttribute('aria-label','বন্ধ করুন');cl.onclick=nfClose;hd.append(mk('b','','🔔 নোটিফিকেশন'),cl);NP.appendChild(hd);
+ NP.appendChild(mk('p','nfsb',(g==='sci'?'বিজ্ঞান বিভাগ':'মানবিক বিভাগ ('+(o==='ag'?'কৃষিশিক্ষা':'মানতিক')+')')+' · বিভাগ বদলাতে রুটিন পেজে যান'));
+ if(t<0)NP.appendChild(mk('p','nfem','৯০ দিনের রুটিন শুরু হবে '+fd(D0(),{day:'numeric',month:'long'})+' থেকে।'));
+ if(t===0)NP.appendChild(mk('p','nfem','রুটিন আগামীকাল শুরু হচ্ছে। আগে থেকে প্রস্তুতি নিতে কালকের পড়াটা দেখে রাখুন।'));
+ if(t>90)NP.appendChild(mk('p','nfem','৯০ দিনের রুটিন শেষ। আল্লাহ আপনার প্রস্তুতি কবুল করুন।'));
+ L.forEach(it=>NP.appendChild(nfCard(it)));
+ const a=mk('a','nflk','পুরো রুটিন দেখুন →');a.href='#routine';NP.appendChild(a)}
+function nfBadge(){const n=nfList().length,show=n>0&&ls('rt_nseen','')!==dk();NBD.hidden=!show;if(show)NBD.textContent=bn(n);if(!NP.hidden)nfFill()}
+NB.addEventListener('click',e=>{e.stopPropagation();if(NP.hidden){nfFill();NP.hidden=false;NB.setAttribute('aria-expanded','true');ss('rt_nseen',dk());NBD.hidden=true}else nfClose()});
+document.addEventListener('click',e=>{if(!NP.hidden&&!NP.contains(e.target)&&!NB.contains(e.target))nfClose()});
+NP.addEventListener('click',e=>{if(e.target.closest('a'))nfClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')nfClose()});
+setInterval(nfBadge,60000);
 $('rto').addEventListener('click',e=>{const b=e.target.closest('button');if(b){o=b.dataset.o;sv();render()}});
 $('rtg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){g=b.dataset.g;sv();render()}});
 window.rtSync=function(u,x){const was=acct;acct=u?u.uid:null;if(!u){dn={};render();return}
