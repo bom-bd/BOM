@@ -6,7 +6,8 @@
 <title>Bangladesh Online Madrasah</title>
 <meta name="claude:search" content="Bangladesh Online Madrasah is a Bengali-language online edtech homepage with course batches, stats, learning paths, student reviews and contact footer. Visitors browse madrasah and general education courses. It uses a green and gold theme with light and dark modes, similar to an online coaching platform.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0f7a4a">
+<meta name="theme-color" content="#0d1612">
+  <script>(function(){var r=document.documentElement,t="dark";try{if(localStorage.getItem("bom-theme")==="light")t="light"}catch(e){}r.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0d1612":"#0f7a4a")})()</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BOM">
@@ -412,13 +413,18 @@ body.adm .ebe{display:inline-block}
 body:not(.adm) .ebed{display:none!important}
 .pc li.hl{background:linear-gradient(90deg,#f6d365,#e0a526);color:#2a1c00;font-weight:700;border-radius:10px;padding:9px 12px;margin-bottom:10px;box-shadow:0 0 16px #e0a52666;list-style:none}
 .pc li.hl::before{content:none!important}
+  :root[data-theme="dark"]{color-scheme:dark}:root[data-theme="light"]{color-scheme:light}
+  .thp{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--border);border-radius:99px;padding:3px}
+  .thp button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--muted);padding:4px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+  .thp button[aria-pressed="true"]{background:var(--primary);color:#fff;font-weight:700}
+  #thLi{display:flex;align-items:center}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a href="#" class="logo"><i class="lg" role="img" aria-label="BOM লোগো"></i>Bangladesh Online Madrasah</a>
 <nav id="nav"><ul>
-<li><a href="#">হোম</a></li><li><a href="#batches">কোর্স</a></li><li><a href="#syllabus">সিলেবাস</a></li><li><a href="#routine">📅 রুটিন</a></li><li><a href="#premium" class="pm">⭐ প্রিমিয়াম<span class="fl"> প্যাকেজ</span></a></li><li id="adminLi" style="display:none"><a href="#admin">🛠 অ্যাডমিন</a></li><li id="dashLi" style="display:none"><a href="#dashboard" class="pm">👤 প্রোফাইল</a></li><li><a href="#">শিখুন</a></li><li><a href="#teachers">শিক্ষকবৃন্দ</a></li><li><a href="#">পরীক্ষা</a></li><li><a href="#ebook">ই-বুক</a></li><li><a href="#">ফলাফল</a></li><li id="instLi" style="display:none"><a href="#" id="instBtn" class="pm">📲 অ্যাপ ইনস্টল করুন</a></li><li class="mo"><a href="#login">লগইন / সাইন আপ</a></li>
+<li><a href="#">হোম</a></li><li><a href="#batches">কোর্স</a></li><li><a href="#syllabus">সিলেবাস</a></li><li><a href="#routine">📅 রুটিন</a></li><li><a href="#premium" class="pm">⭐ প্রিমিয়াম<span class="fl"> প্যাকেজ</span></a></li><li id="adminLi" style="display:none"><a href="#admin">🛠 অ্যাডমিন</a></li><li id="dashLi" style="display:none"><a href="#dashboard" class="pm">👤 প্রোফাইল</a></li><li><a href="#">শিখুন</a></li><li><a href="#teachers">শিক্ষকবৃন্দ</a></li><li><a href="#">পরীক্ষা</a></li><li><a href="#ebook">ই-বুক</a></li><li><a href="#">ফলাফল</a></li><li id="thLi"><div class="thp" role="group" aria-label="থিম"><button type="button" data-th="dark" aria-pressed="true">🌙 ডার্ক</button><button type="button" data-th="light" aria-pressed="false">☀️ সাদা</button></div></li><li id="instLi" style="display:none"><a href="#" id="instBtn" class="pm">📲 অ্যাপ ইনস্টল করুন</a></li><li class="mo"><a href="#login">লগইন / সাইন আপ</a></li>
 </ul></nav>
 <a href="#dashboard" class="av" id="hav" style="display:none" aria-label="আমার প্রোফাইল"></a>
 <a href="#login" class="btn hd" id="lb">লগইন</a>
@@ -722,11 +728,12 @@ function gate(u){
  [unsubU,unsubA,unsubN].forEach(f=>f&&f());unsubU=unsubA=unsubN=null;
  const isA=!!u&&u.uid===ADMIN_UID;cu=u;ud=null;isAdm=isA;window.ebGate&&window.ebGate(u,isA);rvDirty=false;renderRv();$('dashLi').style.display=u?'':'none';
  document.body.classList.toggle('adm',isA);$('adminLi').style.display=isA?'':'none';
- if(!u){window.rtSync&&window.rtSync(null);setPrem(false,false);return}
+ if(!u){window.bomTheme&&window.bomTheme.out();window.rtSync&&window.rtSync(null);setPrem(false,false);return}
+ window.bomTheme&&(window.bomTheme.was=true);
  const ref=db.collection('users').doc(u.uid);
  unsubU=ref.onSnapshot(s=>{
   if(!s.exists){ref.set({name:u.displayName||'',email:u.email||'',premium:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});setPrem(isA,isA);return}
-  const x=s.data();ud=x;renderDash();window.rtSync&&window.rtSync(u,x);if(!x.name&&u.displayName)ref.update({name:u.displayName,email:u.email||''}).catch(()=>{});
+  const x=s.data();ud=x;window.bomTheme&&window.bomTheme.acct(x.theme);renderDash();window.rtSync&&window.rtSync(u,x);if(!x.name&&u.displayName)ref.update({name:u.displayName,email:u.email||''}).catch(()=>{});
   const L=lv(x);setPrem(L.d||isA,L.a||isA)
  },()=>setPrem(isA,isA));
  if(isA)adminStart();
@@ -852,6 +859,18 @@ bt.addEventListener('click',e=>{e.preventDefault();document.getElementById('nav'
  else if(ios)alert('আইফোনে ইনস্টল করতে: Safari-র নিচের "শেয়ার" (⬆️) বাটনে চাপুন, তারপর "Add to Home Screen" বেছে নিন।');
  else alert('ব্রাউজারের মেনু (⋮) থেকে "অ্যাপ ইনস্টল করুন" বা "হোম স্ক্রিনে যোগ করুন" চাপুন।')})
 }catch(_){}})();
+
+/* ===== থিম: ডার্ক / সাদা (অ্যাকাউন্টে সংরক্ষিত) ===== */
+(function(){const KEY='bom-theme',root=document.documentElement;
+let cur=root.getAttribute('data-theme')==='light'?'light':'dark';
+function paint(t){cur=t;root.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0d1612':'#0f7a4a');document.querySelectorAll('.thp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t?'true':'false'))}
+function keep(t){try{localStorage.setItem(KEY,t)}catch(_){}}
+window.bomTheme={was:false,last:undefined,
+ acct(t){if(t!==this.last){this.last=t;if(t==='light'||t==='dark'){paint(t);keep(t)}}},
+ out(){if(this.was){this.was=false;this.last=undefined;try{localStorage.removeItem(KEY)}catch(_){}paint('dark')}}};
+window.thSave=t=>{try{if(cu&&db)db.collection('users').doc(cu.uid).set({theme:t},{merge:true}).catch(e=>console.warn('থিম অ্যাকাউন্টে সংরক্ষণ হয়নি',e&&e.code))}catch(_){}};
+document.querySelectorAll('.thp button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.th;paint(t);keep(t);window.thSave(t)}));
+paint(cur)})();
 addEventListener('hashchange',route);route();
 /* শিক্ষকদের চলমান সারি (শিক্ষকবৃন্দ পেজের কার্ড থেকে নিজে তৈরি হয়) */
 (function(){const tr=document.getElementById('tmt');if(!tr)return;
