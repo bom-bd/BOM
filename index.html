@@ -443,6 +443,16 @@ body.pd #v-dakhil-classes a.cp{display:flex}body.pd #v-dakhil-classes a.cl{displ
   .obm .ob-err{border-color:#c0392b!important}
   .obms{min-height:22px;text-align:center;font-size:14.5px;margin:8px 0;color:#c0392b}
   .obo{display:block;margin:16px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+  .obmw{position:relative}
+  .obsg{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:6;max-height:260px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+  .obsg[hidden]{display:none}
+  .obsi{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;line-height:1.4;padding:11px 14px;background:none;border:0;border-bottom:1px solid var(--border);color:var(--text);cursor:pointer}
+  .obsi:last-child{border-bottom:0}.obsi:hover,.obsi.hl{background:color-mix(in srgb,var(--primary) 12%,transparent)}
+  .obsi small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .obsn{padding:11px 14px;color:var(--muted);font-size:14px;line-height:1.5}
+  .obhint{display:block;margin-top:6px;color:var(--muted);font-size:13px;line-height:1.5}
+  .obman{display:block;margin:2px auto 0;background:none;border:0;color:var(--primary);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;text-align:center}
+  .obm .fld select:disabled{opacity:.55}
   .ast{font-size:14px;color:var(--muted);margin-bottom:10px;line-height:1.8}
   .afr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.afr .ai{margin-bottom:8px}
   .apr{display:block;margin-top:3px;color:var(--muted);font-size:13.5px}.apr.miss{color:#c0392b}
@@ -554,7 +564,7 @@ body.pd #v-dakhil-classes a.cp{display:flex}body.pd #v-dakhil-classes a.cl{displ
 <div class="dpf"><span class="av dav" id="dav"></span><div><h2 id="dnm"></h2><small id="did"></small><span class="dbd" id="dbd"></span><div style="margin-top:12px"><label class="dpb">📷 ছবি বদলান<input type="file" id="dfile" accept="image/*" hidden></label><button class="dpb" id="dpr" type="button">↺ ডিফল্ট ছবি</button><small id="dpg"></small></div></div></div>
 <div class="grid dg">
 <div class="card"><div class="ic">👤</div><h3>আমার তথ্য</h3>
-<div class="dr"><span>নাম</span><b id="dr1"></b></div><div class="dr"><span>মোবাইল / ইমেইল</span><b id="dr2"></b></div><div class="dr"><span>অ্যাকাউন্ট খোলা হয়েছে</span><b id="dr3"></b></div><div class="dr"><span>সদস্যপদ</span><b id="dr4"></b></div><div class="dr"><span>ক্লাস ও ব্যাচ</span><b id="dr5"></b></div><div class="dr"><span>বিভাগ</span><b id="dr8"></b></div><div class="dr"><span>মাদরাসা</span><b id="dr6"></b></div><div class="dr"><span>জেলা</span><b id="dr7"></b></div><div class="dr"><span>যোগাযোগের নম্বর</span><b id="dr9"></b></div><button class="btn o" id="obe" type="button" style="margin-top:12px">✏️ ক্লাস, ব্যাচ ও মাদরাসার তথ্য বদলান</button>
+<div class="dr"><span>নাম</span><b id="dr1"></b></div><div class="dr"><span>মোবাইল / ইমেইল</span><b id="dr2"></b></div><div class="dr"><span>অ্যাকাউন্ট খোলা হয়েছে</span><b id="dr3"></b></div><div class="dr"><span>সদস্যপদ</span><b id="dr4"></b></div><div class="dr"><span>ক্লাস ও ব্যাচ</span><b id="dr5"></b></div><div class="dr"><span>গ্রুপ</span><b id="dr8"></b></div><div class="dr"><span>মাদরাসা</span><b id="dr6"></b></div><div class="dr"><span>বিভাগ</span><b id="dr10"></b></div><div class="dr"><span>জেলা</span><b id="dr7"></b></div><div class="dr"><span>থানা / উপজেলা</span><b id="dr11"></b></div><div class="dr"><span>যোগাযোগের নম্বর</span><b id="dr9"></b></div><button class="btn o" id="obe" type="button" style="margin-top:12px">✏️ ক্লাস, ব্যাচ ও মাদরাসার তথ্য বদলান</button>
 <label class="fld" style="margin-top:14px"><span>নাম বদলান</span><input id="dni" maxlength="60" autocomplete="name"></label>
 <div class="msg" id="dms"></div><button class="btn" id="dsv" type="button">নাম সংরক্ষণ করুন</button></div>
 <div class="card"><div class="ic">👑</div><h3>প্রিমিয়াম ও নোট</h3>
@@ -652,9 +662,12 @@ body.pd #v-dakhil-classes a.cp{display:flex}body.pd #v-dakhil-classes a.cl{displ
 <label class="fld"><span>পূর্ণ নাম *</span><input id="obn" maxlength="60" autocomplete="name" placeholder="আপনার নাম"></label>
 <div class="obg"><span class="obl">ক্লাস *</span><div class="ob-opts" id="obc"><button type="button" class="ob-o" data-v="dakhil">🕌 দাখিল</button><button type="button" class="ob-o" data-v="alim">📖 আলিম</button></div></div>
 <div class="obg" id="obbw" style="display:none"><span class="obl" id="obbl">ব্যাচ *</span><div class="ob-opts" id="obb"><button type="button" class="ob-o" data-v="27"></button><button type="button" class="ob-o" data-v="28"></button></div></div>
-<div class="obg"><span class="obl">বিভাগ *</span><div class="ob-opts" id="obgp"><button type="button" class="ob-o" data-v="sci">🔬 বিজ্ঞান</button><button type="button" class="ob-o" data-v="hum">📚 মানবিক</button></div></div>
-<label class="fld"><span>মাদরাসার নাম *</span><input id="obmd" maxlength="80" placeholder="যে মাদরাসায় পড়েন তার নাম"></label>
+<div class="obg"><span class="obl">গ্রুপ *</span><div class="ob-opts" id="obgp"><button type="button" class="ob-o" data-v="sci">🔬 বিজ্ঞান</button><button type="button" class="ob-o" data-v="hum">📚 মানবিক</button></div></div>
+<label class="fld" id="obdvw"><span>বিভাগ *</span><select id="obdv"></select></label>
 <label class="fld"><span>জেলা *</span><select id="obd"></select></label>
+<label class="fld" id="obthw"><span>থানা / উপজেলা *</span><select id="obth"></select></label>
+<div class="fld obmw"><span>মাদরাসার নাম *</span><input id="obmd" maxlength="80" autocomplete="off" placeholder="যে মাদরাসায় পড়েন তার নাম"><div class="obsg" id="obsg" hidden></div><small class="obhint" id="obhint"></small></div>
+<button type="button" class="obman" id="obman" style="display:none"></button>
 <label class="fld"><span>মোবাইল নম্বর *</span><input id="obph" inputmode="tel" maxlength="14" placeholder="01XXXXXXXXX" autocomplete="tel"></label>
 <div class="obms" id="obms"></div>
 <button class="btn" id="obs" type="button" style="width:100%">সংরক্ষণ করে এগিয়ে যান</button>
@@ -836,7 +849,7 @@ function who(x){let id=x.email||'';if(/@phone\.bom\.invalid$/.test(id))id=id.rep
 function renderUsers(){
  const q=($('aq').value||'').trim().toLowerCase(),box=$('al');box.textContent='';
  const fc=($('afc')||{}).value||'',fb=($('afb')||{}).value||'';window.obStat&&window.obStat();
- const list=allUsers.filter(x=>(!q||((x.name||'')+' '+who(x)+' '+x.id+' '+(x.mad||'')+' '+(x.dist||'')+' '+(x.ph||'')).toLowerCase().includes(q))&&(!fc||(fc==='none'?!(window.obOK&&window.obOK(x)):x.cls===fc))&&(!fb||x.bat===fb)).sort((a,b)=>(b.premium===true)-(a.premium===true)||((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));
+ const list=allUsers.filter(x=>(!q||((x.name||'')+' '+who(x)+' '+x.id+' '+(x.mad||'')+' '+(x.dist||'')+' '+(x.thn||'')+' '+(x.div||'')+' '+(x.ph||'')).toLowerCase().includes(q))&&(!fc||(fc==='none'?!(window.obOK&&window.obOK(x)):x.cls===fc))&&(!fb||x.bat===fb)).sort((a,b)=>(b.premium===true)-(a.premium===true)||((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));
  if(!list.length){const p=document.createElement('p');p.style.color='var(--muted)';p.textContent='কোনো ইউজার পাওয়া যায়নি।';box.appendChild(p);return}
  list.forEach(x=>{const r=document.createElement('div');r.className='ar';const l=document.createElement('div');
   const b=document.createElement('b');b.textContent=x.name||'(নাম নেই)';const tg=document.createElement('span');const L=lv(x);tg.className='tg'+(L.d||L.a?' on':'');tg.textContent=lvT(L);b.appendChild(tg);
@@ -976,10 +989,74 @@ const st={cls:'',bat:'',grp:''};let editing=false,cuX=null,ph0='';
 const phOf=x=>{let id=(x&&x.email)||'';return /@phone\.bom\.invalid$/.test(id)?id.replace(/^88/,'').replace('@phone.bom.invalid',''):''};
 const ok=x=>!!x&&(x.cls==='dakhil'||x.cls==='alim')&&(x.bat==='27'||x.bat==='28')&&(x.grp==='sci'||x.grp==='hum')&&(x.mad||'').trim().length>=3&&!!x.dist&&/^01\d{9}$/.test(x.ph||'')&&(x.name||'').trim().length>=2;
 window.obOK=ok;
-window.obLine=x=>ok(x)?[CL[x.cls]+' '+bnD(x.bat),GP[x.grp],x.mad,x.dist].join(' · '):(x&&x.cls?[CL[x.cls]&&(CL[x.cls]+(x.bat?' '+bnD(x.bat):'')),GP[x.grp],x.mad,x.dist].filter(Boolean).join(' · ')+' · ':'')+'⚠️ তথ্য অসম্পূর্ণ';
+window.obLine=x=>ok(x)?[CL[x.cls]+' '+bnD(x.bat),GP[x.grp],x.mad,loc(x)].join(' · '):(x&&x.cls?[CL[x.cls]&&(CL[x.cls]+(x.bat?' '+bnD(x.bat):'')),GP[x.grp],x.mad,loc(x)].filter(Boolean).join(' · ')+' · ':'')+'⚠️ তথ্য অসম্পূর্ণ';
 window.obStat=()=>{const el=$('ast');if(!el)return;const c={d27:0,d28:0,a27:0,a28:0,no:0};allUsers.forEach(x=>{if(!ok(x))c.no++;else c[(x.cls==='dakhil'?'d':'a')+x.bat]++});
  el.textContent='মোট '+bnD(allUsers.length)+' জন • দাখিল ২৭: '+bnD(c.d27)+' • দাখিল ২৮: '+bnD(c.d28)+' • আলিম ২৭: '+bnD(c.a27)+' • আলিম ২৮: '+bnD(c.a28)+' • তথ্য দেয়নি: '+bnD(c.no)};
-const sel=$('obd');sel.innerHTML='<option value="">— জেলা বেছে নিন —</option>'+DIST.map(d=>'<option>'+d+'</option>').join('');
+/* ---- বিভাগ → জেলা → থানা → মাদরাসা (তালিকা: madrasas.json) ---- */
+let H=null,ALL=[],DJ={},loadP=null,manual=true,touched=false,picked=null,hl=-1;
+const mi=$('obmd'),sg=$('obsg');
+const nz=s=>String(s||'').normalize('NFC').replace(/[\u200c\u200d]/g,'').replace(/মাদ্রাসা/g,'মাদরাসা').replace(/\s+/g,' ').trim().toLowerCase();
+const opts=(el,ph,arr,val)=>{el.textContent='';const o=document.createElement('option');o.value='';o.textContent=ph;el.appendChild(o);arr.forEach(a=>{const q=document.createElement('option');q.value=q.textContent=a;el.appendChild(q)});el.value=arr.includes(val)?val:''};
+function loadH(){if(H)return Promise.resolve(H);if(loadP)return loadP;
+ loadP=fetch('madrasas.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  if(!j||!Array.isArray(j.d)||!j.d.length)throw 0;
+  const L=[],M={};j.d.forEach(dv=>dv[1].forEach(ds=>{M[ds[0]]=dv[0];ds[1].forEach(th=>th[1].forEach(n=>L.push({n,k:nz(n),dv:dv[0],ds:ds[0],th:th[0]})))}));
+  DJ=M;ALL=L;H=j.d;return H}).catch(()=>{loadP=null;return null});
+ return loadP}
+const dists=dv=>{const d=H.find(x=>x[0]===dv);return d?d[1].map(x=>x[0]):[]};
+const thanas=(dv,ds)=>{const d=H.find(x=>x[0]===dv),j=d&&d[1].find(x=>x[0]===ds);return j?j[1].map(x=>x[0]):[]};
+function fillGeo(dv,ds,th){opts($('obdv'),'— বিভাগ বেছে নিন —',H.map(d=>d[0]),dv);dv=$('obdv').value;
+ opts($('obd'),dv?'— জেলা বেছে নিন —':'— আগে বিভাগ বেছে নিন —',dists(dv),ds);ds=$('obd').value;$('obd').disabled=!dv;
+ opts($('obth'),ds?'— থানা / উপজেলা বেছে নিন —':'— আগে জেলা বেছে নিন —',thanas(dv,ds),th);$('obth').disabled=!ds}
+function manualDist(v){opts($('obd'),'— জেলা বেছে নিন —',v&&!DIST.includes(v)?[v].concat(DIST):DIST,v);$('obd').disabled=false}
+function setManual(v){manual=v;$('obdvw').style.display=$('obthw').style.display=v?'none':'';
+ $('obman').textContent=v?'↩ বিভাগ-জেলা-থানা দিয়ে তালিকা থেকে বেছে নিন':'মাদরাসা তালিকায় নেই বা দেশের বাইরে? নিজে লিখুন';
+ $('obhint').textContent=v?(H?'মাদরাসার নাম পুরোটা নিজে লিখুন।':''):'বিভাগ, জেলা ও থানা বেছে নিলে ওই এলাকার সব মাদরাসা দেখাবে। নামের একটু অংশ লিখলেও খুঁজে দেবে।';
+ sgHide()}
+function geoShow(x){touched=false;picked=null;
+ const apply=()=>{
+  if(touched){if(H)$('obman').style.display='';return}
+  if(!H){setManual(true);manualDist(x.dist);$('obman').style.display='none';$('obhint').textContent=loadP?'মাদরাসার তালিকা লোড হচ্ছে…':'';return}
+  $('obman').style.display='';
+  if(x.dist==='দেশের বাইরে'){setManual(true);manualDist(x.dist)}
+  else{setManual(false);const ds=x.dist||'';fillGeo((x.div&&H.some(d=>d[0]===x.div))?x.div:(DJ[ds]||''),ds,x.thn||'')}};
+ apply();
+ if(!H)loadH().then(()=>{if(m.classList.contains('on'))apply()})}
+function sgHide(){sg.hidden=true;hl=-1}
+function renderSg(){
+ if(manual||!H){sgHide();return}
+ const ws=nz(mi.value).split(' ').filter(Boolean),dv=$('obdv').value,ds=$('obd').value,th=$('obth').value;
+ if(!ws.length&&!ds){sgHide();return}
+ const L=ALL.filter(x=>(!dv||x.dv===dv)&&(!ds||x.ds===ds)&&(!th||x.th===th)&&ws.every(w=>x.k.includes(w)));
+ if(ws.length)L.sort((a,b)=>b.k.startsWith(ws[0])-a.k.startsWith(ws[0]));
+ const cap=th?400:60,tot=L.length;sg.textContent='';
+ const note=t=>{const d=document.createElement('div');d.className='obsn';d.textContent=t;sg.appendChild(d)};
+ if(!tot)note('এই নামে কোনো মাদরাসা পাওয়া যায়নি। নামের অন্য অংশ লিখে দেখুন, অথবা পুরো নাম লিখেই সংরক্ষণ করুন।');
+ else{L.slice(0,cap).forEach(x=>{const b=document.createElement('button');b.type='button';b.className='obsi';b.textContent=x.n;
+  if(!th){const s=document.createElement('small');s.textContent=x.th+', '+x.ds;b.appendChild(s)}
+  b.addEventListener('click',()=>choose(x));sg.appendChild(b)});
+  if(tot>cap)note('আরও '+bnD(tot-cap)+'টি আছে — নাম লিখে খুঁজুন।')}
+ sg.hidden=false;hl=-1;sg.scrollTop=0}
+function choose(x){picked=x;touched=true;mi.value=x.n;
+ if($('obdv').value!==x.dv||$('obd').value!==x.ds||$('obth').value!==x.th)fillGeo(x.dv,x.ds,x.th);
+ sgHide();err(null)}
+function geoChanged(){touched=true;
+ if(picked){const dv=$('obdv').value,ds=$('obd').value,th=$('obth').value;if(picked.dv!==dv||picked.ds!==ds||(th&&picked.th!==th)){mi.value='';picked=null}}
+ if(document.activeElement===mi)renderSg()}
+$('obdv').addEventListener('change',()=>{fillGeo($('obdv').value,'','');geoChanged()});
+$('obd').addEventListener('change',()=>{if(!manual)fillGeo($('obdv').value,$('obd').value,'');geoChanged()});
+$('obth').addEventListener('change',geoChanged);
+$('obman').addEventListener('click',()=>{touched=true;picked=null;const d=$('obd').value;
+ if(manual){setManual(false);fillGeo(DJ[d]||'',d,'')}else{setManual(true);manualDist(d)}err(null)});
+mi.addEventListener('input',()=>{if(picked&&mi.value!==picked.n)picked=null;renderSg()});
+mi.addEventListener('focus',()=>{renderSg();if(!manual&&H)setTimeout(()=>{try{mi.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},250)});
+mi.addEventListener('keydown',e=>{if(sg.hidden)return;const it=[...sg.querySelectorAll('.obsi')];
+ if(e.key==='Escape'){sgHide();return}
+ if(!it.length)return;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hl=(hl+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;it.forEach((b,i)=>b.classList.toggle('hl',i===hl));it[hl].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'&&hl>=0){e.preventDefault();it[hl].click()}});
+document.addEventListener('pointerdown',e=>{if(!sg.hidden&&!e.target.closest('.obmw'))sgHide()});
+const loc=x=>[x.thn,x.dist,x.div].filter(Boolean).join(', ');
 function pick(group,val){st[group]=val;const box=group==='cls'?$('obc'):group==='bat'?$('obb'):$('obgp');box.querySelectorAll('.ob-o').forEach(b=>b.classList.toggle('on',b.dataset.v===val));
  if(group==='cls'){$('obbw').style.display=val?'':'none';$('obbl').textContent=(CL[val]||'')+' — কোন ব্যাচ? *';$('obb').querySelectorAll('.ob-o').forEach(b=>b.textContent=CL[val]+' '+bnD(b.dataset.v)+' ব্যাচ')}}
 $('obc').addEventListener('click',e=>{const b=e.target.closest('.ob-o');if(!b)return;if(st.cls!==b.dataset.v){pick('bat','');}pick('cls',b.dataset.v);err(null)});
@@ -991,13 +1068,13 @@ function show(x,canClose){cuX=x;editing=!!canClose;$('obx').style.display=canClo
  $('obp').textContent=canClose?'প্রয়োজনে তথ্য ঠিক করে সংরক্ষণ করুন।':'সঠিক ক্লাস ও নোট পেতে নিচের সব তথ্য দেওয়া বাধ্যতামূলক।';
  $('obn').value=(x.name||(cu&&cu.displayName)||'').trim();
  pick('cls','');pick('bat','');pick('grp','');if(x.cls==='dakhil'||x.cls==='alim'){pick('cls',x.cls);if(x.bat==='27'||x.bat==='28')pick('bat',x.bat)}if(x.grp==='sci'||x.grp==='hum')pick('grp',x.grp);
- $('obmd').value=x.mad||'';$('obd').value=DIST.includes(x.dist)?x.dist:'';
+ $('obmd').value=x.mad||'';geoShow(x);
  ph0=phOf(x);const pi=$('obph');pi.value=x.ph||ph0||'';pi.readOnly=!!ph0;
  err(null);$('obs').disabled=false;$('obs').textContent='সংরক্ষণ করে এগিয়ে যান';m.classList.add('on');document.body.style.overflow='hidden';m.scrollTop=0}
-function hide(){m.classList.remove('on');document.body.style.overflow='';editing=false}
+function hide(){sgHide();m.classList.remove('on');document.body.style.overflow='';editing=false}
 window.obHide=hide;
 window.obCheck=(u,x)=>{cuX=x;const r=(k,v)=>{const e=$(k);if(e)e.textContent=v};
- r('dr5',x.cls?CL[x.cls]+' '+bnD(x.bat||''):'—');r('dr8',GP[x.grp]||'—');r('dr6',x.mad||'—');r('dr7',x.dist||'—');r('dr9',x.ph?bnD(x.ph):'—');
+ r('dr5',x.cls?CL[x.cls]+' '+bnD(x.bat||''):'—');r('dr8',GP[x.grp]||'—');r('dr6',x.mad||'—');r('dr7',x.dist||'—');r('dr10',x.div||'—');r('dr11',x.thn||'—');r('dr9',x.ph?bnD(x.ph):'—');
  if(isAdm){if(!editing)hide();return}
  if(!ok(x)){if(!m.classList.contains('on'))show(x,false)}else if(!editing)hide()};
 m.addEventListener('input',()=>err(null));m.addEventListener('change',()=>err(null));
@@ -1009,13 +1086,16 @@ $('obs').addEventListener('click',()=>{
  if(name.length<2)return err('আপনার নাম লিখুন।',$('obn'));
  if(!st.cls)return err('ক্লাস বেছে নিন।',$('obc'));
  if(!st.bat)return err('ব্যাচ বেছে নিন।',$('obb'));
- if(!st.grp)return err('বিভাগ বেছে নিন।',$('obgp'));
- if(mad.length<3)return err('মাদরাসার নাম লিখুন।',$('obmd'));
+ if(!st.grp)return err('গ্রুপ বেছে নিন।',$('obgp'));
+ const dv=manual?'':$('obdv').value,th=manual?'':$('obth').value;
+ if(!manual&&!dv)return err('বিভাগ বেছে নিন।',$('obdv'));
  if(!dist)return err('জেলা বেছে নিন।',$('obd'));
+ if(!manual&&!th)return err('থানা / উপজেলা বেছে নিন।',$('obth'));
+ if(mad.length<3)return err('মাদরাসার নাম লিখুন বা তালিকা থেকে বেছে নিন।',$('obmd'));
  if(!/^01\d{9}$/.test(ph))return err('সঠিক মোবাইল নম্বর দিন (১১ সংখ্যা, 01 দিয়ে শুরু)।',$('obph'));
  if(!cu||!db)return err('একটু পরে আবার চেষ্টা করুন।');
  const b=$('obs');b.disabled=true;b.textContent='সংরক্ষণ হচ্ছে…';err(null);
- const data={name,cls:st.cls,bat:st.bat,grp:st.grp,mad,dist,ph};
+ const data={name,cls:st.cls,bat:st.bat,grp:st.grp,mad,dist,div:dv,thn:th,ph};
  db.collection('users').doc(cu.uid).set(data,{merge:true}).then(()=>{try{if(cu.displayName!==name)cu.updateProfile({displayName:name}).catch(()=>{})}catch(_){}hide();if(window.rtSync&&ud)ud=Object.assign({},ud,data)})
  .catch(e=>{b.disabled=false;b.textContent='সংরক্ষণ করে এগিয়ে যান';err('সংরক্ষণ হয়নি ('+(e&&e.code||'error')+')। আবার চেষ্টা করুন, না হলে অ্যাডমিনকে জানান।')})});
 })();
