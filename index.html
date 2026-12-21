@@ -765,6 +765,10 @@ function renderUsers(){
   const bw=document.createElement('div');bw.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
    [['d','দাখিল'],['a','আলিম']].forEach(([k,t])=>{const on=L[k],bt=document.createElement('button');bt.type='button';bt.className='btn'+(on?' o':'');bt.style.fontSize='14px';bt.textContent=t+(on?' বন্ধ করুন':' দিন');
     bt.onclick=()=>{if(!confirm((x.name||who(x)||x.id)+' — '+t+(on?' প্রিমিয়াম বন্ধ করবেন?':' প্রিমিয়াম দেবেন?')))return;const nd=k==='d'?!on:L.d,na=k==='a'?!on:L.a;db.collection('users').doc(x.id).set({pDakhil:nd,pAlim:na,premium:nd||na},{merge:true}).catch(e=>alert('সংরক্ষণ হয়নি: '+e.code))};bw.appendChild(bt)});
+   if(x.id!==ADMIN_UID){const del=document.createElement('button');del.type='button';del.className='btn o';del.style.fontSize='14px';del.textContent='🗑 মুছুন';
+    del.onclick=()=>{if(!confirm((x.name||who(x)||x.id)+' — এই অ্যাকাউন্টের তথ্য, প্রিমিয়াম ও রিভিউ স্থায়ীভাবে মুছে ফেলবেন?'))return;del.disabled=true;
+     const bat=db.batch();bat.delete(db.collection('users').doc(x.id));bat.delete(db.collection('reviews').doc(x.id));
+     bat.commit().then(()=>{rvStats();alert('মুছে ফেলা হয়েছে। লগইন পুরোপুরি বন্ধ করতে Firebase Console → Authentication থেকেও মুছুন।')}).catch(e=>{del.disabled=false;alert('মোছা যায়নি: '+e.code)})};bw.appendChild(del)}
    r.append(l,bw);box.appendChild(r)})
 }
 function admCounts(){const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),set=(sp,ins)=>{if(!ins.length){sp.textContent='';return}let f=0;ins.forEach(i=>{if(i.value.trim())f++});sp.textContent=bn(f)+'/'+bn(ins.length);sp.classList.toggle('full',f===ins.length)};
