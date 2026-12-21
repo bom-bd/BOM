@@ -123,6 +123,7 @@ footer li{margin-bottom:6px}
 .wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 6px 18px #0004;z-index:30}
 @media(max-width:860px){
 #menu{display:block}
+#nav ul{flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center}nav li a{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--border);border-radius:99px;padding:7px 12px;font-size:14px;white-space:nowrap}nav li a:hover{border-color:var(--primary)}
 nav{position:absolute;top:66px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);display:none;padding:10px 20px}
 nav.open{display:block}
 nav ul{flex-direction:column}
@@ -444,7 +445,7 @@ nav ul{flex-direction:column;align-items:flex-start}
 <header><div class="wrap nav">
 <a href="#" class="logo"><i class="lg" role="img" aria-label="BOM লোগো"></i>Bangladesh Online Madrasah</a>
 <nav id="nav"><ul>
-<li><a href="#">হোম</a></li><li><a href="#batches">কোর্স</a></li><li><a href="#syllabus">সিলেবাস</a></li><li><a href="#premium" class="pm">⭐ প্রিমিয়াম<span class="fl"> প্যাকেজ</span></a></li><li id="adminLi" style="display:none"><a href="#admin">🛠 অ্যাডমিন</a></li><li id="dashLi" style="display:none"><a href="#dashboard" class="pm">👤 প্রোফাইল</a></li><li><a href="#teachers">শিক্ষকবৃন্দ</a></li><li><a href="#">পরীক্ষা</a></li><li><a href="#ebook">ই-বুক</a></li><li><a href="#">ফলাফল</a></li><li id="thLi"><div class="thp" role="group" aria-label="থিম"><button type="button" data-th="dark" aria-pressed="true">🌙 সবুজ</button><button type="button" data-th="light" aria-pressed="false">☀️ সাদা</button></div></li><li id="instLi" style="display:none"><a href="#" id="instBtn" class="pm">📲 অ্যাপ ইনস্টল করুন</a></li><li class="mo"><a href="#login">লগইন / সাইন আপ</a></li>
+<li><a href="#">🏠 হোম</a></li><li><a href="#batches">📚 কোর্স</a></li><li><a href="#syllabus">📋 সিলেবাস</a></li><li><a href="#premium" class="pm">⭐ প্রিমিয়াম<span class="fl"> প্যাকেজ</span></a></li><li id="adminLi" style="display:none"><a href="#admin">🛠 অ্যাডমিন</a></li><li id="dashLi" style="display:none"><a href="#dashboard" class="pm">👤 প্রোফাইল</a></li><li><a href="#teachers">👨‍🏫 শিক্ষকবৃন্দ</a></li><li><a href="#">✍️ পরীক্ষা</a></li><li><a href="#ebook">📖 ই-বুক</a></li><li><a href="#">🏆 ফলাফল</a></li><li id="thLi"><div class="thp" role="group" aria-label="থিম"><button type="button" data-th="dark" aria-pressed="true">🌙 সবুজ</button><button type="button" data-th="light" aria-pressed="false">☀️ সাদা</button></div></li><li id="instLi" style="display:none"><a href="#" id="instBtn" class="pm">📲 অ্যাপ ইনস্টল করুন</a></li><li class="mo"><a href="#login">🔑 লগইন / সাইন আপ</a></li>
 </ul></nav>
 <a href="#dashboard" class="av" id="hav" style="display:none" aria-label="আমার প্রোফাইল"></a>
 <a href="#login" class="btn hd" id="lb">লগইন</a>
@@ -725,7 +726,7 @@ if(mode==='s'){if(!nm)return msg('আপনার নাম লিখুন।')
 else auth.signInWithEmailAndPassword(mail(ph),pw).catch(e=>msg(errT(e)))};
 $('lo').onclick=()=>auth&&auth.signOut();
 function ui(u){$('lout').style.display=u?'none':'block';$('lin').style.display=u?'block':'none';
-document.querySelectorAll('#lb,.mo a').forEach(a=>{if(u){a.textContent='লগআউট';a.setAttribute('href','#');a.onclick=ev=>{ev.preventDefault();auth.signOut()}}else{a.textContent=a.id==='lb'?'লগইন':'লগইন / সাইন আপ';a.setAttribute('href','#login');a.onclick=null}});
+document.querySelectorAll('#lb,.mo a').forEach(a=>{if(u){a.textContent=a.id==='lb'?'লগআউট':'🚪 লগআউট';a.setAttribute('href','#');a.onclick=ev=>{ev.preventDefault();auth.signOut()}}else{a.textContent=a.id==='lb'?'লগইন':'🔑 লগইন / সাইন আপ';a.setAttribute('href','#login');a.onclick=null}});
 if(u){$('wl').textContent='স্বাগতম, '+(u.displayName||'ব্যবহারকারী');if(location.hash==='#login')location.hash='#dashboard'}else msg('')}
 if(window.firebase&&!FB.apiKey.startsWith('YOUR_')){firebase.initializeApp(FB);auth=firebase.auth();try{db=firebase.firestore()}catch(e){console.error('Firestore লোড হয়নি',e)}auth.onAuthStateChanged(u=>{ui(u);try{gate(u)}catch(e){console.error(e)}})}
 
