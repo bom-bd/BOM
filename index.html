@@ -537,7 +537,7 @@ nav ul{flex-direction:column;align-items:flex-start}
 <textarea class="ai" id="rvx" rows="4" maxlength="300" placeholder="আপনার অভিজ্ঞতা লিখুন (সর্বোচ্চ ৩০০ অক্ষর)" style="text-align:left"></textarea>
 <div class="rmsg" id="rvm"></div><button class="btn" id="rvb" type="button">জমা দিন</button> <button class="btn o" id="rvd" type="button" style="display:none">আমার রিভিউ মুছুন</button></div></div>
 <div id="rva" style="max-width:720px;margin:0 auto"></div>
-<div style="text-align:center"><button class="btn o" id="rvmore" type="button" style="display:none">আরও লোড করুন</button></div>
+<div style="text-align:center"><button class="btn o" id="rvmore" type="button" style="display:none">আরও দেখুন</button></div>
 </div></div>
 <div class="bv" id="v-dashboard"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a>
 <div class="card" id="dout" style="max-width:520px;margin:0 auto;text-align:center"><p style="margin-bottom:10px">প্রোফাইল দেখতে আগে লগইন করুন।</p><a class="btn" href="#login">লগইন / সাইন আপ</a></div>
@@ -730,17 +730,14 @@ function lv(x){if(!x)return{d:false,a:false};if(x.pDakhil!==undefined||x.pAlim!=
 function lvT(L){return L.d&&L.a?'⭐ দাখিল + আলিম':L.d?'⭐ দাখিল':L.a?'⭐ আলিম':'সাধারণ'}
 function setPrem(d,a){const p=!!(d||a),c=document.body.classList;c.toggle('prem',p);c.toggle('pd',!!d);c.toggle('pa',!!a);renderDash();
  const w=$('wl');if(w)w.textContent=w.textContent.replace(' ⭐','')+(p?' ⭐':'');
- const cards=[...document.querySelectorAll('[data-note]:not([data-cls])')],subs=[...document.querySelectorAll('#v-dakhil-notes a.sl')];
- cards.forEach(restore);subs.forEach(restore);document.querySelectorAll('[data-cls]').forEach(x=>{restore(x);delete x.dataset.ld});
+ const subs=[...document.querySelectorAll('#v-dakhil-notes a.sl')];
+ subs.forEach(restore);document.querySelectorAll('[data-note]').forEach(x=>{restore(x);delete x.dataset.ld});
  if(!d)return;clsLoad();
  subs.forEach(a=>{keep(a);const sp=a.querySelectorAll('span')[1];if(a.getAttribute('href')==='#premium'){a.removeAttribute('href');sp.textContent='শীঘ্রই'}else sp.textContent='›'});
- cards.forEach(a=>{keep(a);const pp=a.querySelector('p'),wb=a.querySelector('.wb');
-  db.collection('notes').doc(a.dataset.note).get().then(d=>{const url=d.exists&&d.data().url;
-   if(url){a.setAttribute('href',url);a.setAttribute('target','_blank');a.setAttribute('rel','noopener');pp.textContent='✅ প্রিমিয়াম সদস্যদের জন্য খোলা';wb.textContent='নোট খুলুন →'}
-   else{a.removeAttribute('href');pp.textContent='নোট শীঘ্রই যোগ করা হবে';wb.textContent=''}
-  }).catch(()=>{a.removeAttribute('href');pp.textContent='নোট লোড করা যায়নি, রিফ্রেশ করুন';wb.textContent=''})});
 }
-function clsLoad(){if(!document.body.classList.contains('pd'))return;const v=document.querySelector('.bv.on');if(!v||!/^v-dc-/.test(v.id))return;v.querySelectorAll('[data-cls]').forEach(a=>{if(a.dataset.ld)return;a.dataset.ld='1';keep(a);const pp=a.querySelector('p'),wb=a.querySelector('.wb');db.collection('notes').doc(a.dataset.note).get().then(d=>{const url=d.exists&&d.data().url;if(url){a.setAttribute('href',url);a.setAttribute('target','_blank');a.setAttribute('rel','noopener');pp.textContent='✅ প্রিমিয়াম সদস্যদের জন্য খোলা';wb.textContent='ক্লাস দেখুন →'}else{a.removeAttribute('href');pp.textContent='ক্লাস শীঘ্রই যোগ করা হবে';wb.style.display='none'}}).catch(()=>{a.removeAttribute('href');pp.textContent='ক্লাস লোড করা যায়নি, রিফ্রেশ করুন';wb.style.display='none';delete a.dataset.ld})})}
+function clsLoad(){if(!document.body.classList.contains('pd'))return;const v=document.querySelector('.bv.on');if(!v)return;
+/* বিষয়ভিত্তিক নোট: যে বিষয় খোলা হবে, শুধু তার লিংক আনা হবে */
+v.querySelectorAll('[data-note]:not([data-cls])').forEach(a=>{if(a.dataset.ld)return;a.dataset.ld='1';keep(a);const pp=a.querySelector('p'),wb=a.querySelector('.wb');pp.textContent='লোড হচ্ছে...';db.collection('notes').doc(a.dataset.note).get().then(d=>{const url=d.exists&&d.data().url;if(url){a.setAttribute('href',url);a.setAttribute('target','_blank');a.setAttribute('rel','noopener');pp.textContent='✅ প্রিমিয়াম সদস্যদের জন্য খোলা';wb.textContent='নোট খুলুন →'}else{a.removeAttribute('href');pp.textContent='নোট শীঘ্রই যোগ করা হবে';wb.textContent=''}}).catch(()=>{a.removeAttribute('href');pp.textContent='নোট লোড করা যায়নি, রিফ্রেশ করুন';wb.textContent='';delete a.dataset.ld})});v.querySelectorAll('[data-cls]').forEach(a=>{if(a.dataset.ld)return;a.dataset.ld='1';keep(a);const pp=a.querySelector('p'),wb=a.querySelector('.wb');db.collection('notes').doc(a.dataset.note).get().then(d=>{const url=d.exists&&d.data().url;if(url){a.setAttribute('href',url);a.setAttribute('target','_blank');a.setAttribute('rel','noopener');pp.textContent='✅ প্রিমিয়াম সদস্যদের জন্য খোলা';wb.textContent='ক্লাস দেখুন →'}else{a.removeAttribute('href');pp.textContent='ক্লাস শীঘ্রই যোগ করা হবে';wb.style.display='none'}}).catch(()=>{a.removeAttribute('href');pp.textContent='ক্লাস লোড করা যায়নি, রিফ্রেশ করুন';wb.style.display='none';delete a.dataset.ld})})}
 addEventListener('hashchange',()=>setTimeout(clsLoad,60));
 function gate(u){
  [unsubU,unsubA,unsubN,unsubM].forEach(f=>f&&f());unsubU=unsubA=unsubN=unsubM=null;
@@ -865,17 +862,31 @@ function rvCard(r,admin){
  if(admin){const x=document.createElement('button');x.type='button';x.className='btn o rvdel';x.textContent='🗑 মুছুন';
   x.onclick=()=>{if(confirm((r.name||'এই')+' এর রিভিউ মুছে ফেলবেন?'))db.collection('reviews').doc(r.id).delete().catch(e=>alert('মোছা যায়নি: '+e.code))};c.appendChild(x)}
  return c}
+let rvTotal=null,rvAvg=null,rvUnsub=null,rvOwn=null,rvOwnUid=null,rvOwnUnsub=null;
+const rvMap=d=>{const x=d.data({serverTimestamps:'estimate'});return {id:d.id,name:x.name,rating:Math.min(5,Math.max(1,x.rating|0)),text:x.text||'',date:x.createdAt?x.createdAt.toDate().toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}):''}};
+/* মোট রিভিউ ও গড় রেটিং: সব রিভিউ ডাউনলোড না করে সার্ভার থেকে হিসাব */
+function rvStats(){const o=firebase.app().options;
+ fetch('https://firestore.googleapis.com/v1/projects/'+o.projectId+'/databases/(default)/documents:runAggregationQuery?key='+o.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'reviews'}]},aggregations:[{alias:'n',count:{}},{alias:'a',avg:{field:{fieldPath:'rating'}}}]}})})
+ .then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{const f=j[0].result.aggregateFields;rvTotal=Number(f.n.integerValue||0);rvAvg=Number(f.a.doubleValue??f.a.integerValue??0);renderRv()})
+ .catch(e=>console.error(e))}
+function rvListen(){if(rvUnsub)rvUnsub();
+ rvUnsub=db.collection('reviews').orderBy('createdAt','desc').limit(rvShown).onSnapshot(s=>{rvAll=s.docs.map(rvMap);renderRv();rvStats()},e=>console.error(e))}
+function rvWatchOwn(){const id=cu?cu.uid:null;if(!db||id===rvOwnUid)return;rvOwnUid=id;rvOwn=null;if(rvOwnUnsub)rvOwnUnsub();rvOwnUnsub=null;
+ if(id)rvOwnUnsub=db.collection('reviews').doc(id).onSnapshot(d=>{rvOwn=d.exists?rvMap(d):null;renderRv()},e=>console.error(e))}
 function renderRv(){
- const n=rvAll.length,sum=rvAll.reduce((a,r)=>a+r.rating,0);
- const avg=$('ravg');avg.textContent=n?'★ গড় রেটিং '+bn((sum/n).toFixed(1))+' ('+bn(n)+' টি রিভিউ)':'';
+ rvWatchOwn();
+ const n=rvTotal===null?rvAll.length:rvTotal;
+ const av=rvTotal===null?'':bn(rvAvg.toFixed(1));
+ const avg=$('ravg');avg.textContent=n&&av?'★ গড় রেটিং '+av+' ('+bn(n)+' টি রিভিউ)':'';
  const h=$('rvh');h.textContent='';
  if(!n){const c=document.createElement('div');c.className='card';c.style.gridColumn='1/-1';c.style.textAlign='center';c.textContent='এখনো কোনো রিভিউ নেই। প্রথম রিভিউটি আপনিই দিন!';h.appendChild(c)}
  else rvAll.slice(0,3).forEach(r=>h.appendChild(rvCard(r,false)));
- $('rvs').textContent=n?'গড় রেটিং '+bn((sum/n).toFixed(1))+' • মোট '+bn(n)+' টি রিভিউ':'এখনো কোনো রিভিউ নেই';
+ $('rvs').textContent=n?(av?'গড় রেটিং '+av+' • মোট '+bn(n)+' টি রিভিউ':''):'এখনো কোনো রিভিউ নেই';
  const l=$('rva');l.textContent='';rvAll.slice(0,rvShown).forEach(r=>l.appendChild(rvCard(r,isAdm)));
- $('rvmore').style.display=n>rvShown?'inline-block':'none';
+ $('rvmore').style.display=(rvTotal===null?rvAll.length>=rvShown:rvTotal>rvAll.length)?'inline-block':'none';
  $('rvo').style.display=cu?'none':'block';$('rvi').style.display=cu?'block':'none';
- if(cu){const own=rvAll.find(r=>r.id===cu.uid);$('rvt').textContent=own?'আপনার রিভিউ বদলান':'আপনার রিভিউ দিন';$('rvb').textContent=own?'আপডেট করুন':'জমা দিন';$('rvd').style.display=own?'inline-block':'none';
+ if(cu){const own=rvOwn;$('rvt').textContent=own?'আপনার রিভিউ বদলান':'আপনার রিভিউ দিন';$('rvb').textContent=own?'আপডেট করুন':'জমা দিন';$('rvd').style.display=own?'inline-block':'none';
   if(own&&!rvDirty){rvStars=own.rating;$('rvx').value=own.text}
   if(!own&&!rvDirty){rvStars=0;$('rvx').value=''}
   drawStars()}
@@ -885,16 +896,14 @@ function drawStars(){const sp=$('sp');sp.textContent='';for(let k=1;k<=5;k++){co
 function rmsg(t,ok){const m=$('rvm');m.textContent=t||'';m.className='rmsg '+(ok?'o':'e')}
 function startReviews(){
  $('rvx').oninput=()=>{rvDirty=true};
- $('rvmore').onclick=()=>{rvShown+=10;renderRv()};
+ $('rvmore').onclick=()=>{rvShown+=10;rvListen()};
  $('rvb').onclick=()=>{if(!cu)return;const t=$('rvx').value.trim();
   if(!rvStars)return rmsg('স্টার বেছে নিন।');if(!t)return rmsg('কিছু মন্তব্য লিখুন।');
   $('rvb').disabled=true;
   db.collection('reviews').doc(cu.uid).set({uid:cu.uid,name:(cu.displayName||'শিক্ষার্থী').slice(0,60),rating:rvStars,text:t.slice(0,300),createdAt:firebase.firestore.FieldValue.serverTimestamp()})
   .then(()=>{rvDirty=false;rmsg('ধন্যবাদ! আপনার রিভিউ প্রকাশিত হয়েছে।',true)}).catch(e=>rmsg('সংরক্ষণ হয়নি: '+e.code)).finally(()=>$('rvb').disabled=false)};
  $('rvd').onclick=()=>{if(cu&&confirm('আপনার রিভিউ মুছে ফেলবেন?'))db.collection('reviews').doc(cu.uid).delete().then(()=>{rvDirty=false;rmsg('রিভিউ মুছে ফেলা হয়েছে।',true)}).catch(e=>rmsg('মোছা যায়নি: '+e.code))};
- db.collection('reviews').orderBy('createdAt','desc').limit(200).onSnapshot(s=>{
-  rvAll=s.docs.map(d=>{const x=d.data({serverTimestamps:'estimate'});return {id:d.id,name:x.name,rating:Math.min(5,Math.max(1,x.rating|0)),text:x.text||'',date:x.createdAt?x.createdAt.toDate().toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}):''}});renderRv()
- },e=>console.error(e));
+ rvListen();
  renderRv();
 }
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
