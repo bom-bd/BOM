@@ -1294,7 +1294,8 @@ page.addEventListener('click',e=>{
 
 <!-- ===== হেল্প সেন্টার ===== -->
 <style>
-.hlp{position:fixed;right:18px;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);font-size:26px;cursor:pointer;box-shadow:0 6px 18px #0004;z-index:30}
+.hlp{position:fixed;right:18px;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,#14996a,#0a5a37);border:2px solid #e8a317;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 6px 18px #0004;z-index:30}
+.hlp svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hlp i{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:99px;background:#c0392b;color:#fff;font:700 12px/20px sans-serif;display:none}
 .hbox{position:fixed;right:12px;left:12px;margin-left:auto;max-width:380px;bottom:calc(214px + env(safe-area-inset-bottom,0px));max-height:min(460px,calc(100% - 240px));display:none;flex-direction:column;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 40px #0006;z-index:60;overflow:hidden}
 .hbox.on{display:flex}
@@ -1312,7 +1313,7 @@ page.addEventListener('click',e=>{
 .hf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}
 .hf textarea{flex:1;min-width:0;resize:none;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:16px;padding:8px}
 </style>
-<button class="hlp" id="hlp" type="button" aria-label="হেল্প সেন্টার">🎧<i id="hbg"></i></button>
+<button class="hlp" id="hlp" type="button" aria-label="হেল্প সেন্টার"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12.5" width="4" height="6" rx="2"/><rect x="17" y="12.5" width="4" height="6" rx="2"/><path d="M19 18.5c0 2-2.500 3-6 3"/><circle cx="12" cy="21.500" r="1"/></svg><i id="hbg"></i></button>
 <div class="hbox" id="hbox" role="dialog" aria-label="হেল্প সেন্টার">
 <div class="hh"><button id="hbk" type="button" aria-label="পেছনে">←</button><span id="htt"></span><button id="hx" type="button" aria-label="বন্ধ করুন">✕</button></div>
 <div class="hbd" id="hbd"></div>
