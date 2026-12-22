@@ -1310,6 +1310,8 @@ page.addEventListener('click',e=>{
 .hth.new{border-color:var(--accent);border-width:2px}
 .hth b,.hth small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hth small{color:var(--muted)}
+.hq{flex-wrap:wrap;gap:6px;padding:8px 10px 0;border-top:1px solid var(--border)}
+.hq button{background:var(--bg);color:var(--text);border:1px solid var(--primary);border-radius:99px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
 .hf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}
 .hf textarea{flex:1;min-width:0;resize:none;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:16px;padding:8px}
 </style>
@@ -1317,6 +1319,7 @@ page.addEventListener('click',e=>{
 <div class="hbox" id="hbox" role="dialog" aria-label="হেল্প সেন্টার">
 <div class="hh"><button id="hbk" type="button" aria-label="পেছনে">←</button><span id="htt"></span><button id="hdl" type="button" aria-label="চিরতরে মুছুন" title="চিরতরে মুছুন" style="display:none">🗑</button><button id="hx" type="button" aria-label="বন্ধ করুন">✕</button></div>
 <div class="hbd" id="hbd"></div>
+<div class="hq" id="hq" style="display:none"></div>
 <form class="hf" id="hf"><textarea id="hin" rows="2" maxlength="1000" placeholder="আপনার মেসেজ লিখুন…"></textarea><button class="btn" id="hsd" type="submit">পাঠান</button></form>
 </div>
 <script>
@@ -1327,11 +1330,26 @@ let me=null,adm=false,open=false,cur=null,lim=5,threads=[],more=false,unT=null,u
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const fail=e=>{console.error(e);$('hbd').replaceChildren(el('p','','মেসেজ লোড করা যায়নি। Firestore Rules ঠিক আছে কিনা দেখুন।'))};
 function badge(n){const b=$('hbg');b.textContent=n;b.style.display=n?'block':'none'}
-function view(title,form,back){$('htt').textContent=title;$('hf').style.display=form?'flex':'none';$('hbk').style.display=back?'':'none';$('hdl').style.display=adm&&back?'':'none';$('hbd').replaceChildren()}
-function autoReply(){
-  const w=((me&&me.displayName)||'').trim().split(/\s+/);
-  const n=w.find(x=>x&&!/^(মো|মোঃ|মোছা|মোছাঃ|md|mst|most)[.:ঃ]*$/i.test(x))||'শিক্ষার্থী';
-  return 'প্রিয় '+n+',\nআসসালামু আলাইকুম। বাংলাদেশ অনলাইন মাদরাসায় যোগাযোগ করার জন্য আপনাকে ধন্যবাদ। 🌿\n\nআমাদের অ্যাপ বা ওয়েবসাইট ব্যবহারে কোনো সমস্যা হলে অনুগ্রহ করে বিস্তারিত লিখে জানান। কোন পেজে, কী করতে গিয়ে সমস্যাটি হচ্ছে তা উল্লেখ করলে দ্রুত সমাধান দিতে সুবিধা হবে।\n\nআমাদের টিম যত দ্রুত সম্ভব আপনাকে উত্তর দেবে, ইনশাআল্লাহ।\n— হেল্প সেন্টার, বাংলাদেশ অনলাইন মাদরাসা';
+function view(title,form,back){$('htt').textContent=title;$('hf').style.display=form?'flex':'none';$('hbk').style.display=back?'':'none';$('hdl').style.display=adm&&back?'':'none';$('hq').style.display=form&&!adm?'flex':'none';$('hbd').replaceChildren()}
+/* ===== ঠিক করা প্রশ্ন ও অটো উত্তর ===== */
+const FAQ=[
+ {q:'কিভাবে ক্লাস দেখবো?',a:'ক্লাস দেখার নিয়ম\n১. হোম পেজে "দাখিল" অথবা "আলিম"-এর যেকোনো একটিতে ক্লিক করুন।\n২. আপনার নিজের ব্যাচ সিলেক্ট করুন।\n৩. "ক্লাস" বাটনে ক্লিক করুন।\n৪. আপনার বিষয়টি সিলেক্ট করুন।\n৫. যে ক্লাসটি দেখতে চান, সেই ক্লাসের বাটনে ক্লিক করুন।\nঅন্য কোনো সমস্যা হলে আমাদের জানান।'},
+ {q:'কিভাবে ক্লাস নোট দেখবো?',a:'ক্লাস নোট দেখার নিয়ম\n১. হোম পেজে "দাখিল" অথবা "আলিম"-এর যেকোনো একটিতে ক্লিক করুন।\n২. আপনার নিজের ব্যাচ সিলেক্ট করুন।\n৩. "প্রিমিয়াম নোট" বাটনে ক্লিক করুন।\n৪. আপনার বিষয়টি সিলেক্ট করুন।\n৫. যে নোটটি দেখতে চান, সেই নোটের বাটনে ক্লিক করুন।\nঅন্য কোনো সমস্যা হলে আমাদের জানান।'},
+ {q:'ক্লাস ও নোটের এক্সেস পাচ্ছিনা, কী করবো?',a:'আপনার মেসেজটি আমরা পেয়েছি।\nঅতি শীঘ্রই আমাদের টিম আপনাকে এক্সেস দিয়ে দেবে। দয়া করে একটু অপেক্ষা করুন।\nধন্যবাদ।'},
+ {q:'নতুন ক্লাস বা নোট কবে আসবে?',a:'আপনার আগ্রহের জন্য ধন্যবাদ।\nহেল্প সেন্টারে শুধু অ্যাপ বা ওয়েবসাইট ব্যবহারে সমস্যা সংক্রান্ত প্রশ্নের উত্তর দেওয়া হয়। নতুন ক্লাস বা নোট কবে আসবে, সে বিষয়ে এখানে জানানো সম্ভব নয়।\nঅ্যাপ ব্যবহারে কোনো সমস্যা হলে নির্দ্বিধায় জানান, আমরা সমাধানে সাহায্য করব। ইনশাআল্লাহ।'}
+];
+const OTHER='আপনার মেসেজটি আমরা পেয়েছি। আমাদের টিম আপনাকে জানাবে, ইনশাআল্লাহ।';
+const rx=p=>new RegExp(p.normalize('NFC'),'i');
+const R_ACCESS=rx('এক্সেস|অ্যাক্সেস|একসেস|access|আনলক'),R_HOW=rx('কিভাবে|কীভাবে|কেমনে|কোথায়|দেখবো|দেখব|দেখতে চাই|how'),
+ R_NOTE=rx('নোট|note'),R_CLASS=rx('ক্লাস|class'),R_ITEM=rx('নোট|ক্লাস|বই|সাজেশন|note|class'),R_WHEN=rx('নাই|নেই|কবে|দিবেন|দেবেন|আপলোড|লাগবে|চাই');
+function match(text){
+  const t=text.normalize('NFC');
+  const f=FAQ.find(x=>x.q.normalize('NFC')===t);if(f)return f.a;
+  if(R_ACCESS.test(t))return FAQ[2].a;
+  if(R_HOW.test(t)&&R_NOTE.test(t))return FAQ[1].a;
+  if(R_HOW.test(t)&&R_CLASS.test(t))return FAQ[0].a;
+  if(R_ITEM.test(t)&&R_WHEN.test(t))return FAQ[3].a;
+  return null;
 }
 function stopM(){unM&&unM();unM=null}
 function list(){
@@ -1368,7 +1386,9 @@ function chat(id,title){
       if(x.at)m.append(el('small','',x.at.toDate().toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})));
       bd.append(m);
       if(x.from==='admin')waiting=false;
-      else if(!waiting){waiting=true;if(!adm)bd.append(el('div','hm',autoReply()))}});
+      else if(!adm){const a=match(x.text);
+        if(a)bd.append(el('div','hm',a));
+        else if(!waiting){waiting=true;bd.append(el('div','hm',OTHER))}}});
     bd.scrollTop=bd.scrollHeight;
     if(open&&((adm&&threads.some(t=>t.id===id&&t.adminUnread))||(!adm&&mine.userUnread)))seen();
   },fail);
@@ -1398,18 +1418,19 @@ $('hdl').onclick=async()=>{
   }catch(e){console.error(e);alert('সব মোছা যায়নি। ইন্টারনেট ও Firestore Rules দেখে আবার চেষ্টা করুন।')}
 };
 $('hbk').onclick=()=>list();
-$('hf').onsubmit=e=>{
-  e.preventDefault();
-  const text=$('hin').value.trim();if(!text||!me||!cur)return;
+function send(text,typed){
+  if(!text||!me||!cur)return;
   const ref=col.doc(cur),now=firebase.firestore.FieldValue.serverTimestamp(),b=db.batch();
   const head={last:text.slice(0,100),updatedAt:now};
   if(adm)head.userUnread=true;
   else{head.adminUnread=true;head.name=me.displayName||'';head.contact=(me.email||'').replace(/^88(?=.*@phone\.bom\.invalid$)/,'').replace('@phone.bom.invalid','')}
   b.set(ref,head,{merge:true});
   b.set(ref.collection('messages').doc(),{text:text,from:adm?'admin':'user',at:now});
-  $('hin').value='';
-  b.commit().catch(err=>{console.error(err);$('hin').value=text;alert('মেসেজ পাঠানো যায়নি। আবার চেষ্টা করুন।')});
-};
+  if(typed)$('hin').value='';
+  b.commit().catch(err=>{console.error(err);if(typed)$('hin').value=text;alert('মেসেজ পাঠানো যায়নি। আবার চেষ্টা করুন।')});
+}
+$('hf').onsubmit=e=>{e.preventDefault();send($('hin').value.trim(),true)};
+FAQ.forEach(f=>{const b=el('button','',f.q);b.type='button';b.onclick=()=>send(f.q);$('hq').append(b)});
 auth.onAuthStateChanged(u=>{
   unT&&unT();unT=null;stopM();me=u;adm=!!u&&u.uid===ADMIN;cur=null;threads=[];mine={};badge(0);$('hbd').replaceChildren();
   if(adm)watch();
