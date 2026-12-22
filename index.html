@@ -621,7 +621,10 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 
 </div></div></div></div>
 <div class="bv" id="v-admin"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>🛠 অ্যাডমিন প্যানেল</h2><p>কী করতে চান?</p></div><div class="grid bg2"><a class="card batch" href="#admin-users"><span class="tag">অ্যাডমিন</span><h3>👥 ইউজার এক্সেস </h3><p>ইউজারকে প্রিমিয়াম এক্সেস দিন বা বন্ধ করুন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-classes"><span class="tag">অ্যাডমিন</span><h3>🎥 ক্লাসের লিংক <span class="acn" data-g="c"></span></h3><p>বিষয় অনুযায়ী ক্লাসের লিংক দিন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-notes"><span class="tag">অ্যাডমিন</span><h3>📝 নোটের লিংক <span class="acn" data-g="n"></span></h3><p>বিষয় অনুযায়ী নোটের লিংক দিন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-missions"><span class="tag">অ্যাডমিন</span><h3>🎯 দৈনিক মিশন</h3><p>নোটিফিকেশনে দেখানোর টাস্ক আগেই সেট করুন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a></div></div></div></div>
-<div class="bv" id="v-admin-users"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>👥 ইউজার এক্সেস</h2><p>ইউজারদের প্রিমিয়াম দিন বা বন্ধ করুন</p></div><div class="ab"><h3 style="margin-bottom:10px">ইউজার তালিকা</h3><div id="ast" class="ast"></div><input class="ai" id="aq" placeholder="নাম, মোবাইল, মাদরাসা বা জেলা দিয়ে খুঁজুন"><div class="afr"><select class="ai" id="afc"><option value="">সব ক্লাস</option><option value="dakhil">দাখিল</option><option value="alim">আলিম</option><option value="none">তথ্য দেয়নি</option></select><select class="ai" id="afb"><option value="">সব ব্যাচ</option><option value="27">২৭ ব্যাচ</option><option value="28">২৮ ব্যাচ</option></select></div><button class="btn" id="abd" type="button" style="margin-top:12px;font-size:14px">⭐ সবাইকে দাখিল প্রিমিয়াম দিন</button><small id="abdm" style="display:block;margin:6px 0 12px;color:var(--muted)">ক্লাস/ব্যাচ ফিল্টার দিলে শুধু সেই ইউজারদের জন্য কাজ করবে।</small><div id="al"></div>
+<div class="bv" id="v-admin-users"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>👥 ইউজার এক্সেস</h2><p>ইউজারদের প্রিমিয়াম দিন বা বন্ধ করুন</p></div><div class="ab" id="mdx"><h3 style="margin-bottom:10px">🏫 মাদরাসা অনুযায়ী ইউজার</h3>
+<button class="btn" type="button" id="mxl">📊 হিসাব দেখুন</button><small id="mxm" style="display:block;margin:6px 0;color:var(--muted)">চাপলে সব ইউজারের তথ্য একবার লোড হবে (যত ইউজার, তত রিড)।</small>
+<div id="mxf" style="display:none"><select class="ai" id="mx0"></select><select class="ai" id="mx1"></select><select class="ai" id="mx2"></select><select class="ai" id="mx3"></select><input class="ai" id="mxq" placeholder="অথবা শুধু মাদরাসার নাম লিখে খুঁজুন"><h3 id="mxt" style="margin:10px 0"></h3><div id="mxr"></div></div></div>
+<div class="ab"><h3 style="margin-bottom:10px">ইউজার তালিকা</h3><div id="ast" class="ast"></div><input class="ai" id="aq" placeholder="নাম, মোবাইল, মাদরাসা বা জেলা দিয়ে খুঁজুন"><div class="afr"><select class="ai" id="afc"><option value="">সব ক্লাস</option><option value="dakhil">দাখিল</option><option value="alim">আলিম</option><option value="none">তথ্য দেয়নি</option></select><select class="ai" id="afb"><option value="">সব ব্যাচ</option><option value="27">২৭ ব্যাচ</option><option value="28">২৮ ব্যাচ</option></select></div><button class="btn" id="abd" type="button" style="margin-top:12px;font-size:14px">⭐ সবাইকে দাখিল প্রিমিয়াম দিন</button><small id="abdm" style="display:block;margin:6px 0 12px;color:var(--muted)">ক্লাস/ব্যাচ ফিল্টার দিলে শুধু সেই ইউজারদের জন্য কাজ করবে।</small><div id="al"></div>
 <h3 style="margin:18px 0 8px">UID দিয়ে প্রিমিয়াম দিন</h3><input class="ai" id="au" placeholder="ইউজারের UID পেস্ট করুন"><select class="ai" id="aus"><option value="d">দাখিল প্রিমিয়াম</option><option value="a">আলিম প্রিমিয়াম</option><option value="da">দাখিল + আলিম</option></select><button class="btn" id="aub" type="button">প্রিমিয়াম দিন</button></div>
 </div></div></div>
 <div class="bv" id="v-admin-missions"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>🎯 দৈনিক মিশন</h2><p>তারিখ বেছে টাস্ক লিখুন — সেই দিন ইউজারদের 🔔 নোটিফিকেশনে দেখাবে</p></div><div class="ab"><label for="msd" style="font-weight:700">যে তারিখে দেখাবে</label><input type="date" class="ai" id="msd" style="margin:6px 0"><small id="msh" style="display:block;margin-bottom:12px;color:var(--muted)"></small><div id="msr"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn o" id="msa">+ আরেকটি টাস্ক</button><button type="button" class="btn" id="mss">সেভ করুন</button><button type="button" class="btn o" id="msx">এই দিনের সব মুছুন</button></div></div><div class="ab"><h3 style="margin-bottom:10px">সেট করা মিশন (আজ ও আগামী দিন)</h3><div id="msl"></div></div></div></div></div>
@@ -1562,6 +1565,56 @@ on.onclick=()=>{
     return register().then(()=>{txt.textContent='✅ নোটিফিকেশন চালু হয়েছে';on.parentNode.style.display='none';setTimeout(()=>{box.style.display='none'},2500)});
   }).catch(e=>{console.error(e);on.disabled=false;txt.textContent='চালু করা যায়নি। আবার চেষ্টা করুন।'});
 };
+})();
+</script>
+
+<!-- ===== মাদরাসা অনুযায়ী হিসাব (অ্যাডমিন) ===== -->
+<script>
+(function(){
+if(!window.firebase||!firebase.apps.length)return;
+const $=i=>document.getElementById(i);if(!$('mxl'))return;
+const KEYS=['div','dist','thn','mad'],ALLT=['সব বিভাগ','সব জেলা','সব থানা','সব মাদরাসা'];
+let rows=[],shown=20;
+const nz=v=>String(v||'').normalize('NFC').replace(/[\u200c\u200d]/g,'').replace(/মাদ্রাসা/g,'মাদরাসা').replace(/\s+/g,' ').trim().toLowerCase();
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const match=(u,upto)=>KEYS.slice(0,upto).every((k,i)=>!$('mx'+i).value||nz(u[k])===$('mx'+i).value);
+function fill(from){
+  for(let i=from;i<4;i++){
+    const el=$('mx'+i),old=el.value,m=new Map();
+    rows.filter(u=>match(u,i)).forEach(u=>{const k=nz(u[KEYS[i]]);if(!k)return;const x=m.get(k)||{t:u[KEYS[i]],n:0};x.n++;m.set(k,x)});
+    el.replaceChildren(new Option(ALLT[i],''));
+    [...m].sort((a,b)=>a[1].t.localeCompare(b[1].t,'bn')).forEach(([k,x])=>el.add(new Option(x.t+' ('+bn(x.n)+')',k)));
+    el.value=m.has(old)?old:'';
+  }
+}
+function render(){
+  const q=nz($('mxq').value).split(' ').filter(Boolean);
+  const list=rows.filter(u=>match(u,4)&&q.every(w=>nz(u.mad).includes(w)));
+  const g=new Map();
+  list.forEach(u=>{const k=[nz(u.mad),nz(u.thn),nz(u.dist)].join('|');
+    const x=g.get(k)||{name:u.mad||'মাদরাসার তথ্য দেয়নি',place:[u.thn,u.dist].filter(Boolean).join(', '),n:0,c:{}};
+    x.n++;if(u.cls&&u.bat){const c=(u.cls==='dakhil'?'দাখিল ':'আলিম ')+bn(u.bat);x.c[c]=(x.c[c]||0)+1}g.set(k,x)});
+  $('mxt').textContent='মোট জইন করেছে: '+bn(list.length)+' জন';
+  const box=$('mxr');box.replaceChildren();
+  const all=[...g.values()].sort((a,b)=>b.n-a.n);
+  all.slice(0,shown).forEach(x=>{const d=document.createElement('div');d.className='uacc';
+    const b=document.createElement('b'),sm=document.createElement('small');
+    b.textContent=x.name+' — '+bn(x.n)+' জন';
+    sm.style.cssText='display:block;color:var(--muted)';
+    sm.textContent=[x.place,Object.entries(x.c).map(([c,n])=>c+': '+bn(n)).join(' • ')].filter(Boolean).join(' | ');
+    const w=document.createElement('div');w.append(b,sm);d.append(w);box.append(d)});
+  if(all.length>shown){const m=document.createElement('button');m.type='button';m.className='btn o';m.textContent='আরো দেখুন';m.onclick=()=>{shown+=20;render()};box.append(m)}
+}
+$('mxl').onclick=()=>{
+  const b=$('mxl');b.disabled=true;$('mxm').textContent='লোড হচ্ছে...';
+  firebase.firestore().collection('users').get().then(s=>{
+    rows=s.docs.map(d=>d.data());shown=20;fill(0);render();$('mxf').style.display='block';
+    b.disabled=false;b.textContent='🔄 নতুন করে আনুন';$('mxm').textContent='এই মুহূর্ত পর্যন্ত হিসাব। ফিল্টার বা খোঁজ করলে বাড়তি রিড খরচ হয় না।';
+  }).catch(e=>{console.error(e);b.disabled=false;$('mxm').textContent='লোড করা যায়নি: '+(e.code||'')});
+};
+[0,1,2,3].forEach(i=>$('mx'+i).onchange=()=>{shown=20;fill(i+1);render()});
+$('mxq').oninput=()=>{shown=20;render()};
+firebase.auth().onAuthStateChanged(()=>{rows=[];$('mxf').style.display='none';$('mxr').replaceChildren();$('mxm').textContent='চাপলে সব ইউজারের তথ্য একবার লোড হবে (যত ইউজার, তত রিড)।';$('mxl').textContent='📊 হিসাব দেখুন'});
 })();
 </script>
 </body>
