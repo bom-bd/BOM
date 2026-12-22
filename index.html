@@ -596,6 +596,12 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 <label class="fld"><span>নতুন পাসওয়ার্ড</span><input id="pwn" type="password" maxlength="64" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর"></label>
 <label class="pws"><input type="checkbox" id="pwsh"> পাসওয়ার্ড দেখান</label>
 <div class="msg" id="pwm"></div><button class="btn" id="pwb" type="button">পাসওয়ার্ড পরিবর্তন করুন</button></div></div></div>
+<div class="card" id="phc"><div class="ic">📱</div><h3>মোবাইল নম্বর পরিবর্তন</h3>
+<div id="phg" style="display:none"><p style="color:var(--muted)">আপনি Google অ্যাকাউন্ট দিয়ে লগইন করেছেন, তাই এই অ্যাকাউন্টে লগইনের আলাদা মোবাইল নম্বর নেই।</p></div>
+<div id="pho"><button class="btn o" id="pht" type="button">📱 নম্বর বদলান</button>
+<div id="phf" style="display:none;margin-top:12px"><label class="fld"><span>নতুন মোবাইল নম্বর</span><input id="phn" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX" autocomplete="off"></label>
+<label class="fld"><span>পাসওয়ার্ড</span><input id="phpw" type="password" maxlength="64" autocomplete="current-password" placeholder="এখন যে পাসওয়ার্ড দিয়ে লগইন করেন"></label>
+<div class="msg" id="phm"></div><button class="btn" id="phb" type="button">নম্বর পরিবর্তন করুন</button></div></div></div>
 
 </div></div></div></div>
 <div class="bv" id="v-admin"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>🛠 অ্যাডমিন প্যানেল</h2><p>কী করতে চান?</p></div><div class="grid bg2"><a class="card batch" href="#admin-users"><span class="tag">অ্যাডমিন</span><h3>👥 ইউজার এক্সেস </h3><p>ইউজারকে প্রিমিয়াম এক্সেস দিন বা বন্ধ করুন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-classes"><span class="tag">অ্যাডমিন</span><h3>🎥 ক্লাসের লিংক <span class="acn" data-g="c"></span></h3><p>বিষয় অনুযায়ী ক্লাসের লিংক দিন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-notes"><span class="tag">অ্যাডমিন</span><h3>📝 নোটের লিংক <span class="acn" data-g="n"></span></h3><p>বিষয় অনুযায়ী নোটের লিংক দিন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-missions"><span class="tag">অ্যাডমিন</span><h3>🎯 দৈনিক মিশন</h3><p>নোটিফিকেশনে দেখানোর টাস্ক আগেই সেট করুন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a></div></div></div></div>
@@ -944,8 +950,30 @@ $('pwb').onclick=()=>{const u=pwUser();if(!u||!pwHas())return;
   .then(()=>{b.disabled=false;pwClear();pwMsg('✅ পাসওয়ার্ড পরিবর্তন হয়েছে। এখন থেকে নতুন পাসওয়ার্ড দিয়ে লগইন করবেন।',true)},e=>{b.disabled=false;const c=(e&&e.code)||'';
    if(c==='auth/wrong-password'||c==='auth/invalid-credential'||c==='auth/invalid-login-credentials')pwMsg('পুরাতন পাসওয়ার্ড ভুল।');
    else pwMsg(errT(e))})};
+/* 📱 প্রোফাইলে লগইন নম্বর পরিবর্তন: পাসওয়ার্ড যাচাই করে তারপর নতুন নম্বর সেট হয় */
+function phOld(){const u=pwUser(),m=/^88(01\d{9})@phone\.bom\.invalid$/.exec((u&&u.email)||'');return m?m[1]:''}
+function phUi(){const u=pwUser(),g=!!u&&!pwHas();$('phc').style.display=phOld()||g?'':'none';$('phg').style.display=g?'block':'none';$('pho').style.display=phOld()?'block':'none'}
+function phMsg(t,ok){const m=$('phm');m.textContent=t||'';m.className='msg '+(ok?'o':'e')}
+function phReset(){$('phf').style.display='none';$('phn').value='';$('phpw').value='';phMsg('')}
+$('pht').onclick=()=>{if($('phf').style.display==='none'){$('phf').style.display='block';$('phn').focus()}else phReset()};
+$('phb').onclick=()=>{const u=pwUser(),old=phOld(),b=$('phb');if(!u||!old)return;
+ const np=bnum($('phn').value).replace(/[\s-]/g,'').replace(/^(\+88|88)(?=01)/,''),pw=$('phpw').value;
+ if(!/^01[3-9]\d{8}$/.test(np))return phMsg('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (01XXXXXXXXX)।');
+ if(np===old)return phMsg('এটি আপনার বর্তমান নম্বরই।');
+ if(!pw)return phMsg('পাসওয়ার্ড লিখুন।');
+ if(!confirm('নতুন নম্বর: '+np+'\nএখন থেকে এই নম্বর দিয়ে লগইন করতে হবে। পরিবর্তন করবেন?'))return;
+ b.disabled=true;phMsg('অপেক্ষা করুন...',true);
+ u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,pw)).then(()=>u.updateEmail(mail(np)))
+  .then(()=>{const data={email:mail(np)};if(!ud||!ud.ph||ud.ph===old)data.ph=np;
+   return db.collection('users').doc(u.uid).set(data,{merge:true}).then(()=>{ud=Object.assign({},ud,data)}).catch(e=>console.error('প্রোফাইলে নম্বর সংরক্ষণ হয়নি',e))
+    .then(()=>{b.disabled=false;$('phn').value='';$('phpw').value='';renderDash();phMsg('✅ নম্বর পরিবর্তন হয়েছে। এখন থেকে '+np+' দিয়ে লগইন করবেন।',true)})})
+  .catch(e=>{b.disabled=false;const c=(e&&e.code)||'';
+   if(c==='auth/wrong-password'||c==='auth/invalid-credential'||c==='auth/invalid-login-credentials')phMsg('পাসওয়ার্ড ভুল।');
+   else if(c==='auth/email-already-in-use')phMsg('এই নম্বর দিয়ে আগেই অন্য একটি অ্যাকাউন্ট আছে।');
+   else if(c==='auth/operation-not-allowed')phMsg('নম্বর পরিবর্তন এখনো চালু করা হয়নি। অ্যাডমিনকে জানান।');
+   else phMsg(errT(e))})};
 function renderDash(){
- const u=cu;$('hav').style.display=u?'grid':'none';$('dout').style.display=u?'none':'block';$('din').style.display=u?'block':'none';if(!u){pwReset();return}pwUi();
+ const u=cu;$('hav').style.display=u?'grid':'none';$('dout').style.display=u?'none':'block';$('din').style.display=u?'block':'none';if(!u){pwReset();phReset();return}pwUi();phUi();
  const nm=((ud&&ud.name)||u.displayName||'ব্যবহারকারী'),p=document.body.classList.contains('prem'),L={d:document.body.classList.contains('pd'),a:document.body.classList.contains('pa')},id=who({email:u.email||''});
  const dt=ud&&ud.createdAt&&ud.createdAt.toDate?ud.createdAt.toDate():(u.metadata&&u.metadata.creationTime?new Date(u.metadata.creationTime):null);
  setAv($('dav'),nm);setAv($('hav'),nm);$('dnm').textContent=nm;$('did').textContent=id;
@@ -1339,9 +1367,13 @@ const FAQ=[
  {q:'নতুন ক্লাস বা নোট কবে আসবে?',a:'আপনার আগ্রহের জন্য ধন্যবাদ।\nহেল্প সেন্টারে শুধু অ্যাপ বা ওয়েবসাইট ব্যবহারে সমস্যা সংক্রান্ত প্রশ্নের উত্তর দেওয়া হয়। নতুন ক্লাস বা নোট কবে আসবে, সে বিষয়ে এখানে জানানো সম্ভব নয়।\nঅ্যাপ ব্যবহারে কোনো সমস্যা হলে নির্দ্বিধায় জানান, আমরা সমাধানে সাহায্য করব। ইনশাআল্লাহ।'}
 ];
 const OTHER='আপনার মেসেজটি আমরা পেয়েছি। আমাদের টিম আপনাকে জানাবে, ইনশাআল্লাহ।';
+/* প্রশংসা/ধন্যবাদ মেসেজের অটো উত্তর */
+const THANKS='ওয়া ইয়্যাকুম, আর আপনাকেও অনেক ধন্যবাদ। 🌿\nআপনাদের এমন ভালোবাসা আমাদের কাজের অনুপ্রেরণা। আমাদের জন্য দোয়া করবেন, যেন আপনাদের আরও ভালোভাবে সেবা দিতে পারি। আপনার পড়াশোনায় আল্লাহ বারাকাহ দান করুন। আমিন।';
 const rx=p=>new RegExp(p.normalize('NFC'),'i');
 const R_ACCESS=rx('এক্সেস|অ্যাক্সেস|একসেস|access|আনলক'),R_HOW=rx('কিভাবে|কীভাবে|কেমনে|কোথায়|দেখবো|দেখব|দেখতে চাই|how'),
  R_NOTE=rx('নোট|note'),R_CLASS=rx('ক্লাস|class'),R_ITEM=rx('নোট|ক্লাস|বই|সাজেশন|note|class'),R_WHEN=rx('নাই|নেই|কবে|দিবেন|দেবেন|আপলোড|লাগবে|চাই');
+const R_THANKS=rx('ধন্যবাদ|শুকরিয়া|জা[যজ]া[কআ]|মা ?শা ?আল্লাহ|প্রশংসনীয়|সুন্দর উদ্যোগ|thank|jaz[a]*k|ma ?sha ?a?llah'),
+ R_PROB=rx('সমস্যা|(পারছি|পাচ্ছি|হচ্ছে|যাচ্ছে|আসছে|পারি) ?না|[?？]|কেন|কবে|কিভাবে|কীভাবে|problem');
 function match(text){
   const t=text.normalize('NFC');
   const f=FAQ.find(x=>x.q.normalize('NFC')===t);if(f)return f.a;
@@ -1349,6 +1381,7 @@ function match(text){
   if(R_HOW.test(t)&&R_NOTE.test(t))return FAQ[1].a;
   if(R_HOW.test(t)&&R_CLASS.test(t))return FAQ[0].a;
   if(R_ITEM.test(t)&&R_WHEN.test(t))return FAQ[3].a;
+  if(R_THANKS.test(t)&&!R_PROB.test(t))return THANKS;
   return null;
 }
 function stopM(){unM&&unM();unM=null}
