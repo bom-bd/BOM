@@ -1328,6 +1328,11 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const fail=e=>{console.error(e);$('hbd').replaceChildren(el('p','','মেসেজ লোড করা যায়নি। Firestore Rules ঠিক আছে কিনা দেখুন।'))};
 function badge(n){const b=$('hbg');b.textContent=n;b.style.display=n?'block':'none'}
 function view(title,form,back){$('htt').textContent=title;$('hf').style.display=form?'flex':'none';$('hbk').style.display=back?'':'none';$('hbd').replaceChildren()}
+function autoReply(){
+  const w=((me&&me.displayName)||'').trim().split(/\s+/);
+  const n=w.find(x=>x&&!/^(মো|মোঃ|মোছা|মোছাঃ|md|mst|most)[.:ঃ]*$/i.test(x))||'শিক্ষার্থী';
+  return 'প্রিয় '+n+',\nআসসালামু আলাইকুম। বাংলাদেশ অনলাইন মাদরাসায় যোগাযোগ করার জন্য আপনাকে ধন্যবাদ। 🌿\n\nআমাদের অ্যাপ বা ওয়েবসাইট ব্যবহারে কোনো সমস্যা হলে অনুগ্রহ করে বিস্তারিত লিখে জানান। কোন পেজে, কী করতে গিয়ে সমস্যাটি হচ্ছে তা উল্লেখ করলে দ্রুত সমাধান দিতে সুবিধা হবে।\n\nআমাদের টিম যত দ্রুত সম্ভব আপনাকে উত্তর দেবে, ইনশাআল্লাহ।\n— হেল্প সেন্টার, বাংলাদেশ অনলাইন মাদরাসা';
+}
 function stopM(){unM&&unM();unM=null}
 function list(){
   stopM();cur=null;view('হেল্প সেন্টার — মেসেজসমূহ',false,false);
@@ -1357,10 +1362,13 @@ function chat(id,title){
   unM=col.doc(id).collection('messages').orderBy('at','desc').limit(50).onSnapshot(s=>{
     const bd=$('hbd');bd.replaceChildren();
     if(s.empty)bd.append(el('p','','আসসালামু আলাইকুম! কীভাবে সাহায্য করতে পারি?'));
+    let waiting=false;
     s.docs.slice().reverse().forEach(d=>{const x=d.data({serverTimestamps:'estimate'}),own=(x.from==='admin')===adm;
       const m=el('div','hm'+(own?' me':''),x.text);
       if(x.at)m.append(el('small','',x.at.toDate().toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})));
-      bd.append(m)});
+      bd.append(m);
+      if(x.from==='admin')waiting=false;
+      else if(!waiting){waiting=true;if(!adm)bd.append(el('div','hm',autoReply()))}});
     bd.scrollTop=bd.scrollHeight;
     if(open&&((adm&&threads.some(t=>t.id===id&&t.adminUnread))||(!adm&&mine.userUnread)))seen();
   },fail);
