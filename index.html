@@ -486,7 +486,7 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 .uacc{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:8px}
 .uacc b{display:block}.uacc small{display:block;color:var(--muted);word-break:break-all}
 .uacc .tg{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--bg);color:var(--muted);margin-left:6px;font-weight:600}.uacc .tg.on{background:var(--accent);color:#2a1c00}
-#v-admin-users,#v-admin-users *,#v-dashboard,#v-dashboard *{font-family:'SolaimanLipiB','SolaimanLipi','Hind Siliguri',system-ui,sans-serif}
+#v-admin-users,#v-admin-users *,#v-admin-stats,#v-admin-stats *,#v-dashboard,#v-dashboard *{font-family:'SolaimanLipiB','SolaimanLipi','Hind Siliguri',system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -620,11 +620,14 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 <div class="msg" id="phm"></div><button class="btn" id="phb" type="button">নম্বর পরিবর্তন করুন</button></div></div></div>
 
 </div></div></div></div>
-<div class="bv" id="v-admin"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>🛠 অ্যাডমিন প্যানেল</h2><p>কী করতে চান?</p></div><div class="grid bg2"><a class="card batch" href="#admin-users"><span class="tag">অ্যাডমিন</span><h3>👥 ইউজার এক্সেস </h3><p>ইউজারকে প্রিমিয়াম এক্সেস দিন বা বন্ধ করুন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-classes"><span class="tag">অ্যাডমিন</span><h3>🎥 ক্লাসের লিংক <span class="acn" data-g="c"></span></h3><p>বিষয় অনুযায়ী ক্লাসের লিংক দিন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-notes"><span class="tag">অ্যাডমিন</span><h3>📝 নোটের লিংক <span class="acn" data-g="n"></span></h3><p>বিষয় অনুযায়ী নোটের লিংক দিন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-missions"><span class="tag">অ্যাডমিন</span><h3>🎯 দৈনিক মিশন</h3><p>নোটিফিকেশনে দেখানোর টাস্ক আগেই সেট করুন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a></div></div></div></div>
-<div class="bv" id="v-admin-users"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>👥 ইউজার এক্সেস</h2><p>ইউজারদের প্রিমিয়াম দিন বা বন্ধ করুন</p></div><div class="ab" id="mdx"><h3 style="margin-bottom:10px">🏫 মাদরাসা অনুযায়ী ইউজার</h3>
+<div class="bv" id="v-admin"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>🛠 অ্যাডমিন প্যানেল</h2><p>কী করতে চান?</p></div><div class="grid bg2"><a class="card batch" href="#admin-users"><span class="tag">অ্যাডমিন</span><h3>👥 ইউজার এক্সেস </h3><p>ইউজারকে প্রিমিয়াম এক্সেস দিন বা বন্ধ করুন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-classes"><span class="tag">অ্যাডমিন</span><h3>🎥 ক্লাসের লিংক <span class="acn" data-g="c"></span></h3><p>বিষয় অনুযায়ী ক্লাসের লিংক দিন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-notes"><span class="tag">অ্যাডমিন</span><h3>📝 নোটের লিংক <span class="acn" data-g="n"></span></h3><p>বিষয় অনুযায়ী নোটের লিংক দিন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-missions"><span class="tag">অ্যাডমিন</span><h3>🎯 দৈনিক মিশন</h3><p>নোটিফিকেশনে দেখানোর টাস্ক আগেই সেট করুন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-stats"><span class="tag">অ্যাডমিন</span><h3>📊 পরিসংখ্যান</h3><p>ব্যাচ ও মাদরাসা অনুযায়ী ইউজারের হিসাব</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a></div></div></div></div>
+<div class="bv" id="v-admin-stats"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>📊 পরিসংখ্যান</h2><p>কতজন জইন করেছে</p></div><div class="ab"><h3 style="margin-bottom:10px">মোট হিসাব</h3><div id="ast" class="ast" style="white-space:pre-line;line-height:2"></div><button class="btn o" type="button" id="asr" style="margin-top:8px">🔄 রিফ্রেশ</button></div>
+<div class="ab" id="mdx"><h3 style="margin-bottom:10px">🏫 মাদরাসা অনুযায়ী ইউজার</h3>
+<button class="btn o" type="button" id="bfx" style="margin-bottom:8px">🛠 ভুল ব্যাচ → দাখিল ২৭ করুন</button><div id="bfb" style="margin-bottom:10px"></div>
 <button class="btn" type="button" id="mxl">📊 হিসাব দেখুন</button><small id="mxm" style="display:block;margin:6px 0;color:var(--muted)">চাপলে সব ইউজারের তথ্য একবার লোড হবে (যত ইউজার, তত রিড)।</small>
-<div id="mxf" style="display:none"><select class="ai" id="mx0"></select><select class="ai" id="mx1"></select><select class="ai" id="mx2"></select><select class="ai" id="mx3"></select><input class="ai" id="mxq" placeholder="অথবা শুধু মাদরাসার নাম লিখে খুঁজুন"><h3 id="mxt" style="margin:10px 0"></h3><div id="mxr"></div></div></div>
-<div class="ab"><h3 style="margin-bottom:10px">ইউজার তালিকা</h3><div id="ast" class="ast"></div><input class="ai" id="aq" placeholder="নাম, মোবাইল, মাদরাসা বা জেলা দিয়ে খুঁজুন"><div class="afr"><select class="ai" id="afc"><option value="">সব ক্লাস</option><option value="dakhil">দাখিল</option><option value="alim">আলিম</option><option value="none">তথ্য দেয়নি</option></select><select class="ai" id="afb"><option value="">সব ব্যাচ</option><option value="27">২৭ ব্যাচ</option><option value="28">২৮ ব্যাচ</option></select></div><button class="btn" id="abd" type="button" style="margin-top:12px;font-size:14px">⭐ সবাইকে দাখিল প্রিমিয়াম দিন</button><small id="abdm" style="display:block;margin:6px 0 12px;color:var(--muted)">ক্লাস/ব্যাচ ফিল্টার দিলে শুধু সেই ইউজারদের জন্য কাজ করবে।</small><div id="al"></div>
+<div id="mxf" style="display:none"><select class="ai" id="mx0"></select><select class="ai" id="mx1"></select><select class="ai" id="mx2"></select><select class="ai" id="mx3"></select><input class="ai" id="mxq" placeholder="অথবা শুধু মাদরাসার নাম লিখে খুঁজুন"><h3 id="mxt" style="margin:10px 0"></h3><div id="mxg" style="margin-bottom:10px"></div><div id="mxr"></div></div></div>
+</div></div></div>
+<div class="bv" id="v-admin-users"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>👥 ইউজার এক্সেস</h2><p>ইউজারদের প্রিমিয়াম দিন বা বন্ধ করুন</p></div><div class="ab"><h3 style="margin-bottom:10px">ইউজার তালিকা</h3><input class="ai" id="aq" placeholder="নাম, মোবাইল, মাদরাসা বা জেলা দিয়ে খুঁজুন"><div class="afr"><select class="ai" id="afc"><option value="">সব ক্লাস</option><option value="dakhil">দাখিল</option><option value="alim">আলিম</option><option value="none">তথ্য দেয়নি</option></select><select class="ai" id="afb"><option value="">সব ব্যাচ</option><option value="27">২৭ ব্যাচ</option><option value="28">২৮ ব্যাচ</option></select></div><button class="btn" id="abd" type="button" style="margin-top:12px;font-size:14px">⭐ সবাইকে দাখিল প্রিমিয়াম দিন</button><small id="abdm" style="display:block;margin:6px 0 12px;color:var(--muted)">ক্লাস/ব্যাচ ফিল্টার দিলে শুধু সেই ইউজারদের জন্য কাজ করবে।</small><div id="al"></div>
 <h3 style="margin:18px 0 8px">UID দিয়ে প্রিমিয়াম দিন</h3><input class="ai" id="au" placeholder="ইউজারের UID পেস্ট করুন"><select class="ai" id="aus"><option value="d">দাখিল প্রিমিয়াম</option><option value="a">আলিম প্রিমিয়াম</option><option value="da">দাখিল + আলিম</option></select><button class="btn" id="aub" type="button">প্রিমিয়াম দিন</button></div>
 </div></div></div>
 <div class="bv" id="v-admin-missions"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>🎯 দৈনিক মিশন</h2><p>তারিখ বেছে টাস্ক লিখুন — সেই দিন ইউজারদের 🔔 নোটিফিকেশনে দেখাবে</p></div><div class="ab"><label for="msd" style="font-weight:700">যে তারিখে দেখাবে</label><input type="date" class="ai" id="msd" style="margin:6px 0"><small id="msh" style="display:block;margin-bottom:12px;color:var(--muted)"></small><div id="msr"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn o" id="msa">+ আরেকটি টাস্ক</button><button type="button" class="btn" id="mss">সেভ করুন</button><button type="button" class="btn o" id="msx">এই দিনের সব মুছুন</button></div></div><div class="ab"><h3 style="margin-bottom:10px">সেট করা মিশন (আজ ও আগামী দিন)</h3><div id="msl"></div></div></div></div></div>
@@ -1167,13 +1170,13 @@ window.obStat=()=>{const el=$('ast');if(!el||!cu)return;
    return fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:sq,aggregations:[{alias:'n',count:{}}]}})}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>Number(j[0].result.aggregateFields.n.integerValue||0))};
   const cb=(c,b)=>cnt([F('cls',c),F('bat',b)]);
   return Promise.all([cnt([]),cb('dakhil','27'),cb('dakhil','28'),cb('alim','27'),cb('alim','28'),cnt([F('premium',true)])])})
- .then(([n,d27,d28,a27,a28,pr])=>{el.textContent='মোট '+bnD(n)+' জন • দাখিল ২৭: '+bnD(d27)+' • দাখিল ২৮: '+bnD(d28)+' • আলিম ২৭: '+bnD(a27)+' • আলিম ২৮: '+bnD(a28)+' • তথ্য দেয়নি: '+bnD(Math.max(0,n-d27-d28-a27-a28))+' • প্রিমিয়াম ইউজার: '+bnD(pr)})
+ .then(([n,d27,d28,a27,a28,pr])=>{el.textContent='মোট '+bnD(n)+' জন\nদাখিল ২৭: '+bnD(d27)+'\nদাখিল ২৮: '+bnD(d28)+'\nআলিম ২৭: '+bnD(a27)+'\nআলিম ২৮: '+bnD(a28)+'\nতথ্য দেয়নি: '+bnD(Math.max(0,n-d27-d28-a27-a28))+'\nপ্রিমিয়াম ইউজার: '+bnD(pr)})
  .catch(e=>{console.error(e);const code=typeof e==='number'?e:((e&&e.code)||'');
   el.textContent='\u26a0\ufe0f \u09aa\u09b0\u09bf\u09b8\u0982\u0996\u09cd\u09af\u09be\u09a8 \u0986\u09a8\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf (\u09a4\u09cd\u09b0\u09c1\u099f\u09bf: '+(code||'?')+') ';
   const bt=document.createElement('button');bt.type='button';bt.className='btn o';bt.style.cssText='font-size:13px;padding:4px 10px';bt.textContent='\u0997\u09c1\u09a8\u09c7 \u09a6\u09c7\u0996\u09c1\u09a8 (\u09b8\u09ac \u0987\u0989\u099c\u09be\u09b0 \u09aa\u09a1\u09bc\u09be \u09b9\u09ac\u09c7)';
   bt.onclick=()=>{if(!confirm('\u09b8\u09ac \u0987\u0989\u099c\u09be\u09b0\u09c7\u09b0 \u09a1\u09c7\u099f\u09be \u098f\u0995\u09ac\u09be\u09b0 \u09aa\u09a1\u09bc\u09be \u09b9\u09ac\u09c7 \u2014 \u0987\u0989\u099c\u09be\u09b0 \u09af\u09a4, \u09a4\u09be\u09b0 \u09b8\u09ae\u09be\u09a8 \u09b0\u09bf\u09a1 \u0996\u09b0\u099a \u09b9\u09ac\u09c7\u0964 \u099a\u09be\u09b2\u09bf\u09af\u09bc\u09c7 \u09af\u09be\u09ac\u09c7\u09a8?'))return;bt.disabled=true;
    db.collection('users').get().then(sn=>{let n=0,d27=0,d28=0,a27=0,a28=0,pr=0;sn.forEach(d=>{const x=d.data();n++;if(x.cls==='dakhil'&&x.bat==='27')d27++;else if(x.cls==='dakhil'&&x.bat==='28')d28++;else if(x.cls==='alim'&&x.bat==='27')a27++;else if(x.cls==='alim'&&x.bat==='28')a28++;if(x.premium===true)pr++});
-    el.textContent='মোট '+bnD(n)+' জন • দাখিল ২৭: '+bnD(d27)+' • দাখিল ২৮: '+bnD(d28)+' • আলিম ২৭: '+bnD(a27)+' • আলিম ২৮: '+bnD(a28)+' • তথ্য দেয়নি: '+bnD(Math.max(0,n-d27-d28-a27-a28))+' • প্রিমিয়াম ইউজার: '+bnD(pr)},er=>{el.textContent='\u26a0\ufe0f \u0997\u09a3\u09a8\u09be \u09b9\u09af\u09bc\u09a8\u09bf (\u09a4\u09cd\u09b0\u09c1\u099f\u09bf: '+((er&&er.code)||'?')+')'})};
+    el.textContent='মোট '+bnD(n)+' জন\nদাখিল ২৭: '+bnD(d27)+'\nদাখিল ২৮: '+bnD(d28)+'\nআলিম ২৭: '+bnD(a27)+'\nআলিম ২৮: '+bnD(a28)+'\nতথ্য দেয়নি: '+bnD(Math.max(0,n-d27-d28-a27-a28))+'\nপ্রিমিয়াম ইউজার: '+bnD(pr)},er=>{el.textContent='\u26a0\ufe0f \u0997\u09a3\u09a8\u09be \u09b9\u09af\u09bc\u09a8\u09bf (\u09a4\u09cd\u09b0\u09c1\u099f\u09bf: '+((er&&er.code)||'?')+')'})};
   el.appendChild(bt)})};
 /* ---- বিভাগ → জেলা → থানা → মাদরাসা (তালিকা: madrasas.json) ---- */
 let H=null,ALL=[],DJ={},loadP=null,manual=true,touched=false,picked=null,hl=-1;
@@ -1602,7 +1605,7 @@ on.onclick=()=>{
 if(!window.firebase||!firebase.apps.length)return;
 const $=i=>document.getElementById(i);if(!$('mxl'))return;
 const KEYS=['div','dist','thn','mad'],ALLT=['সব বিভাগ','সব জেলা','সব থানা','সব মাদরাসা'];
-let rows=[],shown=20;
+let rows=[],shown=20;const msel=new Set();
 const nz=v=>String(v||'').normalize('NFC').replace(/[\u200c\u200d]/g,'').replace(/মাদ্রাসা/g,'মাদরাসা').replace(/\s+/g,' ').trim().toLowerCase();
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const match=(u,upto)=>KEYS.slice(0,upto).every((k,i)=>!$('mx'+i).value||nz(u[k])===$('mx'+i).value);
@@ -1620,7 +1623,7 @@ function render(){
   const list=rows.filter(u=>match(u,4)&&q.every(w=>nz(u.mad).includes(w)));
   const g=new Map();
   list.forEach(u=>{const k=[nz(u.mad),nz(u.thn),nz(u.dist)].join('|');
-    const x=g.get(k)||{name:u.mad||'মাদরাসার তথ্য দেয়নি',place:[u.thn,u.dist].filter(Boolean).join(', '),n:0,c:{},u:[]};
+    const x=g.get(k)||{key:k,name:u.mad||'মাদরাসার তথ্য দেয়নি',place:[u.thn,u.dist].filter(Boolean).join(', '),n:0,c:{},u:[]};
     x.n++;x.u.push(u);if(u.cls&&u.bat){const c=(u.cls==='dakhil'?'দাখিল ':'আলিম ')+bn(u.bat);x.c[c]=(x.c[c]||0)+1}g.set(k,x)});
   $('mxt').textContent='মোট জইন করেছে: '+bn(list.length)+' জন';
   const box=$('mxr');box.replaceChildren();
@@ -1641,19 +1644,86 @@ function render(){
         r.textContent=[bn(i+1)+'. '+(u.name||'নাম নেই'),who,c,u.premium?'⭐ প্রিমিয়াম':''].filter(Boolean).join(' • ');p.append(r)});
       if(x.u.length>many){const m=document.createElement('button');m.type='button';m.className='btn o';m.textContent='আরো দেখুন';m.onclick=()=>{many+=20;people()};p.append(m)}};
     t.onclick=()=>{p.hidden=!p.hidden;if(!p.hidden)people();label()};label();
-    w.append(t,p);d.append(w);box.append(d)});
+    w.append(t,p);
+    if(x.u[0].mad){const c=document.createElement('input');c.type='checkbox';c.checked=msel.has(x.key);c.style.cssText='width:18px;height:18px;flex:none';c.setAttribute('aria-label',x.name+' সিলেক্ট করুন');
+      c.onchange=()=>{c.checked?msel.add(x.key):msel.delete(x.key);mergeBar(g)};d.append(c)}
+    d.append(w);box.append(d)});
+  g.clear();groups().forEach((v,k)=>g.set(k,v));mergeBar(g);
   if(all.length>shown){const m=document.createElement('button');m.type='button';m.className='btn o';m.textContent='আরো দেখুন';m.onclick=()=>{shown+=20;render()};box.append(m)}
 }
+const gkey=u=>[nz(u.mad),nz(u.thn),nz(u.dist)].join('|');
+function groups(){const m=new Map();rows.forEach(u=>{if(!u.mad)return;const k=gkey(u);if(!m.has(k))m.set(k,{u:[]});m.get(k).u.push(u)});return m}
+const common=(list,f)=>{const m={};list.forEach(u=>{if(u[f])m[u[f]]=(m[u[f]]||0)+1});return Object.keys(m).sort((a,b)=>m[b]-m[a])[0]||''};
+const where=l=>[common(l,'mad'),common(l,'thn'),common(l,'dist')].filter(Boolean).join(', ')+' ('+bn(l.length)+' জন)';
+function mergeBar(g){
+  const bar=$('mxg');bar.replaceChildren();
+  const keys=[...msel].filter(k=>g.has(k));
+  if(!keys.length)return;
+  const info=document.createElement('div');info.textContent='সিলেক্ট করা: '+bn(keys.length)+'টি';bar.append(info);
+  if(keys.length<2)return;
+  const sl=document.createElement('select');sl.className='ai';
+  sl.add(new Option('সঠিক নামটি বেছে নিন',''));
+  keys.forEach(k=>sl.add(new Option(where(g.get(k).u),k)));
+  const go=document.createElement('button');go.type='button';go.className='btn';go.textContent='🔗 একত্র করুন';
+  go.onclick=async()=>{
+    if(!sl.value){alert('আগে সঠিক নামটি বেছে নিন।');return}
+    const src=g.get(sl.value).u,val={};
+    ['mad','thn','dist','div'].forEach(f=>{const v=common(src,f);if(v)val[f]=v});
+    const todo=keys.flatMap(k=>g.get(k).u).filter(u=>Object.keys(val).some(f=>u[f]!==val[f]));
+    if(!confirm(bn(todo.length)+' জনের মাদরাসা ও ঠিকানা বদলে হবে:\n'+[val.mad,val.thn,val.dist,val.div].filter(Boolean).join(', ')+'\n\nআগের লেখা আর ফেরত আনা যাবে না। করবেন?'))return;
+    go.disabled=true;go.textContent='একত্র হচ্ছে…';
+    try{await save(todo,val);msel.clear()}
+    catch(e){console.error(e);alert('সবগুলো বদলানো যায়নি। "নতুন করে আনুন" চেপে দেখে আবার চেষ্টা করুন।')}
+    fill(0);render();
+  };
+  bar.append(sl,go);
+}
+async function save(list,val){
+  const db=firebase.firestore();
+  for(let i=0;i<list.length;i+=400){
+    const part=list.slice(i,i+400),b=db.batch();
+    part.forEach(u=>b.update(db.collection('users').doc(u._id),val));
+    await b.commit();part.forEach(u=>Object.assign(u,val));
+  }
+}
+$('bfx').onclick=async()=>{
+  const btn=$('bfx'),box=$('bfb'),db=firebase.firestore(),col=db.collection('users');
+  btn.disabled=true;box.textContent='খোঁজা হচ্ছে…';
+  try{
+    const r=await Promise.all([col.where('cls','==','alim').get(),col.where('bat','==','28').get()]);
+    const m=new Map();r.forEach(q=>q.docs.forEach(d=>m.set(d.id,Object.assign(d.data(),{_id:d.id}))));
+    const list=[...m.values()];box.replaceChildren();
+    if(!list.length){box.textContent='ভুল ব্যাচের কেউ নেই।';btn.disabled=false;return}
+    const picks=list.map(u=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=true;
+      l.style.cssText='display:block;padding:6px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere';
+      l.append(c,document.createTextNode(' '+[u.name||'নাম নেই',u.ph||u.email,(u.cls==='alim'?'আলিম ':'দাখিল ')+bn(u.bat||''),u.mad].filter(Boolean).join(' • ')));box.append(l);return c});
+    const go=document.createElement('button');go.type='button';go.className='btn';go.style.marginTop='8px';go.textContent='✅ টিক দেওয়াদের দাখিল ২৭ করুন';
+    go.onclick=async()=>{
+      const todo=list.filter((u,i)=>picks[i].checked);
+      if(!todo.length||!confirm(bn(todo.length)+' জনকে দাখিল ২৭ করা হবে। করবেন?'))return;
+      go.disabled=true;
+      try{await save(todo,{cls:'dakhil',bat:'27'});
+        todo.forEach(t=>{const u=rows.find(x=>x._id===t._id);if(u)Object.assign(u,{cls:'dakhil',bat:'27'})});
+        if(rows.length)render();
+        box.textContent='✅ '+bn(todo.length)+' জন দাখিল ২৭ হয়েছে।';window.obStat&&window.obStat()}
+      catch(e){console.error(e);go.disabled=false;alert('বদলানো যায়নি। আবার চেষ্টা করুন।')}
+    };
+    box.append(go);
+  }catch(e){console.error(e);box.textContent='লোড করা যায়নি: '+(e.code||'')}
+  btn.disabled=false;
+};
+$('asr').onclick=()=>window.obStat&&window.obStat();
+addEventListener('hashchange',()=>{if(location.hash==='#admin-stats')window.obStat&&window.obStat()});
 $('mxl').onclick=()=>{
   const b=$('mxl');b.disabled=true;$('mxm').textContent='লোড হচ্ছে...';
   firebase.firestore().collection('users').get().then(s=>{
-    rows=s.docs.map(d=>d.data());shown=20;fill(0);render();$('mxf').style.display='block';
+    rows=s.docs.map(d=>Object.assign(d.data(),{_id:d.id}));msel.clear();shown=20;fill(0);render();$('mxf').style.display='block';
     b.disabled=false;b.textContent='🔄 নতুন করে আনুন';$('mxm').textContent='এই মুহূর্ত পর্যন্ত হিসাব। ফিল্টার বা খোঁজ করলে বাড়তি রিড খরচ হয় না।';
   }).catch(e=>{console.error(e);b.disabled=false;$('mxm').textContent='লোড করা যায়নি: '+(e.code||'')});
 };
 [0,1,2,3].forEach(i=>$('mx'+i).onchange=()=>{shown=20;fill(i+1);render()});
 $('mxq').oninput=()=>{shown=20;render()};
-firebase.auth().onAuthStateChanged(()=>{rows=[];$('mxf').style.display='none';$('mxr').replaceChildren();$('mxm').textContent='চাপলে সব ইউজারের তথ্য একবার লোড হবে (যত ইউজার, তত রিড)।';$('mxl').textContent='📊 হিসাব দেখুন'});
+firebase.auth().onAuthStateChanged(()=>{rows=[];msel.clear();$('bfb').replaceChildren();$('mxg').replaceChildren();$('mxf').style.display='none';$('mxr').replaceChildren();$('mxm').textContent='চাপলে সব ইউজারের তথ্য একবার লোড হবে (যত ইউজার, তত রিড)।';$('mxl').textContent='📊 হিসাব দেখুন'});
 })();
 </script>
 </body>
