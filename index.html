@@ -1386,9 +1386,9 @@ function chat(id,title){
       if(x.at)m.append(el('small','',x.at.toDate().toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})));
       bd.append(m);
       if(x.from==='admin')waiting=false;
-      else if(!adm){const a=match(x.text);
-        if(a)bd.append(el('div','hm',a));
-        else if(!waiting){waiting=true;bd.append(el('div','hm',OTHER))}}});
+      else{let a=match(x.text);
+        if(!a&&!waiting){waiting=true;a=OTHER}
+        if(a){const r=el('div','hm'+(adm?' me':''),a);if(adm)r.prepend(el('small','','🤖 অটো উত্তর'));bd.append(r)}}});
     bd.scrollTop=bd.scrollHeight;
     if(open&&((adm&&threads.some(t=>t.id===id&&t.adminUnread))||(!adm&&mine.userUnread)))seen();
   },fail);
