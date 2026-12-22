@@ -1592,8 +1592,8 @@ function render(){
   const list=rows.filter(u=>match(u,4)&&q.every(w=>nz(u.mad).includes(w)));
   const g=new Map();
   list.forEach(u=>{const k=[nz(u.mad),nz(u.thn),nz(u.dist)].join('|');
-    const x=g.get(k)||{name:u.mad||'মাদরাসার তথ্য দেয়নি',place:[u.thn,u.dist].filter(Boolean).join(', '),n:0,c:{}};
-    x.n++;if(u.cls&&u.bat){const c=(u.cls==='dakhil'?'দাখিল ':'আলিম ')+bn(u.bat);x.c[c]=(x.c[c]||0)+1}g.set(k,x)});
+    const x=g.get(k)||{name:u.mad||'মাদরাসার তথ্য দেয়নি',place:[u.thn,u.dist].filter(Boolean).join(', '),n:0,c:{},u:[]};
+    x.n++;x.u.push(u);if(u.cls&&u.bat){const c=(u.cls==='dakhil'?'দাখিল ':'আলিম ')+bn(u.bat);x.c[c]=(x.c[c]||0)+1}g.set(k,x)});
   $('mxt').textContent='মোট জইন করেছে: '+bn(list.length)+' জন';
   const box=$('mxr');box.replaceChildren();
   const all=[...g.values()].sort((a,b)=>b.n-a.n);
@@ -1602,7 +1602,18 @@ function render(){
     b.textContent=x.name+' — '+bn(x.n)+' জন';
     sm.style.cssText='display:block;color:var(--muted)';
     sm.textContent=[x.place,Object.entries(x.c).map(([c,n])=>c+': '+bn(n)).join(' • ')].filter(Boolean).join(' | ');
-    const w=document.createElement('div');w.append(b,sm);d.append(w);box.append(d)});
+    const w=document.createElement('div');w.style.cssText='width:100%;min-width:0';w.append(b,sm);
+    const t=document.createElement('button');t.type='button';t.className='btn o';t.style.cssText='font-size:13px;padding:5px 12px;margin-top:6px';
+    const p=document.createElement('div');p.hidden=true;let many=20;
+    const label=()=>t.textContent=p.hidden?'👥 কে কে আছে দেখুন':'তালিকা বন্ধ করুন';
+    const people=()=>{p.replaceChildren();
+      x.u.slice(0,many).forEach((u,i)=>{const r=document.createElement('div');r.style.cssText='padding:6px 0;border-top:1px solid var(--border);overflow-wrap:anywhere';
+        const who=u.ph||String(u.email||'').replace(/^88(?=01\d{9}@phone)/,'').replace('@phone.bom.invalid','');
+        const c=u.cls&&u.bat?(u.cls==='dakhil'?'দাখিল ':'আলিম ')+bn(u.bat):'';
+        r.textContent=[bn(i+1)+'. '+(u.name||'নাম নেই'),who,c,u.premium?'⭐ প্রিমিয়াম':''].filter(Boolean).join(' • ');p.append(r)});
+      if(x.u.length>many){const m=document.createElement('button');m.type='button';m.className='btn o';m.textContent='আরো দেখুন';m.onclick=()=>{many+=20;people()};p.append(m)}};
+    t.onclick=()=>{p.hidden=!p.hidden;if(!p.hidden)people();label()};label();
+    w.append(t,p);d.append(w);box.append(d)});
   if(all.length>shown){const m=document.createElement('button');m.type='button';m.className='btn o';m.textContent='আরো দেখুন';m.onclick=()=>{shown+=20;render()};box.append(m)}
 }
 $('mxl').onclick=()=>{
