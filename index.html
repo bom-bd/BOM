@@ -1370,6 +1370,9 @@ page.addEventListener('click',e=>{
 .hm.me{margin-left:auto;background:var(--primary);color:#fff}
 .hm small{display:block;font-size:11px;opacity:.7}
 .hth{display:block;width:100%;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:7px;font:inherit;cursor:pointer}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.hbar button{font-size:13px;padding:6px 12px}.hbar button:disabled{opacity:.5}
+.hrow{display:flex;align-items:center;gap:8px;margin-bottom:7px}.hrow .hth{flex:1;min-width:0;margin:0}.hrow input,.hbar input{width:18px;height:18px;flex:none;vertical-align:middle}
+.hdel{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--bg);cursor:pointer;font-size:17px}
 .hth.new{border-color:var(--accent);border-width:2px}
 .hth b,.hth small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hth small{color:var(--muted)}
@@ -1425,14 +1428,49 @@ function match(text){
   return null;
 }
 function stopM(){unM&&unM();unM=null}
+const sel=new Set();let wiping=false;
+async function purge(id){
+  const ref=col.doc(id);
+  for(;;){
+    const q=await ref.collection('messages').limit(400).get();
+    if(q.empty)break;
+    const b=db.batch();q.docs.forEach(d=>b.delete(d.ref));await b.commit();
+  }
+  await ref.delete();
+}
+async function wipe(ids,label){
+  if(!adm||wiping||!ids.length)return;
+  if(!confirm(label+' — সব মেসেজ (আপনার রিপ্লাইসহ) চিরতরে মুছে যাবে। আর ফেরত আনা যাবে না। মুছবেন?'))return;
+  wiping=true;if(open&&!cur)list();
+  try{for(const id of ids){await purge(id);sel.delete(id)}}
+  catch(e){console.error(e);alert('সব মোছা যায়নি। ইন্টারনেট ও Firestore Rules দেখে আবার চেষ্টা করুন।')}
+  wiping=false;if(open&&!cur)list();
+}
 function list(){
+  const top=cur?0:$('hbd').scrollTop;
   stopM();cur=null;view('হেল্প সেন্টার — মেসেজসমূহ',false,false);
   const bd=$('hbd');
-  if(!threads.length){bd.append(el('p','','এখনো কোনো মেসেজ আসেনি।'));return}
-  threads.forEach(t=>{const b=el('button','hth'+(t.adminUnread?' new':''));b.type='button';
+  if(!threads.length){sel.clear();bd.append(el('p','','এখনো কোনো মেসেজ আসেনি।'));return}
+  [...sel].forEach(id=>{if(!threads.some(t=>t.id===id))sel.delete(id)});
+  const bar=el('div','hbar'),lab=el('label'),all=el('input'),del=el('button','btn o');
+  all.type='checkbox';lab.append(all,document.createTextNode(' সব সিলেক্ট'));del.type='button';
+  const sync=()=>{all.checked=sel.size===threads.length;del.textContent=wiping?'মোছা হচ্ছে…':'🗑 মুছুন ('+sel.size.toLocaleString('bn-BD')+')';del.disabled=wiping||!sel.size};
+  del.onclick=()=>wipe([...sel],'সিলেক্ট করা '+sel.size.toLocaleString('bn-BD')+' জনের কথোপকথন');
+  bar.append(lab,del);bd.append(bar);
+  const boxes=[];
+  threads.forEach(t=>{
+    const row=el('div','hrow'),c=el('input'),b=el('button','hth'+(t.adminUnread?' new':'')),x=el('button','hdel','🗑'),name=t.name||t.contact||'ইউজার';
+    c.type='checkbox';c.checked=sel.has(t.id);c.setAttribute('aria-label',name+' সিলেক্ট করুন');
+    c.onchange=()=>{c.checked?sel.add(t.id):sel.delete(t.id);sync()};boxes.push(c);
+    b.type='button';
     b.append(el('b','',(t.adminUnread?'🔴 ':'')+(t.name||'নাম নেই')+(t.contact?' · '+t.contact:'')),el('small','',t.last||''));
-    b.onclick=()=>chat(t.id,t.name||t.contact||'ইউজার');bd.append(b)});
+    b.onclick=()=>chat(t.id,name);
+    x.type='button';x.setAttribute('aria-label',name+' এর মেসেজ মুছুন');x.disabled=wiping;x.onclick=()=>wipe([t.id],name);
+    row.append(c,b,x);bd.append(row)});
+  all.onchange=()=>{threads.forEach((t,i)=>{all.checked?sel.add(t.id):sel.delete(t.id);boxes[i].checked=all.checked});sync()};
+  sync();
   if(more){const m=el('button','btn o','আরো দেখুন');m.type='button';m.onclick=()=>{lim+=5;watch()};bd.append(m)}
+  bd.scrollTop=top;
 }
 /* 🔔 নতুন মেসেজের "টুং" শব্দ */
 let actx=null,lastT=null;
@@ -1499,20 +1537,10 @@ function show(){
 function hide(){open=false;cur=null;stopM();$('hbox').classList.remove('on')}
 $('hlp').onclick=()=>open?hide():show();
 $('hx').onclick=hide;
-$('hdl').onclick=async()=>{
+$('hdl').onclick=()=>{
   if(!adm||!cur)return;
   const id=cur,name=$('htt').textContent;
-  if(!confirm(name+' — এর সাথে সব মেসেজ (আপনার রিপ্লাইসহ) চিরতরে মুছে যাবে। আর ফেরত আনা যাবে না। মুছবেন?'))return;
-  list();
-  try{
-    const ref=col.doc(id);
-    for(;;){
-      const q=await ref.collection('messages').limit(400).get();
-      if(q.empty)break;
-      const b=db.batch();q.docs.forEach(d=>b.delete(d.ref));await b.commit();
-    }
-    await ref.delete();
-  }catch(e){console.error(e);alert('সব মোছা যায়নি। ইন্টারনেট ও Firestore Rules দেখে আবার চেষ্টা করুন।')}
+  wipe([id],name).then(()=>{if(open&&cur===id&&!threads.some(t=>t.id===id))list()});
 };
 $('hbk').onclick=()=>list();
 function send(text,typed){
@@ -1529,7 +1557,7 @@ function send(text,typed){
 $('hf').onsubmit=e=>{e.preventDefault();send($('hin').value.trim(),true)};
 FAQ.forEach(f=>{const b=el('button','',f.q);b.type='button';b.onclick=()=>send(f.q);$('hq').append(b)});
 auth.onAuthStateChanged(u=>{
-  unT&&unT();unT=null;stopM();me=u;adm=!!u&&u.uid===ADMIN;cur=null;threads=[];mine={};lastT=null;badge(0);$('hbd').replaceChildren();
+  unT&&unT();unT=null;stopM();me=u;adm=!!u&&u.uid===ADMIN;cur=null;threads=[];mine={};lastT=null;sel.clear();badge(0);$('hbd').replaceChildren();
   if(adm)watch();
   else if(u)unT=col.doc(u.uid).onSnapshot(s=>{mine=s.data()||{};notify(s,[mine],'userUnread');if(open&&cur&&mine.userUnread)seen();badge(mine.userUnread&&!open?1:0)},console.error);
   if(open)show();
