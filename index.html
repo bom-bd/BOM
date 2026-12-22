@@ -1431,11 +1431,35 @@ function list(){
     b.onclick=()=>chat(t.id,t.name||t.contact||'ইউজার');bd.append(b)});
   if(more){const m=el('button','btn o','আরো দেখুন');m.type='button';m.onclick=()=>{lim+=5;watch()};bd.append(m)}
 }
+/* 🔔 নতুন মেসেজের "টুং" শব্দ */
+let actx=null,lastT=null;
+function unlockSound(){
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  if(!actx)actx=new A();
+  if(actx.state!=='running')actx.resume().catch(()=>{});
+}
+['pointerdown','keydown','touchend'].forEach(e=>document.addEventListener(e,unlockSound,{passive:true}));
+function ding(){
+  if(!actx||actx.state!=='running')return;
+  const t=actx.currentTime;
+  [[1175,1],[2350,.3]].forEach(([f,v])=>{const o=actx.createOscillator(),g=actx.createGain();
+    o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.3*v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.9);
+    o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+1)});
+}
+function notify(snap,docs,key){
+  if(snap.metadata.hasPendingWrites)return;
+  let top=lastT||0,ring=false;
+  docs.forEach(d=>{const at=d.updatedAt?d.updatedAt.toMillis():0;
+    if(lastT!==null&&at>lastT&&d[key])ring=true;
+    if(at>top)top=at});
+  lastT=top;if(ring)ding();
+}
 function watch(){
   unT&&unT();
   unT=col.orderBy('updatedAt','desc').limit(lim+1).onSnapshot(s=>{
     more=s.docs.length>lim;
     threads=s.docs.slice(0,lim).map(d=>Object.assign({id:d.id},d.data()));
+    notify(s,threads,'adminUnread');
     badge(threads.filter(t=>t.adminUnread).length);
     if(open&&!cur)list();
   },fail);
@@ -1502,11 +1526,42 @@ function send(text,typed){
 $('hf').onsubmit=e=>{e.preventDefault();send($('hin').value.trim(),true)};
 FAQ.forEach(f=>{const b=el('button','',f.q);b.type='button';b.onclick=()=>send(f.q);$('hq').append(b)});
 auth.onAuthStateChanged(u=>{
-  unT&&unT();unT=null;stopM();me=u;adm=!!u&&u.uid===ADMIN;cur=null;threads=[];mine={};badge(0);$('hbd').replaceChildren();
+  unT&&unT();unT=null;stopM();me=u;adm=!!u&&u.uid===ADMIN;cur=null;threads=[];mine={};lastT=null;badge(0);$('hbd').replaceChildren();
   if(adm)watch();
-  else if(u)unT=col.doc(u.uid).onSnapshot(s=>{mine=s.data()||{};if(open&&cur&&mine.userUnread)seen();badge(mine.userUnread&&!open?1:0)},console.error);
+  else if(u)unT=col.doc(u.uid).onSnapshot(s=>{mine=s.data()||{};notify(s,[mine],'userUnread');if(open&&cur&&mine.userUnread)seen();badge(mine.userUnread&&!open?1:0)},console.error);
   if(open)show();
 });
+})();
+</script>
+
+<!-- ===== মিশন নোটিফিকেশন ===== -->
+<div id="ntf" style="display:none;position:fixed;left:12px;right:84px;max-width:360px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--surface);color:var(--text);border:1px solid var(--accent);border-radius:14px;padding:12px;box-shadow:0 10px 30px #0006">
+<div id="ntx">🔔 দৈনিক মিশনের নোটিফিকেশন পেতে চালু করুন</div>
+<div style="display:flex;gap:8px;margin-top:9px"><button class="btn" id="non" type="button">চালু করুন</button><button class="btn o" id="nlt" type="button">পরে</button></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-messaging-compat.js"></script>
+<script>
+(function(){
+if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window)||location.protocol==='file:')return;
+if(!window.firebase||!firebase.messaging||!firebase.apps.length||!firebase.messaging.isSupported())return;
+const KEY='BP3d0_ryPN4SXR85lewK_Kzx1TVMbNLeZrxLyjuajBEuokbN44RTaj-eUmVnUx73VURQ15gmFOkdmGSttaZzZEo';
+const box=document.getElementById('ntf'),txt=document.getElementById('ntx'),on=document.getElementById('non');
+const register=()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready)
+  .then(reg=>firebase.messaging().getToken({vapidKey:KEY,serviceWorkerRegistration:reg}))
+  .then(t=>{if(!t)throw new Error('no token');return t});
+if(Notification.permission==='granted')register().catch(console.error);
+else if(Notification.permission==='default'){
+  let later=0;try{later=+localStorage.getItem('ntfLater')||0}catch(e){}
+  if(Date.now()-later>7*864e5)setTimeout(()=>{box.style.display='block'},3000);
+}
+document.getElementById('nlt').onclick=()=>{box.style.display='none';try{localStorage.setItem('ntfLater',Date.now())}catch(e){}};
+on.onclick=()=>{
+  on.disabled=true;
+  Notification.requestPermission().then(p=>{
+    if(p!=='granted'){box.style.display='none';return}
+    return register().then(()=>{txt.textContent='✅ নোটিফিকেশন চালু হয়েছে';on.parentNode.style.display='none';setTimeout(()=>{box.style.display='none'},2500)});
+  }).catch(e=>{console.error(e);on.disabled=false;txt.textContent='চালু করা যায়নি। আবার চেষ্টা করুন।'});
+};
 })();
 </script>
 </body>
