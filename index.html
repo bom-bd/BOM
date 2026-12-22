@@ -997,13 +997,13 @@ function rvWatchOwn(){const id=cu?cu.uid:null;if(!db||id===rvOwnUid)return;rvOwn
  if(id)rvOwnUnsub=db.collection('reviews').doc(id).onSnapshot(d=>{rvOwn=d.exists?rvMap(d):null;renderRv()},e=>console.error(e))}
 function renderRv(){
  rvWatchOwn();
- const n=rvTotal===null?rvAll.length:rvTotal;
- const av=rvTotal===null?'':bn(rvAvg.toFixed(1));
- const avg=$('ravg');avg.textContent=n&&av?'★ গড় রেটিং '+av+' ('+bn(n)+' টি রিভিউ)':'';
+ const ex=rvTotal!==null,n=ex?rvTotal:rvAll.length,nt=bn(n)+(!ex&&rvAll.length>=rvShown?'+':'');
+ const av=ex?bn(rvAvg.toFixed(1)):'';
+ const avg=$('ravg');avg.textContent=n?(av?'★ গড় রেটিং '+av+' ('+nt+' টি রিভিউ)':'মোট '+nt+' টি রিভিউ'):'';
  const h=$('rvh');h.textContent='';
  if(!n){const c=document.createElement('div');c.className='card';c.style.gridColumn='1/-1';c.style.textAlign='center';c.textContent='এখনো কোনো রিভিউ নেই। প্রথম রিভিউটি আপনিই দিন!';h.appendChild(c)}
  else rvAll.slice(0,3).forEach(r=>h.appendChild(rvCard(r,false)));
- $('rvs').textContent=n?(av?'গড় রেটিং '+av+' • মোট '+bn(n)+' টি রিভিউ':''):'এখনো কোনো রিভিউ নেই';
+ $('rvs').textContent=n?(av?'গড় রেটিং '+av+' • মোট '+nt+' টি রিভিউ':'মোট '+nt+' টি রিভিউ'):'এখনো কোনো রিভিউ নেই';
  const l=$('rva');l.textContent='';rvAll.slice(0,rvShown).forEach(r=>l.appendChild(rvCard(r,isAdm)));
  $('rvmore').style.display=(rvTotal===null?rvAll.length>=rvShown:rvTotal>rvAll.length)?'inline-block':'none';
  $('rvo').style.display=cu?'none':'block';$('rvi').style.display=cu?'block':'none';
@@ -1106,7 +1106,13 @@ window.obStat=()=>{const el=$('ast');if(!el||!cu)return;
   const cb=(c,b)=>cnt([F('cls',c),F('bat',b)]);
   return Promise.all([cnt([]),cb('dakhil','27'),cb('dakhil','28'),cb('alim','27'),cb('alim','28'),cnt([F('premium',true)])])})
  .then(([n,d27,d28,a27,a28,pr])=>{el.textContent='মোট '+bnD(n)+' জন • দাখিল ২৭: '+bnD(d27)+' • দাখিল ২৮: '+bnD(d28)+' • আলিম ২৭: '+bnD(a27)+' • আলিম ২৮: '+bnD(a28)+' • তথ্য দেয়নি: '+bnD(Math.max(0,n-d27-d28-a27-a28))+' • প্রিমিয়াম ইউজার: '+bnD(pr)})
- .catch(e=>console.error(e))};
+ .catch(e=>{console.error(e);const code=typeof e==='number'?e:((e&&e.code)||'');
+  el.textContent='\u26a0\ufe0f \u09aa\u09b0\u09bf\u09b8\u0982\u0996\u09cd\u09af\u09be\u09a8 \u0986\u09a8\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf (\u09a4\u09cd\u09b0\u09c1\u099f\u09bf: '+(code||'?')+') ';
+  const bt=document.createElement('button');bt.type='button';bt.className='btn o';bt.style.cssText='font-size:13px;padding:4px 10px';bt.textContent='\u0997\u09c1\u09a8\u09c7 \u09a6\u09c7\u0996\u09c1\u09a8 (\u09b8\u09ac \u0987\u0989\u099c\u09be\u09b0 \u09aa\u09a1\u09bc\u09be \u09b9\u09ac\u09c7)';
+  bt.onclick=()=>{if(!confirm('\u09b8\u09ac \u0987\u0989\u099c\u09be\u09b0\u09c7\u09b0 \u09a1\u09c7\u099f\u09be \u098f\u0995\u09ac\u09be\u09b0 \u09aa\u09a1\u09bc\u09be \u09b9\u09ac\u09c7 \u2014 \u0987\u0989\u099c\u09be\u09b0 \u09af\u09a4, \u09a4\u09be\u09b0 \u09b8\u09ae\u09be\u09a8 \u09b0\u09bf\u09a1 \u0996\u09b0\u099a \u09b9\u09ac\u09c7\u0964 \u099a\u09be\u09b2\u09bf\u09af\u09bc\u09c7 \u09af\u09be\u09ac\u09c7\u09a8?'))return;bt.disabled=true;
+   db.collection('users').get().then(sn=>{let n=0,d27=0,d28=0,a27=0,a28=0,pr=0;sn.forEach(d=>{const x=d.data();n++;if(x.cls==='dakhil'&&x.bat==='27')d27++;else if(x.cls==='dakhil'&&x.bat==='28')d28++;else if(x.cls==='alim'&&x.bat==='27')a27++;else if(x.cls==='alim'&&x.bat==='28')a28++;if(x.premium===true)pr++});
+    el.textContent='মোট '+bnD(n)+' জন • দাখিল ২৭: '+bnD(d27)+' • দাখিল ২৮: '+bnD(d28)+' • আলিম ২৭: '+bnD(a27)+' • আলিম ২৮: '+bnD(a28)+' • তথ্য দেয়নি: '+bnD(Math.max(0,n-d27-d28-a27-a28))+' • প্রিমিয়াম ইউজার: '+bnD(pr)},er=>{el.textContent='\u26a0\ufe0f \u0997\u09a3\u09a8\u09be \u09b9\u09af\u09bc\u09a8\u09bf (\u09a4\u09cd\u09b0\u09c1\u099f\u09bf: '+((er&&er.code)||'?')+')'})};
+  el.appendChild(bt)})};
 /* ---- বিভাগ → জেলা → থানা → মাদরাসা (তালিকা: madrasas.json) ---- */
 let H=null,ALL=[],DJ={},loadP=null,manual=true,touched=false,picked=null,hl=-1;
 const mi=$('obmd'),sg=$('obsg');
