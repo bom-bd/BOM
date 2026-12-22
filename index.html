@@ -1291,5 +1291,108 @@ page.addEventListener('click',e=>{
   db.collection('ebooks').doc(id).delete().then(()=>{delete EB[id];inp.value='';render();ed.classList.remove('on')}).catch(er=>alert('মোছা যায়নি: '+(er.code||'')))}});
 })();
 </script>
+
+<!-- ===== হেল্প সেন্টার ===== -->
+<style>
+.hlp{position:fixed;right:18px;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);font-size:26px;cursor:pointer;box-shadow:0 6px 18px #0004;z-index:30}
+.hlp i{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:99px;background:#c0392b;color:#fff;font:700 12px/20px sans-serif;display:none}
+.hbox{position:fixed;right:12px;left:12px;margin-left:auto;max-width:380px;bottom:calc(214px + env(safe-area-inset-bottom,0px));max-height:min(460px,calc(100% - 240px));display:none;flex-direction:column;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 40px #0006;z-index:60;overflow:hidden}
+.hbox.on{display:flex}
+.hh{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--primary);color:#fff;font-weight:700}
+.hh span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hh button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+.hbd{flex:1;overflow-y:auto;padding:10px;min-height:120px}
+.hm{max-width:82%;width:fit-content;padding:7px 11px;border-radius:12px;margin:0 0 7px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}
+.hm.me{margin-left:auto;background:var(--primary);color:#fff}
+.hm small{display:block;font-size:11px;opacity:.7}
+.hth{display:block;width:100%;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:7px;font:inherit;cursor:pointer}
+.hth.new{border-color:var(--accent);border-width:2px}
+.hth b,.hth small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hth small{color:var(--muted)}
+.hf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}
+.hf textarea{flex:1;min-width:0;resize:none;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:16px;padding:8px}
+</style>
+<button class="hlp" id="hlp" type="button" aria-label="হেল্প সেন্টার">🎧<i id="hbg"></i></button>
+<div class="hbox" id="hbox" role="dialog" aria-label="হেল্প সেন্টার">
+<div class="hh"><button id="hbk" type="button" aria-label="পেছনে">←</button><span id="htt"></span><button id="hx" type="button" aria-label="বন্ধ করুন">✕</button></div>
+<div class="hbd" id="hbd"></div>
+<form class="hf" id="hf"><textarea id="hin" rows="2" maxlength="1000" placeholder="আপনার মেসেজ লিখুন…"></textarea><button class="btn" id="hsd" type="submit">পাঠান</button></form>
+</div>
+<script>
+(function(){
+if(!window.firebase||!firebase.apps.length)return;
+const ADMIN='bSDewGtl43Vbfh1x2YFY5PYWImv2',$=i=>document.getElementById(i),db=firebase.firestore(),auth=firebase.auth(),col=db.collection('helpChats');
+let me=null,adm=false,open=false,cur=null,lim=5,threads=[],more=false,unT=null,unM=null,mine={};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const fail=e=>{console.error(e);$('hbd').replaceChildren(el('p','','মেসেজ লোড করা যায়নি। Firestore Rules ঠিক আছে কিনা দেখুন।'))};
+function badge(n){const b=$('hbg');b.textContent=n;b.style.display=n?'block':'none'}
+function view(title,form,back){$('htt').textContent=title;$('hf').style.display=form?'flex':'none';$('hbk').style.display=back?'':'none';$('hbd').replaceChildren()}
+function stopM(){unM&&unM();unM=null}
+function list(){
+  stopM();cur=null;view('হেল্প সেন্টার — মেসেজসমূহ',false,false);
+  const bd=$('hbd');
+  if(!threads.length){bd.append(el('p','','এখনো কোনো মেসেজ আসেনি।'));return}
+  threads.forEach(t=>{const b=el('button','hth'+(t.adminUnread?' new':''));b.type='button';
+    b.append(el('b','',(t.adminUnread?'🔴 ':'')+(t.name||'নাম নেই')+(t.contact?' · '+t.contact:'')),el('small','',t.last||''));
+    b.onclick=()=>chat(t.id,t.name||t.contact||'ইউজার');bd.append(b)});
+  if(more){const m=el('button','btn o','আরো দেখুন');m.type='button';m.onclick=()=>{lim+=5;watch()};bd.append(m)}
+}
+function watch(){
+  unT&&unT();
+  unT=col.orderBy('updatedAt','desc').limit(lim+1).onSnapshot(s=>{
+    more=s.docs.length>lim;
+    threads=s.docs.slice(0,lim).map(d=>Object.assign({id:d.id},d.data()));
+    badge(threads.filter(t=>t.adminUnread).length);
+    if(open&&!cur)list();
+  },fail);
+}
+function seen(){
+  if(!open||!cur)return;
+  const k=adm?'adminUnread':'userUnread';
+  col.doc(cur).set({[k]:false},{merge:true}).catch(console.error);
+}
+function chat(id,title){
+  stopM();cur=id;view(title,true,adm);
+  unM=col.doc(id).collection('messages').orderBy('at','desc').limit(50).onSnapshot(s=>{
+    const bd=$('hbd');bd.replaceChildren();
+    if(s.empty)bd.append(el('p','','আসসালামু আলাইকুম! কীভাবে সাহায্য করতে পারি?'));
+    s.docs.slice().reverse().forEach(d=>{const x=d.data({serverTimestamps:'estimate'}),own=(x.from==='admin')===adm;
+      const m=el('div','hm'+(own?' me':''),x.text);
+      if(x.at)m.append(el('small','',x.at.toDate().toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})));
+      bd.append(m)});
+    bd.scrollTop=bd.scrollHeight;
+    if(open&&((adm&&threads.some(t=>t.id===id&&t.adminUnread))||(!adm&&mine.userUnread)))seen();
+  },fail);
+  seen();
+}
+function show(){
+  open=true;$('hbox').classList.add('on');
+  if(!me){view('হেল্প সেন্টার',false,false);const a=el('a','btn','লগইন / সাইন আপ');a.href='#login';a.onclick=hide;$('hbd').append(el('p','','মেসেজ দিতে আগে লগইন করুন।'),a);return}
+  if(adm){lim=5;watch();list()}else chat(me.uid,'হেল্প সেন্টার');
+}
+function hide(){open=false;cur=null;stopM();$('hbox').classList.remove('on')}
+$('hlp').onclick=()=>open?hide():show();
+$('hx').onclick=hide;
+$('hbk').onclick=()=>list();
+$('hf').onsubmit=e=>{
+  e.preventDefault();
+  const text=$('hin').value.trim();if(!text||!me||!cur)return;
+  const ref=col.doc(cur),now=firebase.firestore.FieldValue.serverTimestamp(),b=db.batch();
+  const head={last:text.slice(0,100),updatedAt:now};
+  if(adm)head.userUnread=true;
+  else{head.adminUnread=true;head.name=me.displayName||'';head.contact=(me.email||'').replace(/^88(?=.*@phone\.bom\.invalid$)/,'').replace('@phone.bom.invalid','')}
+  b.set(ref,head,{merge:true});
+  b.set(ref.collection('messages').doc(),{text:text,from:adm?'admin':'user',at:now});
+  $('hin').value='';
+  b.commit().catch(err=>{console.error(err);$('hin').value=text;alert('মেসেজ পাঠানো যায়নি। আবার চেষ্টা করুন।')});
+};
+auth.onAuthStateChanged(u=>{
+  unT&&unT();unT=null;stopM();me=u;adm=!!u&&u.uid===ADMIN;cur=null;threads=[];mine={};badge(0);$('hbd').replaceChildren();
+  if(adm)watch();
+  else if(u)unT=col.doc(u.uid).onSnapshot(s=>{mine=s.data()||{};if(open&&cur&&mine.userUnread)seen();badge(mine.userUnread&&!open?1:0)},console.error);
+  if(open)show();
+});
+})();
+</script>
 </body>
 </html>
