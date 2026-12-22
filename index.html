@@ -1315,7 +1315,7 @@ page.addEventListener('click',e=>{
 </style>
 <button class="hlp" id="hlp" type="button" aria-label="হেল্প সেন্টার"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12.5" width="4" height="6" rx="2"/><rect x="17" y="12.5" width="4" height="6" rx="2"/><path d="M19 18.5c0 2-2.500 3-6 3"/><circle cx="12" cy="21.500" r="1"/></svg><i id="hbg"></i></button>
 <div class="hbox" id="hbox" role="dialog" aria-label="হেল্প সেন্টার">
-<div class="hh"><button id="hbk" type="button" aria-label="পেছনে">←</button><span id="htt"></span><button id="hx" type="button" aria-label="বন্ধ করুন">✕</button></div>
+<div class="hh"><button id="hbk" type="button" aria-label="পেছনে">←</button><span id="htt"></span><button id="hdl" type="button" aria-label="চিরতরে মুছুন" title="চিরতরে মুছুন" style="display:none">🗑</button><button id="hx" type="button" aria-label="বন্ধ করুন">✕</button></div>
 <div class="hbd" id="hbd"></div>
 <form class="hf" id="hf"><textarea id="hin" rows="2" maxlength="1000" placeholder="আপনার মেসেজ লিখুন…"></textarea><button class="btn" id="hsd" type="submit">পাঠান</button></form>
 </div>
@@ -1327,7 +1327,7 @@ let me=null,adm=false,open=false,cur=null,lim=5,threads=[],more=false,unT=null,u
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const fail=e=>{console.error(e);$('hbd').replaceChildren(el('p','','মেসেজ লোড করা যায়নি। Firestore Rules ঠিক আছে কিনা দেখুন।'))};
 function badge(n){const b=$('hbg');b.textContent=n;b.style.display=n?'block':'none'}
-function view(title,form,back){$('htt').textContent=title;$('hf').style.display=form?'flex':'none';$('hbk').style.display=back?'':'none';$('hbd').replaceChildren()}
+function view(title,form,back){$('htt').textContent=title;$('hf').style.display=form?'flex':'none';$('hbk').style.display=back?'':'none';$('hdl').style.display=adm&&back?'':'none';$('hbd').replaceChildren()}
 function autoReply(){
   const w=((me&&me.displayName)||'').trim().split(/\s+/);
   const n=w.find(x=>x&&!/^(মো|মোঃ|মোছা|মোছাঃ|md|mst|most)[.:ঃ]*$/i.test(x))||'শিক্ষার্থী';
@@ -1382,6 +1382,21 @@ function show(){
 function hide(){open=false;cur=null;stopM();$('hbox').classList.remove('on')}
 $('hlp').onclick=()=>open?hide():show();
 $('hx').onclick=hide;
+$('hdl').onclick=async()=>{
+  if(!adm||!cur)return;
+  const id=cur,name=$('htt').textContent;
+  if(!confirm(name+' — এর সাথে সব মেসেজ (আপনার রিপ্লাইসহ) চিরতরে মুছে যাবে। আর ফেরত আনা যাবে না। মুছবেন?'))return;
+  list();
+  try{
+    const ref=col.doc(id);
+    for(;;){
+      const q=await ref.collection('messages').limit(400).get();
+      if(q.empty)break;
+      const b=db.batch();q.docs.forEach(d=>b.delete(d.ref));await b.commit();
+    }
+    await ref.delete();
+  }catch(e){console.error(e);alert('সব মোছা যায়নি। ইন্টারনেট ও Firestore Rules দেখে আবার চেষ্টা করুন।')}
+};
 $('hbk').onclick=()=>list();
 $('hf').onsubmit=e=>{
   e.preventDefault();
