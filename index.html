@@ -629,7 +629,7 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 <button class="btn" type="button" id="mxl">📊 হিসাব দেখুন</button><small id="mxm" style="display:block;margin:6px 0;color:var(--muted)">চাপলে সব ইউজারের তথ্য একবার লোড হবে (যত ইউজার, তত রিড)।</small>
 <div id="mxf" style="display:none"><select class="ai" id="mx0"></select><select class="ai" id="mx1"></select><select class="ai" id="mx2"></select><select class="ai" id="mx3"></select><input class="ai" id="mxq" placeholder="অথবা শুধু মাদরাসার নাম লিখে খুঁজুন"><h3 id="mxt" style="margin:10px 0"></h3><div id="mxg" style="margin-bottom:10px"></div><div id="mxr"></div></div></div>
 </div></div></div>
-<div class="bv" id="v-admin-users"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>👥 ইউজার এক্সেস</h2><p>ইউজারদের প্রিমিয়াম দিন বা বন্ধ করুন</p></div><div class="ab"><h3 style="margin-bottom:10px">ইউজার তালিকা</h3><input class="ai" id="aq" placeholder="নাম, মোবাইল, মাদরাসা বা জেলা দিয়ে খুঁজুন"><div class="afr"><select class="ai" id="afc"><option value="">সব ক্লাস</option><option value="dakhil">দাখিল</option><option value="alim">আলিম</option><option value="none">তথ্য দেয়নি</option></select><select class="ai" id="afb"><option value="">সব ব্যাচ</option><option value="27">২৭ ব্যাচ</option><option value="28">২৮ ব্যাচ</option></select></div><button class="btn" id="abd" type="button" style="margin-top:12px;font-size:14px">⭐ সবাইকে দাখিল প্রিমিয়াম দিন</button><small id="abdm" style="display:block;margin:6px 0 12px;color:var(--muted)">ক্লাস/ব্যাচ ফিল্টার দিলে শুধু সেই ইউজারদের জন্য কাজ করবে।</small><div id="al"></div>
+<div class="bv" id="v-admin-users"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>👥 ইউজার এক্সেস</h2><p>ইউজারদের প্রিমিয়াম দিন বা বন্ধ করুন</p></div><div class="ab"><h3 style="margin-bottom:10px">ইউজার তালিকা</h3><input class="ai" id="aq" placeholder="নাম, মোবাইল, মাদরাসা বা জেলা দিয়ে খুঁজুন"><select class="ai" id="aso" aria-label="সাজানো" style="width:100%;margin-bottom:8px"><option value="new">নতুন আগে</option><option value="old">পুরোনো আগে</option></select><div class="afr"><select class="ai" id="afc"><option value="">সব ক্লাস</option><option value="dakhil">দাখিল</option><option value="alim">আলিম</option><option value="none">তথ্য দেয়নি</option></select><select class="ai" id="afb"><option value="">সব ব্যাচ</option><option value="27">২৭ ব্যাচ</option><option value="28">২৮ ব্যাচ</option></select></div><button class="btn" id="abd" type="button" style="margin-top:12px;font-size:14px">⭐ সবাইকে দাখিল প্রিমিয়াম দিন</button><small id="abdm" style="display:block;margin:6px 0 12px;color:var(--muted)">ক্লাস/ব্যাচ ফিল্টার দিলে শুধু সেই ইউজারদের জন্য কাজ করবে।</small><div id="al"></div>
 <h3 style="margin:18px 0 8px">UID দিয়ে প্রিমিয়াম দিন</h3><input class="ai" id="au" placeholder="ইউজারের UID পেস্ট করুন"><select class="ai" id="aus"><option value="d">দাখিল প্রিমিয়াম</option><option value="a">আলিম প্রিমিয়াম</option><option value="da">দাখিল + আলিম</option></select><button class="btn" id="aub" type="button">প্রিমিয়াম দিন</button></div>
 </div></div></div>
 <div class="bv" id="v-admin-missions"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>🎯 দৈনিক মিশন</h2><p>তারিখ বেছে টাস্ক লিখুন — সেই দিন ইউজারদের 🔔 নোটিফিকেশনে দেখাবে</p></div><div class="ab"><label for="msd" style="font-weight:700">যে তারিখে দেখাবে</label><input type="date" class="ai" id="msd" style="margin:6px 0"><small id="msh" style="display:block;margin-bottom:12px;color:var(--muted)"></small><div id="msr"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn o" id="msa">+ আরেকটি টাস্ক</button><button type="button" class="btn" id="mss">সেভ করুন</button><button type="button" class="btn o" id="msx">এই দিনের সব মুছুন</button></div></div><div class="ab"><h3 style="margin-bottom:10px">সেট করা মিশন (আজ ও আগামী দিন)</h3><div id="msl"></div></div></div></div></div>
@@ -807,6 +807,7 @@ function setPrem(d,a){const p=!!(d||a),c=document.body.classList;c.toggle('prem'
  const w=$('wl');if(w)w.textContent=w.textContent.replace(' ⭐','')+(p?' ⭐':'');
  const subs=[...document.querySelectorAll('#v-dakhil-notes a.sl')];
  subs.forEach(restore);document.querySelectorAll('[data-note]').forEach(x=>{restore(x);delete x.dataset.ld});
+ setTimeout(()=>window.xRender&&window.xRender(),0);
  if(!d)return;clsLoad();
  subs.forEach(a=>{keep(a);const sp=a.querySelectorAll('span')[1];if(a.getAttribute('href')==='#premium'){a.removeAttribute('href');sp.textContent='শীঘ্রই'}else sp.textContent='›'});
 }
@@ -880,21 +881,23 @@ function gate(u){
  if(isOwn)loadMods();
 }
 function who(x){let id=x.email||'';if(/@phone\.bom\.invalid$/.test(id))id=id.replace(/^88/,'').replace('@phone.bom.invalid','');return id}
-const UPAGE=100;let uLast=null,uMore=false,uBusy=false;
+const UPAGE=10;let uLast=null,uMore=false,uBusy=false,uGen=0;const uAsc=()=>($('aso')||{}).value==='old';
 function loadUsers(reset,all){
  if(uBusy||!db)return;
  if(reset){allUsers=[];uLast=null;uMore=false}
  uBusy=true;
- let q=db.collection('users').orderBy('createdAt','desc');
+ let q=db.collection('users').orderBy('createdAt',uAsc()?'asc':'desc');
+ const gen=uGen;
  if(uLast)q=q.startAfter(uLast);
  if(!all)q=q.limit(UPAGE);
  q.get().then(s=>{
+  if(gen!==uGen)return;
   const seen=new Set(allUsers.map(x=>x.id));
   s.docs.forEach(d=>{if(!seen.has(d.id))allUsers.push(Object.assign({id:d.id},d.data()))});
   if(s.docs.length)uLast=s.docs[s.docs.length-1];
   uMore=!all&&s.docs.length===UPAGE;
   uBusy=false;renderUsers()
- }).catch(e=>{uBusy=false;console.error(e);renderUsers()})}
+ }).catch(e=>{if(gen!==uGen)return;uBusy=false;console.error(e);renderUsers()})}
 
 let bulkBusy=false;
 function bulkD(){
@@ -937,7 +940,7 @@ function uCtl(box){
 function renderUsers(){
  const q=($('aq').value||'').trim().toLowerCase(),box=$('al');box.textContent='';
  const fc=($('afc')||{}).value||'',fb=($('afb')||{}).value||'';
- const list=allUsers.filter(x=>(!q||((x.name||'')+' '+who(x)+' '+x.id+' '+(x.mad||'')+' '+(x.dist||'')+' '+(x.thn||'')+' '+(x.div||'')+' '+(x.ph||'')).toLowerCase().includes(q))&&(!fc||(fc==='none'?!(window.obOK&&window.obOK(x)):x.cls===fc))&&(!fb||x.bat===fb)).sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));
+ const list=allUsers.filter(x=>(!q||((x.name||'')+' '+who(x)+' '+x.id+' '+(x.mad||'')+' '+(x.dist||'')+' '+(x.thn||'')+' '+(x.div||'')+' '+(x.ph||'')).toLowerCase().includes(q))&&(!fc||(fc==='none'?!(window.obOK&&window.obOK(x)):x.cls===fc))&&(!fb||x.bat===fb)).sort((a,b)=>(uAsc()?-1:1)*(((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)));
  if(!list.length){const p=document.createElement('p');p.style.color='var(--muted)';p.textContent='কোনো ইউজার পাওয়া যায়নি।';box.appendChild(p);uCtl(box);return}
  list.forEach(x=>{const r=document.createElement('div');r.className='uacc';const l=document.createElement('div');
   const b=document.createElement('b');b.textContent=x.name||'(নাম নেই)';const tg=document.createElement('span');const L=lv(x);tg.className='tg'+(L.d||L.a?' on':'');tg.textContent=lvT(L);b.appendChild(tg);
@@ -994,11 +997,12 @@ function msAdmin(){
 function adminStart(){
  if(!adminBuilt){adminBuilt=true;
   $('aq').oninput=renderUsers;$('afc').onchange=renderUsers;$('afb').onchange=renderUsers;
+   $('aso').onchange=()=>{if(!uMore&&!uBusy&&allUsers.length){renderUsers();return}uGen++;uBusy=false;loadUsers(true);renderUsers()};
   $('aub').onclick=()=>{const id=$('au').value.trim();if(!id)return;db.collection('users').doc(id).set({pDakhil:/d/.test($('aus').value),pAlim:/a/.test($('aus').value),premium:true},{merge:true}).then(()=>{$('au').value='';loadUsers(true);window.obStat&&window.obStat();alert('প্রিমিয়াম দেওয়া হয়েছে')}).catch(e=>alert('সংরক্ষণ হয়নি: '+e.code))};
   document.addEventListener('click',e=>{const b=e.target.closest('.nsv');if(!b)return;const id=b.dataset.id,i=$('ni-'+id),u=i.value.trim();if(u&&!/^https:\/\//.test(u))return alert('লিংক https:// দিয়ে শুরু হতে হবে');db.collection('notes').doc(id).set({url:u}).then(()=>{alert('সেভ হয়েছে');admCounts()}).catch(er=>alert('সংরক্ষণ হয়নি: '+er.code))});
   document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('input[data-nid]'))admCounts()})}
  loadUsers(true);window.obStat&&window.obStat();
- unsubN=db.collection('notes').onSnapshot(s=>{s.forEach(d=>{const i=$('ni-'+d.id);if(i&&document.activeElement!==i)i.value=d.data().url||''});admCounts()},e=>console.error(e));
+ unsubN=db.collection('notes').onSnapshot(s=>{s.forEach(d=>{(window.noteUrls=window.noteUrls||{})[d.id]=d.data().url||'';const i=$('ni-'+d.id);if(i&&document.activeElement!==i)i.value=d.data().url||''});admCounts()},e=>console.error(e));
  msAdmin();
 }
 
@@ -1776,6 +1780,122 @@ $('mxl').onclick=()=>{
 [0,1,2,3].forEach(i=>$('mx'+i).onchange=()=>{shown=20;fill(i+1);render()});
 $('mxq').oninput=()=>{shown=20;render()};
 firebase.auth().onAuthStateChanged(()=>{rows=[];msel.clear();$('bfb').replaceChildren();$('mxg').replaceChildren();$('mxf').style.display='none';$('mxr').replaceChildren();$('mxm').textContent='চাপলে সব ইউজারের তথ্য একবার লোড হবে (যত ইউজার, তত রিড)।';$('mxl').textContent='📊 হিসাব দেখুন'});
+})();
+</script>
+<script>
+/* ===== অ্যাডমিনের যোগ করা ক্লাস ও নোট (Firestore: extras/all) ===== */
+(function(){
+if(!db)return;
+const mkEl=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ref=db.collection('extras').doc('all');
+let data={},loaded=false,loading=false;
+const notePage={},subName={},subLink={};
+document.querySelectorAll('#v-dakhil-notes a.sl').forEach((a,i)=>{const n=i+1,h=a.getAttribute('href');subLink[n]=a;subName[n]=a.querySelector('span').textContent.replace(/^[০-৯]+\.\s*/,'');if(h!=='#premium')notePage[n]=$('v-'+h.slice(1))});
+const keys=[];
+for(let n=1;n<=18;n++)keys.push(['c-'+n,'v-admin-c-'+n,'ক্লাস'],['n-'+n,'v-admin-n-'+n,'নোট']);
+keys.push(['c-tahqiq','v-admin-c-2','ক্লাস']);
+const nameOf=k=>k==='c-tahqiq'?'তাহকিক':subName[k.split('-')[1]]||'';
+
+/* অ্যাডমিন পেজে যোগ করার ঘর */
+keys.forEach(([k,id,kind])=>{
+  const box=$(id)&&$(id).querySelector('.adm-only');if(!box)return;
+  const w=mkEl('div','xa');w.style.cssText='margin-top:24px';
+  const h=mkEl('h3','gh',k==='c-tahqiq'?'➕ তাহকিক অপশনে নতুন ক্লাস':'➕ নতুন '+kind+' যোগ করুন');
+  const rows=mkEl('div');rows.id='xr-'+k;
+  const f=mkEl('div','nrow'),t=mkEl('input','ai'),u=mkEl('input','ai'),b=mkEl('button','btn','যোগ করুন');
+  t.placeholder=kind+' শিরোনাম';t.maxLength=150;u.placeholder='লিংক (https://...)';u.inputMode='url';b.type='button';t.style.marginBottom='8px';
+  f.append(t,u,b);
+  b.onclick=async()=>{
+    const title=t.value.trim(),url=u.value.trim();
+    if(!title){alert('শিরোনাম লিখুন');return}
+    if(!/^https?:\/\/\S+$/i.test(url)){alert('সঠিক লিংক দিন (https:// দিয়ে শুরু)');return}
+    const nid='x-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    b.disabled=true;
+    try{
+      const batch=db.batch();
+      batch.set(db.collection('notes').doc(nid),{url:url},{merge:true});
+      batch.set(ref,{[k]:firebase.firestore.FieldValue.arrayUnion({id:nid,t:title})},{merge:true});
+      await batch.commit();
+      (window.noteUrls=window.noteUrls||{})[nid]=url;
+      (data[k]=data[k]||[]).push({id:nid,t:title});t.value=u.value='';render();
+    }catch(e){console.error(e);alert(e.code==='permission-denied'?'যোগ হয়নি। Firestore Rules আপডেট করে Publish করুন।':'যোগ হয়নি। আবার চেষ্টা করুন।')}
+    b.disabled=false;
+  };
+  w.append(h,rows,f);box.appendChild(w);
+});
+
+async function remove(k,item){
+  if(!confirm('"'+item.t+'" — মুছে ফেলবেন?'))return;
+  try{
+    const batch=db.batch();
+    batch.set(ref,{[k]:firebase.firestore.FieldValue.arrayRemove({id:item.id,t:item.t})},{merge:true});
+    batch.delete(db.collection('notes').doc(item.id));
+    await batch.commit();
+    data[k]=data[k].filter(x=>x.id!==item.id);render();
+  }catch(e){console.error(e);alert('মোছা যায়নি: '+(e.code||''))}
+}
+
+function adminRows(k){
+  const box=$('xr-'+k);if(!box)return;box.textContent='';
+  (data[k]||[]).forEach(it=>{
+    const r=mkEl('div','nrow'),i=mkEl('input','ai'),s=mkEl('button','btn nsv','সেভ করুন'),d=mkEl('button','btn o','🗑 মুছুন');
+    i.id='ni-'+it.id;i.dataset.nid=it.id;i.dataset.g=k[0];i.value=(window.noteUrls||{})[it.id]||'';i.inputMode='url';
+    s.type=d.type='button';s.dataset.id=it.id;d.style.marginLeft='8px';d.onclick=()=>remove(k,it);
+    r.append(mkEl('b','',it.t),i,s,d);box.appendChild(r);
+  });
+}
+
+function studentCards(k,view){
+  if(!view)return;
+  const id='xg-'+k;let g=$(id);
+  if(!g){g=mkEl('div','grid bg2');g.id=id;g.style.marginTop='14px';view.firstElementChild.appendChild(g)}
+  g.textContent='';
+  const isC=k[0]==='c';
+  (data[k]||[]).forEach(it=>{
+    const a=mkEl('a','card batch');a.href='#premium';a.dataset.note=it.id;if(isC)a.dataset.cls='1';
+    const wb=mkEl('span','wb','🔒 আনলক করুন →');wb.style.cssText='background:var(--accent);color:#2a1c00';
+    a.append(mkEl('span','tag',nameOf(k)),mkEl('h3','',it.t),mkEl('p','','🔒 শুধু প্রিমিয়াম সদস্যদের জন্য'),wb);g.appendChild(a);
+  });
+  if((data[k]||[]).length)view.querySelectorAll('p').forEach(p=>{if(p.textContent.includes('যোগ করা হয়নি')&&!p.closest('a'))p.style.display='none'});
+}
+
+/* যে বিষয়ে আগে নোট পেজ ছিল না, সেখানে নোট যোগ হলে পেজ তৈরি হবে */
+function noteView(n){
+  if(notePage[n])return notePage[n];
+  if(!(data['n-'+n]||[]).length)return null;
+  const v=mkEl('div','bv');v.id='v-dc-n'+n;
+  const w=mkEl('div','wrap');w.style.cssText='padding-top:30px;padding-bottom:20px';
+  const back=mkEl('a','back','← নোটের বিষয় তালিকায় ফিরুন');back.href='#dakhil-notes';
+  const head=mkEl('div','head');head.append(mkEl('h2','',subName[n]),mkEl('p','','দাখিল প্রিমিয়াম নোট'));
+  w.append(back,head);v.appendChild(w);$('v-dakhil-notes').after(v);
+  return notePage[n]=v;
+}
+function listLink(n){
+  const a=subLink[n],v=notePage[n];
+  if(!a||!v||!v.id.startsWith('v-dc-n'))return;
+  const has=(data['n-'+n]||[]).length,pd=document.body.classList.contains('pd');
+  restore(a);orig.delete(a);a.setAttribute('href',has?'#'+v.id.slice(2):'#premium');
+  if(pd){keep(a);const sp=a.querySelectorAll('span')[1];if(has)sp.textContent='›';else{a.removeAttribute('href');sp.textContent='শীঘ্রই'}}
+}
+
+function render(){
+  keys.forEach(([k])=>adminRows(k));
+  for(let n=1;n<=18;n++){
+    studentCards('c-'+n,$('v-dc-'+n));
+    studentCards('n-'+n,noteView(n));listLink(n);
+  }
+  studentCards('c-tahqiq',$('v-dc-tahqiq'));
+  if(/^#dc-n\d+$/.test(location.hash))route();
+  clsLoad();admCounts();
+}
+window.xRender=()=>{if(loaded)render()};
+
+function need(){
+  if(loaded||loading||!/^#(dc-|dakhil-|[a-z0-9-]+-notes$|admin-)/.test(location.hash))return;
+  loading=true;
+  ref.get().then(s=>{data=s.exists?s.data():{};loaded=true;loading=false;render()}).catch(e=>{loading=false;console.error(e)});
+}
+addEventListener('hashchange',need);need();
 })();
 </script>
 </body>
