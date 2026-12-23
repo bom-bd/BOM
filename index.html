@@ -1993,5 +1993,51 @@ addEventListener('hashchange',need);need();
 :root:not([data-theme="dark"]) :is(#sview,#yview,#v-dakhil-notes,#v-dakhil-classes,#v-alim-notes,#v-alim-classes,#v-dakhil-marks,#v-alim-marks,#v-alim-syllabus) .sg details p{color:var(--muted)}
 }
 </style>
+<style>
+/* সাদা মোড: পুরো সাইটে একই ডিজাইন */
+:root[data-theme="light"] .card,:root[data-theme="light"] #cdb .cdc,:root[data-theme="light"] #tmt .tmi,:root[data-theme="light"] .card:hover,:root[data-theme="light"] #cdb .cdc:hover{background:var(--surface)!important;color:var(--text);border:1.5px solid #e0a526!important;box-shadow:0 4px 16px #0f3d2812}
+:root[data-theme="light"] .card::before,:root[data-theme="light"] #cdb .cdc::before{display:none!important}
+:root[data-theme="light"] .card h2,:root[data-theme="light"] .card h3,:root[data-theme="light"] .card h4,:root[data-theme="light"] .card b,:root[data-theme="light"] .card strong,:root[data-theme="light"] .card summary,:root[data-theme="light"] #tmt .tmi b{color:var(--text)!important;-webkit-text-fill-color:currentColor}
+:root[data-theme="light"] .card p,:root[data-theme="light"] .card small,:root[data-theme="light"] .card li,:root[data-theme="light"] .card label,:root[data-theme="light"] #tmt .tmi small{color:var(--muted)!important}
+:root[data-theme="light"] .card .tag{color:#9a6700!important}
+:root[data-theme="light"] .card s{color:var(--muted)!important}
+:root[data-theme="light"] #v-admin-classes li,:root[data-theme="light"] #v-admin-notes li{background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)}
+:root[data-theme="light"] #cdb .cdc h3,:root[data-theme="light"] #cdb .cdc .cdn{color:#0a5a37!important;background:#deede6;border:0;border-radius:12px;padding:10px 8px}
+:root[data-theme="light"] #cdb .cdu{background:var(--surface);border:1px solid var(--border)}
+:root[data-theme="light"] #cdb .cdu b{background:none;color:#0a5a37!important;-webkit-text-fill-color:#0a5a37;filter:none}
+:root[data-theme="light"] #cdb .cdu small{color:var(--muted)}
+:root[data-theme="light"] #v-premium .card.pc .pr,:root[data-theme="light"] .card.tc h3{background:none!important;color:#0a5a37!important;-webkit-text-fill-color:#0a5a37!important;filter:none!important;text-shadow:none!important}
+:root[data-theme="light"] .card.pc .pr *{background:none!important;color:#0a5a37!important;-webkit-text-fill-color:#0a5a37!important}
+:root[data-theme="light"] .card.pc .pr s{color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important}
+:root[data-theme="light"] .card.pc li.hl,:root[data-theme="light"] .card.pc .pown{color:#6b4600!important;-webkit-text-fill-color:#6b4600}
+:root[data-theme="light"] .card.tc small,:root[data-theme="light"] .card.tc p{color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important;opacity:1!important}
+/* আলোর ঝলক */
+@keyframes cds2{0%,55%{left:-60%}100%{left:130%}}
+:root #cdb .cdc,:root #tmt .tmi,:root .card.batch,:root .card.tc,:root .card.pc,:root #rvh .card{position:relative;overflow:hidden}
+:root #cdb .cdc::after,:root #tmt .tmi::after,:root .card.batch::after,:root .card.tc::after,:root .card.pc::after,:root #rvh .card::after{content:""!important;display:block!important;position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff22,transparent);transform:skewX(-20deg);animation:cds2 6s ease-in-out infinite!important;pointer-events:none}
+:root[data-theme="light"] #cdb .cdc::after,:root[data-theme="light"] #tmt .tmi::after,:root[data-theme="light"] .card.batch::after,:root[data-theme="light"] .card.tc::after,:root[data-theme="light"] .card.pc::after,:root[data-theme="light"] #rvh .card::after{background:linear-gradient(100deg,transparent,#f2c14e40,transparent)}
+@media (prefers-reduced-motion:reduce){:root #cdb .cdc::after,:root #tmt .tmi::after,:root .card.batch::after,:root .card.tc::after,:root .card.pc::after,:root #rvh .card::after{display:none!important}}
+</style>
+<style>
+/* ঘুরন্ত গোল্ডেন বর্ডার */
+@property --ga{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes gspin{to{--ga:360deg}}
+:root:root:root .card,:root:root:root #cdb .cdc,:root:root:root #tmt .tmi{position:relative;border:0!important}
+:root:root:root .card::before,:root:root:root #cdb .cdc::before,:root:root:root #tmt .tmi::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;margin:0!important;padding:2px!important;border:0!important;border-radius:inherit!important;transform:none!important;opacity:1!important;filter:none!important;pointer-events:none;z-index:1;
+background:conic-gradient(from var(--ga),#9a6b12,#e0a526,#fff0b0,#e0a526,#9a6b12,#e0a526,#fff0b0,#e0a526,#9a6b12)!important;
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;-webkit-mask-composite:xor!important;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)!important;
+animation:gspin 4s linear infinite!important}
+@media (prefers-reduced-motion:reduce){:root:root:root .card::before,:root:root:root #cdb .cdc::before,:root:root:root #tmt .tmi::before{animation:none!important}}
+</style>
+<style>
+/* সব জায়গায়: আলোর ঝলক ও ঘুরন্ত গোল্ডেন বর্ডার */
+@keyframes bshine{0%,55%{background-position:150% 0,0 0,0 0}100%{background-position:-50% 0,0 0,0 0}}
+:root:root:root .card::after,:root:root:root #cdb .cdc::after,:root:root:root #tmt .tmi::after{content:""!important;display:block!important;position:absolute!important;top:0!important;bottom:0!important;left:-60%;right:auto!important;width:40%!important;height:auto!important;background:linear-gradient(100deg,transparent,#ffffff22,transparent)!important;transform:skewX(-20deg)!important;animation:cds2 6s ease-in-out infinite!important;pointer-events:none}
+:root:root:root .card,:root:root:root #cdb .cdc,:root:root:root #tmt .tmi{overflow:hidden}
+:root[data-theme="light"]:root:root .card::after,:root[data-theme="light"]:root:root #cdb .cdc::after,:root[data-theme="light"]:root:root #tmt .tmi::after{background:linear-gradient(100deg,transparent,#f2c14e40,transparent)!important}
+:root:root:root #yview li,:root:root:root #v-alim-syllabus li,:root:root:root #v-alim-marks li,:root:root:root #v-dakhil-notes li,:root:root:root #v-alim-notes li,:root:root:root #v-dakhil-marks .sg > details,:root:root:root #v-admin-classes li,:root:root:root #v-admin-notes li,:root:root:root .uacc{border:2px solid transparent!important;background:linear-gradient(100deg,transparent 40%,#ffffff1c 50%,transparent 60%) padding-box,linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--ga),#9a6b12,#e0a526,#fff0b0,#e0a526,#9a6b12,#e0a526,#fff0b0,#e0a526,#9a6b12) border-box!important;background-size:250% 100%,auto,auto!important;background-repeat:no-repeat!important;animation:gspin 4s linear infinite,bshine 6s ease-in-out infinite!important}
+:root[data-theme="light"]:root:root #yview li,:root[data-theme="light"]:root:root #v-alim-syllabus li,:root[data-theme="light"]:root:root #v-alim-marks li,:root[data-theme="light"]:root:root #v-dakhil-notes li,:root[data-theme="light"]:root:root #v-alim-notes li,:root[data-theme="light"]:root:root #v-dakhil-marks .sg > details,:root[data-theme="light"]:root:root #v-admin-classes li,:root[data-theme="light"]:root:root #v-admin-notes li,:root[data-theme="light"]:root:root .uacc{background:linear-gradient(100deg,transparent 40%,#f2c14e40 50%,transparent 60%) padding-box,linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--ga),#9a6b12,#e0a526,#fff0b0,#e0a526,#9a6b12,#e0a526,#fff0b0,#e0a526,#9a6b12) border-box!important;background-size:250% 100%,auto,auto!important;background-repeat:no-repeat!important}
+@media (prefers-reduced-motion:reduce){:root:root:root .card::after,:root:root:root #cdb .cdc::after,:root:root:root #tmt .tmi::after{display:none!important}:root:root:root #yview li,:root:root:root #v-alim-syllabus li,:root:root:root #v-alim-marks li,:root:root:root #v-dakhil-notes li,:root:root:root #v-alim-notes li,:root:root:root #v-dakhil-marks .sg > details,:root:root:root #v-admin-classes li,:root:root:root #v-admin-notes li,:root:root:root .uacc{animation:none!important}}
+</style>
 </body>
 </html>
