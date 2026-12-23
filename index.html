@@ -1471,6 +1471,7 @@ const FAQ=[
  {q:'নতুন ক্লাস বা নোট কবে আসবে?',a:'আপনার আগ্রহের জন্য ধন্যবাদ।\nহেল্প সেন্টারে শুধু অ্যাপ বা ওয়েবসাইট ব্যবহারে সমস্যা সংক্রান্ত প্রশ্নের উত্তর দেওয়া হয়। নতুন ক্লাস বা নোট কবে আসবে, সে বিষয়ে এখানে জানানো সম্ভব নয়।\nঅ্যাপ ব্যবহারে কোনো সমস্যা হলে নির্দ্বিধায় জানান, আমরা সমাধানে সাহায্য করব। ইনশাআল্লাহ।'},
  {q:'মোবাইল নম্বর পরিবর্তন করবো কিভাবে?',a:'মোবাইল নম্বর পরিবর্তনের নিয়ম\n১. নিজের প্রোফাইলে যান।\n২. "📱 নম্বর বদলান" বাটনে ক্লিক করুন।\n৩. আপনার নতুন মোবাইল নম্বর দিন।\n৪. অ্যাকাউন্টের বর্তমান পাসওয়ার্ড দিন।\n৫. "নম্বর পরিবর্তন করুন" বাটনে ক্লিক করুন, তারপর নিশ্চিত করুন।\n✅ এরপর থেকে নতুন নম্বর দিয়ে লগইন করবেন। পাসওয়ার্ড আগেরটাই থাকবে।'},
  {q:'পাসওয়ার্ড পরিবর্তন করবো কিভাবে?',a:'পাসওয়ার্ড পরিবর্তনের নিয়ম\n১. নিজের প্রোফাইলে যান।\n২. "🔑 পাসওয়ার্ড বদলান" বাটনে ক্লিক করুন।\n৩. আপনার পুরাতন পাসওয়ার্ড দিন।\n৪. নতুন পাসওয়ার্ড দিন (কমপক্ষে ৬ অক্ষর)।\n৫. "পাসওয়ার্ড পরিবর্তন করুন" বাটনে ক্লিক করুন।\n✅ এরপর থেকে নতুন পাসওয়ার্ড দিয়ে লগইন করবেন।'},
+ {q:'আইফোনে অ্যাপটি কিভাবে ইনস্টল করবো?',a:'আইফোনে ইনস্টল করার নিয়ম\n১. Safari দিয়ে আমাদের ওয়েবসাইটে ঢুকুন।\n২. শেয়ার (⬆️) বাটনে চাপুন। না দেখলে ⋯ বাটনের ভেতরে খুঁজুন।\n৩. স্ক্রল করে "Add to Home Screen" চাপুন।\n৪. Add চাপুন।\n✅ হোম স্ক্রিনে BOM আইকন আসবে। সেটা চেপে মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করুন। App Store থেকে কিছু নামাতে হবে না।'},
 ];
 const OTHER='আপনার মেসেজটি আমরা পেয়েছি। আমাদের টিম আপনাকে জানাবে, ইনশাআল্লাহ।';
 /* প্রশংসা/ধন্যবাদ মেসেজের অটো উত্তর */
@@ -1481,9 +1482,11 @@ const R_ACCESS=rx('এক্সেস|অ্যাক্সেস|একসে�
 const R_THANKS=rx('ধন্যবাদ|শুকরিয়া|জা[যজ]া[কআ]|মা ?শা ?আল্লাহ|প্রশংসনীয়|সুন্দর উদ্যোগ|thank|jaz[a]*k|ma ?sha ?a?llah'),
  R_PROB=rx('সমস্যা|(পারছি|পাচ্ছি|হচ্ছে|যাচ্ছে|আসছে|পারি) ?না|[?？]|কেন|কবে|কিভাবে|কীভাবে|problem');
 const R_CHANGE=rx('পরিবর্তন|বদল|চেঞ্জ|চেন্জ|change'),R_PH=rx('নম্বর|নাম্বার|number'),R_PW=rx('পাসওয়ার্ড|password');
+const R_IOS=rx('আইফোন|আই ফোন|iphone|i phone'),R_INST=rx('ইনস্টল|ইন্সটল|install|ঢুক|নামা|ডাউনলোড|download');
 function match(text){
   const t=text.normalize('NFC');
   const f=FAQ.find(x=>x.q.normalize('NFC')===t);if(f)return f.a;
+  if(R_IOS.test(t)&&R_INST.test(t)&&!R_ITEM.test(t))return FAQ[6].a;
   if(R_CHANGE.test(t)&&R_PW.test(t))return FAQ[5].a;
   if(R_CHANGE.test(t)&&R_PH.test(t))return FAQ[4].a;
   if(R_ACCESS.test(t))return FAQ[2].a;
@@ -1977,5 +1980,14 @@ function need(){
 addEventListener('hashchange',need);need();
 })();
 </script>
+<style>
+/* সাদা মোডে মানবন্টনের কার্ড সাদা */
+:root[data-theme="light"] :is(#v-dakhil-marks,#v-alim-marks) .sg details{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:0 4px 12px #0001}
+:root[data-theme="light"] :is(#v-dakhil-marks,#v-alim-marks) .sg summary::after{color:var(--primary)}
+@media not all and (prefers-color-scheme:dark){
+:root:not([data-theme="dark"]) :is(#v-dakhil-marks,#v-alim-marks) .sg details{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:0 4px 12px #0001}
+:root:not([data-theme="dark"]) :is(#v-dakhil-marks,#v-alim-marks) .sg summary::after{color:var(--primary)}
+}
+</style>
 </body>
 </html>
