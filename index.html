@@ -1981,12 +1981,14 @@ addEventListener('hashchange',need);need();
 })();
 </script>
 <style>
-/* সাদা মোডে মানবন্টনের কার্ড সাদা */
-:root[data-theme="light"] :is(#v-dakhil-marks,#v-alim-marks) .sg details{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:0 4px 12px #0001}
-:root[data-theme="light"] :is(#v-dakhil-marks,#v-alim-marks) .sg summary::after{color:var(--primary)}
+/* সাদা মোডে বিষয়ের তালিকা ও মানবন্টনের কার্ড সাদা */
+:root[data-theme="light"] :is(#sview,#yview,#v-dakhil-notes,#v-dakhil-classes,#v-alim-notes,#v-alim-classes,#v-dakhil-marks,#v-alim-marks,#v-alim-syllabus) .sg li,:root[data-theme="light"] :is(#sview,#yview,#v-dakhil-notes,#v-dakhil-classes,#v-alim-notes,#v-alim-classes,#v-dakhil-marks,#v-alim-marks,#v-alim-syllabus) .sg .pl,:root[data-theme="light"] :is(#sview,#yview,#v-dakhil-notes,#v-dakhil-classes,#v-alim-notes,#v-alim-classes,#v-dakhil-marks,#v-alim-marks,#v-alim-syllabus) .sg details{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:0 4px 12px #0001}
+:root[data-theme="light"] :is(#sview,#yview,#v-dakhil-notes,#v-dakhil-classes,#v-alim-notes,#v-alim-classes,#v-dakhil-marks,#v-alim-marks,#v-alim-syllabus) .sg li a.sl,:root[data-theme="light"] :is(#sview,#yview,#v-dakhil-notes,#v-dakhil-classes,#v-alim-notes,#v-alim-classes,#v-dakhil-marks,#v-alim-marks,#v-alim-syllabus) .sg summary::after{color:var(--primary)}
+:root[data-theme="light"] :is(#sview,#yview,#v-dakhil-notes,#v-dakhil-classes,#v-alim-notes,#v-alim-classes,#v-dakhil-marks,#v-alim-marks,#v-alim-syllabus) .sg details p{color:var(--muted)}
 @media not all and (prefers-color-scheme:dark){
-:root:not([data-theme="dark"]) :is(#v-dakhil-marks,#v-alim-marks) .sg details{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:0 4px 12px #0001}
-:root:not([data-theme="dark"]) :is(#v-dakhil-marks,#v-alim-marks) .sg summary::after{color:var(--primary)}
+:root:not([data-theme="dark"]) :is(#sview,#yview,#v-dakhil-notes,#v-dakhil-classes,#v-alim-notes,#v-alim-classes,#v-dakhil-marks,#v-alim-marks,#v-alim-syllabus) .sg li,:root:not([data-theme="dark"]) :is(#sview,#yview,#v-dakhil-notes,#v-dakhil-classes,#v-alim-notes,#v-alim-classes,#v-dakhil-marks,#v-alim-marks,#v-alim-syllabus) .sg .pl,:root:not([data-theme="dark"]) :is(#sview,#yview,#v-dakhil-notes,#v-dakhil-classes,#v-alim-notes,#v-alim-classes,#v-dakhil-marks,#v-alim-marks,#v-alim-syllabus) .sg details{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:0 4px 12px #0001}
+:root:not([data-theme="dark"]) :is(#sview,#yview,#v-dakhil-notes,#v-dakhil-classes,#v-alim-notes,#v-alim-classes,#v-dakhil-marks,#v-alim-marks,#v-alim-syllabus) .sg li a.sl,:root:not([data-theme="dark"]) :is(#sview,#yview,#v-dakhil-notes,#v-dakhil-classes,#v-alim-notes,#v-alim-classes,#v-dakhil-marks,#v-alim-marks,#v-alim-syllabus) .sg summary::after{color:var(--primary)}
+:root:not([data-theme="dark"]) :is(#sview,#yview,#v-dakhil-notes,#v-dakhil-classes,#v-alim-notes,#v-alim-classes,#v-dakhil-marks,#v-alim-marks,#v-alim-syllabus) .sg details p{color:var(--muted)}
 }
 </style>
 </body>
