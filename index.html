@@ -1878,7 +1878,35 @@ function listLink(n){
   if(pd){keep(a);const sp=a.querySelectorAll('span')[1];if(has)sp.textContent='›';else{a.removeAttribute('href');sp.textContent='শীঘ্রই'}}
 }
 
+/* আগে থেকে থাকা ক্লাস/নোট: চিরতরে মোছা */
+document.querySelectorAll('[id^="v-admin-c-"] .nrow,[id^="v-admin-n-"] .nrow').forEach(r=>{
+  const sv=r.querySelector('.nsv');if(!sv)return;
+  const id=sv.dataset.id,d=mkEl('button','btn o','🗑 মুছুন');d.type='button';d.style.marginLeft='8px';
+  d.onclick=async()=>{
+    if(!confirm('"'+r.querySelector('b').textContent+'" — চিরতরে মুছে ফেলবেন? লিংকসহ মুছে যাবে, আর ফেরত আনা যাবে না।'))return;
+    d.disabled=true;
+    try{
+      const batch=db.batch();
+      batch.set(ref,{gone:firebase.firestore.FieldValue.arrayUnion(id)},{merge:true});
+      batch.delete(db.collection('notes').doc(id));
+      await batch.commit();
+      (data.gone=data.gone||[]).push(id);render();
+    }catch(e){console.error(e);d.disabled=false;alert(e.code==='permission-denied'?'মোছা যায়নি। Firestore Rules আপডেট করে Publish করুন।':'মোছা যায়নি। আবার চেষ্টা করুন।')}
+  };
+  sv.after(d);
+});
+function dropGone(){
+  (data.gone||[]).forEach(id=>{
+    document.querySelectorAll('.nsv[data-id="'+id+'"]').forEach(b=>b.closest('.nrow').remove());
+    document.querySelectorAll('a[data-note="'+id+'"]').forEach(a=>{
+      const g=a.parentElement;a.remove();
+      if(!g.children.length){const h=g.previousElementSibling;if(h&&h.classList.contains('gh'))h.style.display='none'}
+    });
+  });
+}
+
 function render(){
+  dropGone();
   keys.forEach(([k])=>adminRows(k));
   for(let n=1;n<=18;n++){
     studentCards('c-'+n,$('v-dc-'+n));
