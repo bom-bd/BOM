@@ -1425,7 +1425,7 @@ page.addEventListener('click',e=>{
 .hh span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hh button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
 .hnt{font-size:12px;padding:5px 12px;background:var(--bg);color:var(--muted);border-bottom:1px solid var(--border)}
-.hbd{flex:1;overflow-y:auto;padding:10px;min-height:120px}
+.hbd{flex:1;overflow-y:auto;padding:10px;min-height:170px}
 .hm{max-width:82%;width:fit-content;padding:7px 11px;border-radius:12px;margin:0 0 7px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}
 .hm.me{margin-left:auto;background:var(--primary);color:#fff}
 .hm small{display:block;font-size:11px;opacity:.7}
@@ -1436,8 +1436,8 @@ page.addEventListener('click',e=>{
 .hth.new{border-color:var(--accent);border-width:2px}
 .hth b,.hth small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hth small{color:var(--muted)}
-.hq{flex-wrap:wrap;gap:6px;padding:8px 10px 0;border-top:1px solid var(--border)}
-.hq button{background:var(--bg);color:var(--text);border:1px solid var(--primary);border-radius:99px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.hq{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;gap:6px;padding:8px 10px;border-top:1px solid var(--border)}
+.hq button{flex:none;white-space:nowrap;background:var(--bg);color:var(--text);border:1px solid var(--primary);border-radius:99px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
 .hf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}
 .hf textarea{flex:1;min-width:0;resize:none;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:16px;padding:8px}
 </style>
@@ -1621,7 +1621,9 @@ function chat(id,title){
       else{let a=match(x.text);
         if(!a&&!waiting){waiting=true;a=OTHER}
         if(a){const r=el('div','hm'+(adm?' me':''),a);if(adm)r.prepend(el('small','','🤖 অটো উত্তর'));bd.append(r)}}});
-    bd.scrollTop=bd.scrollHeight;
+    {const lm=bd.lastElementChild;
+     if(lm&&lm.offsetHeight>bd.clientHeight-20)bd.scrollTop=lm.getBoundingClientRect().top-bd.getBoundingClientRect().top+bd.scrollTop-8;
+     else bd.scrollTop=bd.scrollHeight}
     clearTimeout(tmr);tmr=null;
     if(liveD.length){const nx=Math.min(...liveD.map(d=>ats(d)+TTL));tmr=setTimeout(()=>{paint();sweep(id)},Math.max(nx-Date.now(),0)+500)}
     if(all.length>liveD.length)sweep(id);
