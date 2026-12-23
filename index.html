@@ -622,6 +622,8 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 </div></div></div></div>
 <div class="bv" id="v-admin"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>🛠 অ্যাডমিন প্যানেল</h2><p>কী করতে চান?</p></div><div class="grid bg2"><a class="card batch" href="#admin-users"><span class="tag">অ্যাডমিন</span><h3>👥 ইউজার এক্সেস </h3><p>ইউজারকে প্রিমিয়াম এক্সেস দিন বা বন্ধ করুন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-classes"><span class="tag">অ্যাডমিন</span><h3>🎥 ক্লাসের লিংক <span class="acn" data-g="c"></span></h3><p>বিষয় অনুযায়ী ক্লাসের লিংক দিন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-notes"><span class="tag">অ্যাডমিন</span><h3>📝 নোটের লিংক <span class="acn" data-g="n"></span></h3><p>বিষয় অনুযায়ী নোটের লিংক দিন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-missions"><span class="tag">অ্যাডমিন</span><h3>🎯 দৈনিক মিশন</h3><p>নোটিফিকেশনে দেখানোর টাস্ক আগেই সেট করুন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-stats"><span class="tag">অ্যাডমিন</span><h3>📊 পরিসংখ্যান</h3><p>ব্যাচ ও মাদরাসা অনুযায়ী ইউজারের হিসাব</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a></div></div></div></div>
 <div class="bv" id="v-admin-stats"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>📊 পরিসংখ্যান</h2><p>কতজন জইন করেছে</p></div><div class="ab"><h3 style="margin-bottom:10px">মোট হিসাব</h3><div id="ast" class="ast" style="white-space:pre-line;line-height:2"></div><button class="btn o" type="button" id="asr" style="margin-top:8px">🔄 রিফ্রেশ</button></div>
+<style>.own-only{display:none}body.own .own-only{display:block}</style>
+<div class="ab own-only" id="modbox"><h3 style="margin-bottom:10px">🛡 মডারেটর</h3><input class="ai" id="modin" placeholder="মোবাইল নম্বর বা জিমেইল" style="width:100%;margin-bottom:8px"><button class="btn" type="button" id="modadd">➕ মডারেটর যোগ করুন</button><p id="modmsg" style="margin:8px 0;color:var(--muted)"></p><div id="modlist"></div></div>
 <div class="ab" id="mdx"><h3 style="margin-bottom:10px">🏫 মাদরাসা অনুযায়ী ইউজার</h3>
 <button class="btn o" type="button" id="bfx" style="margin-bottom:8px">🛠 ভুল ব্যাচ → দাখিল ২৭ করুন</button><div id="bfb" style="margin-bottom:10px"></div>
 <button class="btn" type="button" id="mxl">📊 হিসাব দেখুন</button><small id="mxm" style="display:block;margin:6px 0;color:var(--muted)">চাপলে সব ইউজারের তথ্য একবার লোড হবে (যত ইউজার, তত রিড)।</small>
@@ -794,7 +796,7 @@ $('lo').onclick=()=>auth&&auth.signOut();
 function ui(u){$('lout').style.display=u?'none':'block';$('lin').style.display=u?'block':'none';
 document.querySelectorAll('#lb,.mo a').forEach(a=>{if(u){a.textContent=a.id==='lb'?'লগআউট':'🚪 লগআউট';a.setAttribute('href','#');a.onclick=ev=>{ev.preventDefault();auth.signOut()}}else{a.textContent=a.id==='lb'?'লগইন':'🔑 লগইন / সাইন আপ';a.setAttribute('href','#login');a.onclick=null}});
 if(u){$('wl').textContent='স্বাগতম, '+(u.displayName||'ব্যবহারকারী');if(location.hash==='#login')location.hash='#dashboard'}else msg('')}
-if(window.firebase&&!FB.apiKey.startsWith('YOUR_')){firebase.initializeApp(FB);auth=firebase.auth();try{db=firebase.firestore()}catch(e){console.error('Firestore লোড হয়নি',e)}auth.onAuthStateChanged(u=>{ui(u);try{gate(u)}catch(e){console.error(e)}})}
+if(window.firebase&&!FB.apiKey.startsWith('YOUR_')){firebase.initializeApp(FB);auth=firebase.auth();try{db=firebase.firestore()}catch(e){console.error('Firestore লোড হয়নি',e)}auth.onAuthStateChanged(u=>{ui(u);watchMod(u);try{gate(u)}catch(e){console.error(e)}})}
 
 /* ===== প্রিমিয়াম ও অ্যাডমিন (Firestore) ===== */
 function keep(el){if(!orig.has(el))orig.set(el,{h:el.getAttribute('href'),t:el.innerHTML,tg:el.getAttribute('target')})}
@@ -822,9 +824,49 @@ function freeDakhil(u,x,ref){
   if(!(Date.parse(u.metadata.creationTime)>=FREE_FROM))return;
   ref.update({pDakhil:true,pAlim:false,premium:true,freeOffer:true}).catch(e=>console.error('ফ্রি প্রিমিয়াম দেওয়া যায়নি',e));
 }
+/* ===== মডারেটর ===== */
+function watchMod(u){
+  window.unMod&&window.unMod();window.unMod=null;
+  if(window.modUid&&(!u||u.uid!==window.modUid))window.modUid=null;
+  if(!u||u.uid===ADMIN_UID||!db)return;
+  window.unMod=db.collection('moderators').doc(u.uid).onSnapshot(s=>{
+    const was=window.modUid===u.uid;
+    if(s.exists===was)return;
+    if(was){window.modUid=null;location.reload();return}
+    window.modUid=u.uid;gate(u);window.hcRole&&window.hcRole();
+  },()=>{});
+}
+function loadMods(){
+  const box=$('modlist');
+  db.collection('moderators').get().then(q=>{
+    box.textContent='';
+    if(q.empty){box.textContent='এখনো কোনো মডারেটর নেই।';return}
+    q.docs.forEach(d=>{const x=d.data(),r=document.createElement('div');r.className='uacc';
+      const l=document.createElement('div'),b=document.createElement('b'),m=document.createElement('small');b.textContent=x.name||'(নাম নেই)';m.textContent=x.contact||d.id;l.append(b,m);
+      const bt=document.createElement('button');bt.type='button';bt.className='btn o';bt.style.fontSize='14px';bt.textContent='সরান';
+      bt.onclick=()=>{if(!confirm((x.name||x.contact)+' — মডারেটর থেকে সরাবেন?'))return;db.collection('moderators').doc(d.id).delete().then(loadMods).catch(e=>alert('সরানো যায়নি: '+e.code))};
+      r.append(l,bt);box.appendChild(r)});
+  }).catch(e=>{box.textContent=e.code==='permission-denied'?'Firestore Rules আপডেট করে Publish করুন।':'তালিকা লোড করা যায়নি।'});
+}
+function addMod(){
+  const m=$('modmsg'),raw=$('modin').value.trim();
+  if(!raw)return;
+  const n=raw.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\s-]/g,'').replace(/^\+?88(?=01)/,'');
+  const key=raw.includes('@')?raw.toLowerCase():mail(n);
+  m.textContent='খোঁজা হচ্ছে…';
+  db.collection('users').where('email','==',key).get().then(q=>{
+    if(q.empty){m.textContent='এই নম্বর/জিমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি। আগে তাকে সাইটে অ্যাকাউন্ট খুলতে বলুন।';return}
+    if(q.size>1){m.textContent='একাধিক অ্যাকাউন্ট পাওয়া গেছে, যোগ করা হয়নি।';return}
+    const d=q.docs[0],x=d.data(),contact=raw.includes('@')?key:n;
+    if(d.id===ADMIN_UID){m.textContent='এটা মূল অ্যাডমিনের অ্যাকাউন্ট।';return}
+    if(!confirm((x.name||contact)+' ('+contact+') — একে মডারেটর বানাবেন? সে অ্যাডমিনের মতো সব কিছু করতে পারবে।')){m.textContent='';return}
+    return db.collection('moderators').doc(d.id).set({name:x.name||'',contact:contact,addedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{m.textContent='✅ মডারেটর যোগ হয়েছে।';$('modin').value='';loadMods()});
+  }).catch(e=>{m.textContent=e.code==='permission-denied'?'❌ Firestore Rules আপডেট করে Publish করুন।':'❌ যোগ করা যায়নি: '+e.code});
+}
+$('modadd').onclick=addMod;
 function gate(u){
  [unsubU,unsubA,unsubN,unsubM].forEach(f=>f&&f());unsubU=unsubA=unsubN=unsubM=null;allUsers=[];uLast=null;uMore=false;uBusy=false;
- const isA=!!u&&u.uid===ADMIN_UID;cu=u;ud=null;isAdm=isA;navPers();window.ebGate&&window.ebGate(u,isA);rvDirty=false;renderRv();$('dashLi').style.display=u?'':'none';
+ const isA=!!u&&(u.uid===ADMIN_UID||window.modUid===u.uid),isOwn=!!u&&u.uid===ADMIN_UID;document.body.classList.toggle('own',isOwn);cu=u;ud=null;isAdm=isA;navPers();window.ebGate&&window.ebGate(u,isA);rvDirty=false;renderRv();$('dashLi').style.display=u?'':'none';
  document.body.classList.toggle('adm',isA);$('adminLi').style.display=isA?'':'none';
  if(!u){window.obHide&&window.obHide();window.bomTheme&&window.bomTheme.out();setPrem(false,false);return}
  window.bomTheme&&(window.bomTheme.was=true);
@@ -835,6 +877,7 @@ function gate(u){
   const L=lv(x);setPrem(L.d||isA,L.a||isA)
  },()=>setPrem(isA,isA));
  if(isA)adminStart();
+ if(isOwn)loadMods();
 }
 function who(x){let id=x.email||'';if(/@phone\.bom\.invalid$/.test(id))id=id.replace(/^88/,'').replace('@phone.bom.invalid','');return id}
 const UPAGE=100;let uLast=null,uMore=false,uBusy=false;
@@ -1008,7 +1051,7 @@ function renderDash(){
  const dt=ud&&ud.createdAt&&ud.createdAt.toDate?ud.createdAt.toDate():(u.metadata&&u.metadata.creationTime?new Date(u.metadata.creationTime):null);
  setAv($('dav'),nm);setAv($('hav'),nm);$('dnm').textContent=nm;$('did').textContent=id;
  $('dbd').textContent=p?lvT(L)+' প্রিমিয়াম':'সাধারণ সদস্য';$('dbd').className='dbd'+(p?' on':'');
- $('pmt').textContent=L.d&&L.a?'দাখিল ও আলিম — দুটো প্যাকেজেরই অ্যাক্সেস চালু আছে।':L.d?'আপনার দাখিল প্রিমিয়াম চালু আছে। চাইলে আলিম প্যাকেজটিও নিতে পারেন।':L.a?'আপনার আলিম প্রিমিয়াম চালু আছে। চাইলে দাখিল প্যাকেজটিও নিতে পারেন।':'';$('dr1').textContent=nm;$('dr2').textContent=id;$('dr3').textContent=dt?dt.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}):'—';$('dr4').textContent=isAdm?'অ্যাডমিন':(p?lvT(L).replace('⭐ ','')+' প্রিমিয়াম':'সাধারণ');
+ $('pmt').textContent=L.d&&L.a?'দাখিল ও আলিম — দুটো প্যাকেজেরই অ্যাক্সেস চালু আছে।':L.d?'আপনার দাখিল প্রিমিয়াম চালু আছে। চাইলে আলিম প্যাকেজটিও নিতে পারেন।':L.a?'আপনার আলিম প্রিমিয়াম চালু আছে। চাইলে দাখিল প্যাকেজটিও নিতে পারেন।':'';$('dr1').textContent=nm;$('dr2').textContent=id;$('dr3').textContent=dt?dt.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}):'—';$('dr4').textContent=isAdm?(window.modUid?'মডারেটর':'অ্যাডমিন'):(p?lvT(L).replace('⭐ ','')+' প্রিমিয়াম':'সাধারণ');
  if(document.activeElement!==$('dni'))$('dni').value=nm;
 }
 $('dsv').onclick=()=>{if(!cu)return;const n=$('dni').value.trim().slice(0,60);if(!n)return dmsg('নাম লিখুন।');
@@ -1058,7 +1101,7 @@ function rsRender(){const b=$('rsum');if(!b)return;
  b.hidden=false;$('rsBig').textContent=bn(avg.toFixed(1));$('rsFill').style.width=Math.max(0,Math.min(100,avg/5*100))+'%';
  b.setAttribute('aria-label','গড় রেটিং '+bn(avg.toFixed(1))+' (৫ এর মধ্যে)');
  $('rsBars').hidden=!tot;
- if(tot)[5,4,3,2,1].forEach((k,i)=>{const p=d[i]/tot*100;$('rb'+k).style.width=(p>0?Math.max(p,2):0)+'%';$('rp'+k).textContent=p>0&&p<1?'<১%':bn(Math.round(p))+'%'})}
+ if(tot)[5,4,3,2,1].forEach((k,i)=>{const p=d[i]/tot*100;$('rb'+k).style.width=(p>0?Math.max(p,2):0)+'%';$('rp'+k).textContent=p>0&&p<1?'১%':bn(Math.round(p))+'%'})}
 function rvStats(){const o=firebase.app().options;rvDist(o);
  fetch('https://firestore.googleapis.com/v1/projects/'+o.projectId+'/databases/(default)/documents:runAggregationQuery?key='+o.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'reviews'}]},aggregations:[{alias:'n',count:{}},{alias:'a',avg:{field:{fieldPath:'rating'}}}]}})})
@@ -1566,12 +1609,14 @@ function send(text,typed){
 }
 $('hf').onsubmit=e=>{e.preventDefault();send($('hin').value.trim(),true)};
 FAQ.forEach(f=>{const b=el('button','',f.q);b.type='button';b.onclick=()=>send(f.q);$('hq').append(b)});
-auth.onAuthStateChanged(u=>{
-  unT&&unT();unT=null;stopM();me=u;adm=!!u&&u.uid===ADMIN;cur=null;threads=[];mine={};lastT=null;sel.clear();badge(0);$('hbd').replaceChildren();
+const onRole=u=>{
+  unT&&unT();unT=null;stopM();me=u;adm=!!u&&(u.uid===ADMIN||window.modUid===u.uid);cur=null;threads=[];mine={};lastT=null;sel.clear();badge(0);$('hbd').replaceChildren();
   if(adm)watch();
   else if(u)unT=col.doc(u.uid).onSnapshot(s=>{mine=s.data()||{};notify(s,[mine],'userUnread');if(open&&cur&&mine.userUnread)seen();badge(mine.userUnread&&!open?1:0)},console.error);
   if(open)show();
-});
+};
+auth.onAuthStateChanged(onRole);
+window.hcRole=()=>onRole(auth.currentUser);
 })();
 </script>
 
