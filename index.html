@@ -648,6 +648,7 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 <style>.own-only{display:none}body.own .own-only{display:block}</style>
 <div class="ab own-only" id="modbox"><h3 style="margin-bottom:10px">🛡 মডারেটর</h3><input class="ai" id="modin" placeholder="মোবাইল নম্বর বা জিমেইল" style="width:100%;margin-bottom:8px"><button class="btn" type="button" id="modadd">➕ মডারেটর যোগ করুন</button><p id="modmsg" style="margin:8px 0;color:var(--muted)"></p><div id="modlist"></div></div>
 <div class="ab" id="mdx"><h3 style="margin-bottom:10px">🏫 মাদরাসা অনুযায়ী ইউজার</h3>
+<button class="btn o" type="button" id="alx" style="margin-bottom:8px">📖 আলিমের ইউজারদের শুধু আলিম দিন</button>
 <button class="btn o" type="button" id="bfx" style="margin-bottom:8px">🛠 ভুল ব্যাচ → দাখিল ২৭ করুন</button><div id="bfb" style="margin-bottom:10px"></div>
 <button class="btn" type="button" id="mxl">📊 হিসাব দেখুন</button><small id="mxm" style="display:block;margin:6px 0;color:var(--muted)">চাপলে সব ইউজারের তথ্য একবার লোড হবে (যত ইউজার, তত রিড)।</small>
 <div id="mxf" style="display:none"><select class="ai" id="mx0"></select><select class="ai" id="mx1"></select><select class="ai" id="mx2"></select><select class="ai" id="mx3"></select><input class="ai" id="mxq" placeholder="অথবা শুধু মাদরাসার নাম লিখে খুঁজুন"><h3 id="mxt" style="margin:10px 0"></h3><div id="mxg" style="margin-bottom:10px"></div><div id="mxr"></div></div></div>
@@ -867,8 +868,9 @@ function navPers(){const c=ud&&(ud.cls==='dakhil'||ud.cls==='alim')?ud.cls:'',a=
 const FREE_DAKHIL=true,FREE_FROM=Date.parse('2026-12-23T00:00:00+06:00');
 function freeDakhil(u,x,ref){
   if(!FREE_DAKHIL||x.pDakhil!==undefined||x.premium===true)return;
+  if(x.cls!=='dakhil'&&x.cls!=='alim')return;
   if(!(Date.parse(u.metadata.creationTime)>=FREE_FROM))return;
-  ref.update({pDakhil:true,pAlim:false,premium:true,freeOffer:true}).catch(e=>console.error('ফ্রি প্রিমিয়াম দেওয়া যায়নি',e));
+  ref.update({pDakhil:x.cls==='dakhil',pAlim:x.cls==='alim',premium:true,freeOffer:true}).catch(e=>console.error('ফ্রি প্রিমিয়াম দেওয়া যায়নি',e));
 }
 /* ===== মডারেটর ===== */
 function watchMod(u){
@@ -955,8 +957,8 @@ function bulkD(){
  db.collection('users').get().then(s=>{
   const all=s.docs.map(d=>Object.assign({id:d.id},d.data()));
   const grp=all.filter(x=>(!fc||(fc==='none'?!(window.obOK&&window.obOK(x)):x.cls===fc))&&(!fb||x.bat===fb));
-  const todo=grp.filter(x=>!lv(x).d);
-  if(!todo.length){m.textContent=scope+' — '+bn(grp.length)+' জনের সবার দাখিল প্রিমিয়াম আগে থেকেই আছে।';done();return}
+  const todo=grp.filter(x=>x.cls!=='alim'&&!lv(x).d);
+  if(!todo.length){m.textContent=scope+' — '+bn(grp.length)+' জনের মধ্যে দাখিল দেওয়ার মতো কেউ নেই (আলিমের ইউজার বাদ)।';done();return}
   if(!confirm(scope+'\n\nমোট '+bn(grp.length)+' জনের মধ্যে '+bn(todo.length)+' জনকে দাখিল প্রিমিয়াম দেওয়া হবে (বাকিদের আগে থেকেই আছে)। কারও আলিম প্রিমিয়াম থাকলে সেটা আগের মতোই থাকবে।\n\nচালিয়ে যাবেন?')){m.textContent='বাতিল করা হয়েছে।';done();return}
   let i=0;
   const next=()=>{
@@ -997,6 +999,7 @@ function renderUsers(){
     del.onclick=()=>{if(!confirm((x.name||who(x)||x.id)+' — এই অ্যাকাউন্টের তথ্য, প্রিমিয়াম ও রিভিউ স্থায়ীভাবে মুছে ফেলবেন?'))return;del.disabled=true;
      const bat=db.batch();bat.delete(db.collection('users').doc(x.id));bat.delete(db.collection('reviews').doc(x.id));
      bat.commit().then(()=>{allUsers=allUsers.filter(u=>u.id!==x.id);renderUsers();window.obStat&&window.obStat();rvStats();alert('মুছে ফেলা হয়েছে। লগইন পুরোপুরি বন্ধ করতে Firebase Console → Authentication থেকেও মুছুন।')}).catch(e=>{del.disabled=false;alert('মোছা যায়নি: '+e.code)})};bw.appendChild(del)}
+   const ed=document.createElement('button');ed.type='button';ed.className='btn o';ed.style.fontSize='14px';ed.textContent='✏️ দেখুন ও বদলান';ed.onclick=()=>window.admEdit(x,()=>{renderUsers();window.obStat&&window.obStat()});if(x.id!==ADMIN_UID||(cu&&cu.uid===ADMIN_UID))bw.appendChild(ed);
    r.append(l,bw);box.appendChild(r)});uCtl(box)
 }
 function nbSet(ti,t){const r=ti.closest('.nrow'),b=r&&r.querySelector('b');if(b)b.textContent=(ti.dataset.ser?ti.dataset.ser+'. ':'')+(t||ti.dataset.def)}
@@ -1354,6 +1357,7 @@ function show(x,canClose){cuX=x;editing=!!canClose;$('obx').style.display=canClo
  $('obp').textContent=canClose?'প্রয়োজনে তথ্য ঠিক করে সংরক্ষণ করুন।':'সঠিক ক্লাস ও নোট পেতে নিচের সব তথ্য দেওয়া বাধ্যতামূলক।';
  $('obn').value=(x.name||(cu&&cu.displayName)||'').trim();
  pick('cls','');pick('bat','');pick('grp','');if(x.cls==='dakhil'||x.cls==='alim'){pick('cls',x.cls);if(x.bat==='27'||x.bat==='28')pick('bat',x.bat)}if(x.grp==='sci'||x.grp==='hum')pick('grp',x.grp);
+ const lk=x.cls==='dakhil'||x.cls==='alim';$('obc').querySelectorAll('button').forEach(b=>{const off=lk&&b.dataset.v!==x.cls;b.disabled=off;b.style.opacity=off?'.35':'';b.title=lk?'ক্লাস শুধু অ্যাডমিন বদলাতে পারবেন':''});
  $('obmd').value=x.mad||'';geoShow(x);
  ph0=phOf(x);const pi=$('obph');pi.value=x.ph||ph0||'';pi.readOnly=!!ph0;
  err(null);$('obs').disabled=false;$('obs').textContent='সংরক্ষণ করে এগিয়ে যান';m.classList.add('on');document.body.style.overflow='hidden';m.scrollTop=0}
@@ -1857,7 +1861,7 @@ $('bfx').onclick=async()=>{
     const m=new Map();r.forEach(q=>q.docs.forEach(d=>m.set(d.id,Object.assign(d.data(),{_id:d.id}))));
     const list=[...m.values()];box.replaceChildren();
     if(!list.length){box.textContent='ভুল ব্যাচের কেউ নেই।';btn.disabled=false;return}
-    const picks=list.map(u=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=true;
+    const picks=list.map(u=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=false;
       l.style.cssText='display:block;padding:6px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere';
       l.append(c,document.createTextNode(' '+[u.name||'নাম নেই',u.ph||u.email,(u.cls==='alim'?'আলিম ':'দাখিল ')+bn(u.bat||''),u.mad].filter(Boolean).join(' • ')));box.append(l);return c});
     const go=document.createElement('button');go.type='button';go.className='btn';go.style.marginTop='8px';go.textContent='✅ টিক দেওয়াদের দাখিল ২৭ করুন';
@@ -1865,7 +1869,7 @@ $('bfx').onclick=async()=>{
       const todo=list.filter((u,i)=>picks[i].checked);
       if(!todo.length||!confirm(bn(todo.length)+' জনকে দাখিল ২৭ করা হবে। করবেন?'))return;
       go.disabled=true;
-      try{await save(todo,{cls:'dakhil',bat:'27'});
+      try{await save(todo,{cls:'dakhil',bat:'27',pDakhil:true,pAlim:false,premium:true});
         todo.forEach(t=>{const u=rows.find(x=>x._id===t._id);if(u)Object.assign(u,{cls:'dakhil',bat:'27'})});
         if(rows.length)render();
         box.textContent='✅ '+bn(todo.length)+' জন দাখিল ২৭ হয়েছে।';window.obStat&&window.obStat()}
@@ -2101,5 +2105,50 @@ animation:gspin 4s linear infinite!important}
 :root[data-theme="light"] .card:not(#z#z) li.hl,:root[data-theme="light"] .card:not(#z#z) .pown,:root[data-theme="light"] .cdc:not(#z#z) li.hl,:root[data-theme="light"] .cdc:not(#z#z) .pown,:root[data-theme="light"] .tmi:not(#z#z) li.hl,:root[data-theme="light"] .tmi:not(#z#z) .pown{color:#6b4600!important}
 </style>
 <style>:root[data-theme="light"] :is(#v-admin-classes,#v-admin-notes) li span:not(#z#z){color:#0a5a37!important;-webkit-text-fill-color:currentColor!important}</style>
+
+<!-- ===== অ্যাডমিন: প্রোফাইল এডিট ও আলিম সাবস্ক্রিপশন ===== -->
+<div id="aed" style="display:none;position:fixed;inset:0;z-index:200;background:#000b;overflow:auto;padding:16px"><div style="max-width:440px;margin:0 auto;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:16px"><h3>ইউজারের প্রোফাইল</h3><div id="aei" style="font-size:13px;color:var(--muted);overflow-wrap:anywhere;white-space:pre-line;margin:6px 0 12px"></div><div id="aef"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" type="button" id="aes">সংরক্ষণ</button><button class="btn o" type="button" id="aex">বন্ধ করুন</button></div></div></div>
+<script>
+(function(){
+const $=i=>document.getElementById(i);
+const F=[['name','নাম'],['ph','যোগাযোগের নম্বর'],['cls','ক্লাস',[['dakhil','দাখিল'],['alim','আলিম']]],['bat','ব্যাচ',[['27','২৭'],['28','২৮']]],['grp','গ্রুপ',[['sci','বিজ্ঞান'],['hum','মানবিক']]],['div','বিভাগ'],['dist','জেলা'],['thn','থানা'],['mad','মাদরাসা']];
+let cur=null,done=null;
+const close=()=>{$('aed').style.display='none';cur=null};
+window.admEdit=(x,cb)=>{
+  cur=x;done=cb;
+  const id=String(x.email||'').replace(/^88(?=01\d{9}@phone)/,'').replace('@phone.bom.invalid','');
+  const on=[x.pDakhil&&'দাখিল',x.pAlim&&'আলিম'].filter(Boolean).join(' + ')||(x.premium?'প্রিমিয়াম':'নেই');
+  $('aei').textContent='লগইন: '+(id||'—')+'\nUID: '+x.id+'\nঅ্যাকাউন্ট খোলা: '+(x.createdAt&&x.createdAt.toDate?x.createdAt.toDate().toLocaleString('bn-BD'):'—')+'\nসাবস্ক্রিপশন: '+on+'\nপাসওয়ার্ড গোপন থাকে, দেখা যায় না।';
+  $('aef').replaceChildren(...F.map(([k,t,o])=>{const l=document.createElement('label'),e=document.createElement(o?'select':'input');l.textContent=t;e.className='ai';e.id='ae_'+k;
+    if(o){e.add(new Option('—',''));o.forEach(([v,n])=>e.add(new Option(n,v)))}e.value=x[k]||'';l.append(e);return l}));
+  $('aed').style.display='block';
+};
+$('aex').onclick=close;
+$('aes').onclick=()=>{
+  if(!cur)return;const u=cur,val={};
+  F.forEach(([k])=>{const v=$('ae_'+k).value.trim();if(v!==(u[k]||''))val[k]=v});
+  if(!Object.keys(val).length)return close();
+  if(val.cls)Object.assign(val,{pDakhil:val.cls==='dakhil',pAlim:val.cls==='alim',premium:true});
+  if(val.cls===''){alert('ক্লাস ফাঁকা রাখা যাবে না।');return}
+  if(val.cls&&!confirm('ক্লাস বদলালে সাবস্ক্রিপশনও বদলে শুধু '+(val.cls==='alim'?'আলিম':'দাখিল')+' হবে। করবেন?'))return;
+  $('aes').disabled=true;
+  firebase.firestore().collection('users').doc(u.id).update(val).then(()=>{Object.assign(u,val);close();done&&done()})
+  .catch(e=>alert('সংরক্ষণ হয়নি: '+(e.code||''))).finally(()=>{$('aes').disabled=false});
+};
+$('alx')&&($('alx').onclick=async()=>{
+  const b=$('alx');b.disabled=true;
+  try{
+    const db=firebase.firestore(),q=await db.collection('users').where('cls','==','alim').get();
+    const list=q.docs.filter(d=>{const x=d.data();return x.pAlim!==true||x.pDakhil!==false});
+    if(!list.length)alert('আলিমের সবার সাবস্ক্রিপশন ঠিক আছে।');
+    else if(confirm(list.length+' জন আলিম ইউজার শুধু আলিম পাবে, দাখিল বন্ধ হবে:\n\n'+list.slice(0,25).map(d=>d.data().name||d.id).join('\n')+'\n\nকরবেন?')){
+      for(let i=0;i<list.length;i+=400){const w=db.batch();list.slice(i,i+400).forEach(d=>w.update(d.ref,{pDakhil:false,pAlim:true,premium:true}));await w.commit()}
+      alert('✅ হয়েছে।');
+    }
+  }catch(e){console.error(e);alert('করা যায়নি: '+(e.code||''))}
+  b.disabled=false;
+});
+})();
+</script>
 </body>
 </html>
