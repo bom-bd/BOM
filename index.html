@@ -2185,7 +2185,9 @@ Object.entries(KIND).forEach(([k,[lid,label,back]])=>{
 });
 ['admin-classes','admin-notes'].forEach(id=>{const box=$('v-'+id)&&$('v-'+id).querySelector('.adm-only');if(!box)return;
   const a=el('a','btn',id==='admin-classes'?'আলিমের ক্লাস যোগ করুন →':'আলিমের নোট যোগ করুন →');a.href=id==='admin-classes'?'#alim-classes':'#alim-notes';
-  const d=el('div');d.style.cssText='text-align:center;margin-bottom:16px';d.append(a);box.querySelector('.head').after(d)});
+  const d=el('div');d.style.cssText='display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px';
+  const dk=el('button','btn',id==='admin-classes'?'দাখিলের ক্লাস যোগ করুন ↓':'দাখিলের নোট যোগ করুন ↓');dk.type='button';dk.onclick=()=>{const g=box.querySelector('.sg');g&&g.scrollIntoView({behavior:'smooth'})};
+  d.append(dk,a);box.querySelector('.head').after(d)});
 const has=c=>document.body.classList.contains(c);
 function lockCard(msg,btn){const c=el('div','card');c.style.cssText='max-width:760px;margin:0 auto 14px;text-align:center';c.append(el('p','',msg));
   if(btn){const a=el('a','btn','⭐ প্রিমিয়াম প্যাকেজ নিন');a.href='#premium';c.append(a)}return c}
