@@ -94,6 +94,18 @@ nav a:hover{background:var(--bg);color:var(--primary)}
 .slide p{opacity:.92;margin-bottom:20px}
 .slide .btn{background:#fff;color:var(--primary-d)}
 .track{display:flex;transition:transform .8s cubic-bezier(.65,0,.35,1);will-change:transform}.track .slide{display:block;flex:0 0 100%}.slide.img{padding:0;max-width:none}.slide.img img{display:block;width:100%;height:auto}
+.deck{position:relative;width:100%;aspect-ratio:7/3;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow-x:clip}
+.dk{position:absolute;left:50%;bottom:0;width:78%;display:block;border-radius:18px;overflow:hidden;border:1px solid #ffffff26;box-shadow:0 16px 36px #0009;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.65,0,.35,1),filter .9s,z-index 0s .45s;will-change:transform;-webkit-tap-highlight-color:transparent}
+.dk img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.dk[data-p="0"]{transform:translate(-50%,0) rotate(0) scale(1);z-index:3;filter:none}
+.dk[data-p="1"]{transform:translate(-40%,-11%) rotate(5deg) scale(.93);z-index:2;filter:brightness(.72);cursor:pointer}
+.dk[data-p="2"]{transform:translate(-60%,-5%) rotate(-6deg) scale(.88);z-index:1;filter:brightness(.55);cursor:pointer}
+@keyframes dkL{0%{transform:translate(-50%,0) rotate(0) scale(1)}50%{transform:translate(-72%,-15%) rotate(-11deg) scale(.97)}100%{transform:translate(-60%,-5%) rotate(-6deg) scale(.88)}}
+@keyframes dkR{0%{transform:translate(-50%,0) rotate(0) scale(1)}50%{transform:translate(-28%,-17%) rotate(10deg) scale(.97)}100%{transform:translate(-40%,-11%) rotate(5deg) scale(.93)}}
+.dk.oL{animation:dkL .9s cubic-bezier(.65,0,.35,1)}
+.dk.oR{animation:dkR .9s cubic-bezier(.65,0,.35,1)}
+@media(max-width:600px){.deck{aspect-ratio:2.2/1}.dk{width:84%;border-radius:12px}}
+@media(prefers-reduced-motion:reduce){.dk{transition:none}.dk.oL,.dk.oR{animation:none}}
 .dots{position:absolute;bottom:14px;left:44px;display:flex;gap:8px}
 .dots b{width:10px;height:10px;border-radius:50%;background:#fff6;cursor:pointer}
 .dots b.on{background:#fff;width:26px;border-radius:6px}
@@ -504,11 +516,11 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 <div class="np" id="npanel" role="dialog" aria-label="নোটিফিকেশন" hidden></div></header>
 
 <main>
-<div class="wrap hero"><div class="slider" id="sl"><div class="track" id="tr">
-<a href="#batches" class="slide on img"><img alt="Bangladesh Online Madrasah — চলমান ব্যাচ সমূহ" src="images/banner-1.webp" width="1280" height="562" decoding="async"></a>
-<a href="#batches" class="slide img"><img alt="আলিম ২৮ ব্যাচ — আল্টিমেট কোর্স প্রিপারেশন" src="images/banner-2.webp" width="1280" height="562" decoding="async"></a>
-<a href="#dakhil" class="slide img"><img alt="দাখিল ২৭ — ফাইনাল স্টেজ প্রিপারেশন কোর্স (FSPC)" src="images/banner-3.webp" width="1280" height="562" decoding="async"></a>
-</div></div></div>
+<div class="wrap hero"><div class="deck" id="dk">
+<a href="#batches" class="dk" data-p="0"><img alt="Bangladesh Online Madrasah — চলমান ব্যাচ সমূহ" src="images/banner-1.webp" width="1280" height="562" decoding="async"></a>
+<a href="#batches" class="dk" data-p="1"><img alt="আলিম ২৮ ব্যাচ — আল্টিমেট কোর্স প্রিপারেশন" src="images/banner-2.webp" width="1280" height="562" decoding="async" loading="eager"></a>
+<a href="#dakhil" class="dk" data-p="2"><img alt="দাখিল ২৭ — ফাইনাল স্টেজ প্রিপারেশন কোর্স (FSPC)" src="images/banner-3.webp" width="1280" height="562" decoding="async" loading="eager"></a>
+</div></div>
 
 <div class="wrap"><div class="cdb" id="cdb" aria-live="off"></div></div>
 
@@ -728,10 +740,20 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 <button class="obo" id="obo" type="button">লগআউট</button>
 </div></div>
 <script>
-(function(){const t=document.getElementById('tr');if(!t||t.children.length<2)return;let busy=false;
-function next(){if(busy||document.hidden)return;busy=true;t.style.transform='translateX(-100%)';
-setTimeout(()=>{t.style.transition='none';t.appendChild(t.firstElementChild);t.style.transform='none';void t.offsetWidth;t.style.transition='';busy=false},850)}
-setInterval(next,5000)})();
+(function(){const d=document.getElementById('dk');if(!d)return;const c=[...d.children];if(c.length<3)return;
+let pos=c.map((_,i)=>i),busy=false,tm=null,sx=null,sw=false;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const paint=()=>c.forEach((e,i)=>e.dataset.p=pos[i]);
+function restart(){clearTimeout(tm);if(!rm)tm=setTimeout(()=>go(1),4500)}
+function go(dir){if(busy||document.hidden){restart();return}busy=true;
+ c.forEach((e,i)=>{if(pos[i]===0)e.classList.add(dir>0?'oL':'oR')});
+ pos=pos.map(p=>(p-dir+3)%3);paint();
+ setTimeout(()=>{c.forEach(e=>e.classList.remove('oL','oR'));busy=false},920);restart()}
+c.forEach((e,i)=>e.addEventListener('click',ev=>{if(sw||pos[i]!==0){ev.preventDefault();ev.stopPropagation();if(!sw)go(pos[i]===1?1:-1)}}));
+d.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+d.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){sw=true;setTimeout(()=>sw=false,60);go(dx<0?1:-1)}});
+d.addEventListener('mouseenter',()=>clearTimeout(tm));d.addEventListener('mouseleave',restart);
+paint();restart()})();
 /* ===== পরীক্ষার কাউন্টডাউন =====
    তারিখ বদলাতে নিচের d এর মান বদলান (ফরম্যাট: 'YYYY-MM-DDTHH:MM:SS+06:00')।
    তারিখ ঘোষণা না হলে d: null রাখুন। */
