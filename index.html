@@ -2184,7 +2184,7 @@ Object.entries(KIND).forEach(([k,K])=>{
   });
   /* অ্যাডমিন: বিষয় তালিকা */
   let [av,aw]=view(K.admin,30,$('v-admin-'+(isC?'classes':'notes')));
-  const only=adminShell(aw);aw.prepend(backLink('← দাখিল/আলিম বেছে নিতে ফিরুন','#admin-'+(isC?'classes':'notes')));
+  const only=adminShell(aw);aw.prepend(backLink('← অ্যাডমিন প্যানেলে ফিরুন','#admin'));
   only.append(headBox(K.icon+' আলিমের '+K.word+'ের লিংক','বিষয় বেছে নিন — '+K.word+'ের শিরোনাম ও লিংক এখানেই বদলানো যাবে'));
   let alast=av;
   groups.forEach(gr=>{
@@ -2202,12 +2202,17 @@ Object.entries(KIND).forEach(([k,K])=>{
       box.append(headBox(s.name,K.sub),rows,el('h3','gh','➕ নতুন '+K.word+' যোগ করুন'),f);
     });
   });
-  /* "ক্লাস/নোটের লিংক" পেজের দাখিল ও আলিম বাটন */
+  /* দাখিল ও আলিম — দুই পেজেই একই দুটি বাটন */
   const top=$('v-admin-'+(isC?'classes':'notes')).querySelector('.adm-only');
-  const d=el('div');d.style.cssText='display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px';
-  const dk=el('button','btn','দাখিলের '+K.word+' যোগ করুন ↓');dk.type='button';dk.onclick=()=>top.querySelector('.sg').scrollIntoView({behavior:'smooth'});
-  const al=el('a','btn','আলিমের '+K.word+' যোগ করুন →');al.href='#'+K.admin;
-  d.append(dk,al);top.querySelector('.head').after(d);
+  [[top,false],[only,true]].forEach(([page,isAlim])=>{
+    const d=el('div');d.style.cssText='display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px';
+    [['দাখিলের ',false,'#admin-'+(isC?'classes':'notes')],['আলিমের ',true,'#'+K.admin]].forEach(([who,alim,href])=>{
+      const here=alim===isAlim,x=el(here?'button':'a','btn',who+K.word+' যোগ করুন '+(here?'↓':'→'));
+      if(here){x.type='button';x.onclick=()=>page.querySelector('.sg').scrollIntoView({behavior:'smooth'})}else x.href=href;
+      d.append(x);
+    });
+    page.querySelector('.head').after(d);
+  });
 });
 
 const fail=(e,w)=>{console.error(e);alert(e.code==='permission-denied'?w+' হয়নি। Firestore Rules আপডেট করে Publish করুন।':w+' হয়নি। আবার চেষ্টা করুন।')};
