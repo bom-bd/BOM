@@ -2150,5 +2150,76 @@ $('alx')&&($('alx').onclick=async()=>{
 });
 })();
 </script>
+
+<!-- ===== আলিম: বিষয়ভিত্তিক ক্লাস ও নোট ===== -->
+<style>
+#v-alim-classes .sg,#v-alim-notes .sg{max-width:760px;margin:0 auto 18px}#v-alim-classes .sg h3,#v-alim-notes .sg h3{color:var(--primary);margin-bottom:10px}
+#v-alim-classes .sg ul,#v-alim-notes .sg ul{list-style:none;padding:0}#v-alim-classes .sg li,#v-alim-notes .sg li{margin-bottom:7px;border-radius:12px;border:1px solid #e0a526;background:var(--surface)}
+#v-alim-classes .sg li a,#v-alim-notes .sg li a{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;color:var(--text);text-decoration:none}
+:root #v-alim-classes .sg li,:root #v-alim-notes .sg li{padding:0!important}
+:root:root:root #v-alim-classes .sg li{border:2px solid transparent!important;background:linear-gradient(100deg,transparent 40%,#f2c14e30 50%,transparent 60%) padding-box,linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--ga),#9a6b12,#e0a526,#fff0b0,#e0a526,#9a6b12,#e0a526,#fff0b0,#e0a526,#9a6b12) border-box!important;background-size:250% 100%,auto,auto!important;background-repeat:no-repeat!important;animation:gspin 4s linear infinite,bshine 6s ease-in-out infinite!important}
+</style>
+<script>
+(function(){
+const syl=document.getElementById('v-alim-syllabus');if(!syl||!window.firebase||!firebase.apps.length)return;
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const db=firebase.firestore(),ref=db.collection('extras').doc('alim');
+const KIND={c:['v-alim-classes','ক্লাস','#alim-classes'],n:['v-alim-notes','প্রিমিয়াম নোট','#alim-notes']};
+const subs={};let data=null,loading=false;
+Object.entries(KIND).forEach(([k,[lid,label,back]])=>{
+  const list=$(lid);if(!list)return;const wrap=list.querySelector('.wrap');
+  const old=list.querySelector('.grid');old&&old.remove();
+  let n=0,last=list;
+  syl.querySelectorAll('.sg').forEach(g=>{
+    const box=el('div','sg'),ul=el('ul');box.append(el('h3','',g.querySelector('h3').textContent),ul);
+    g.querySelectorAll('li').forEach(li=>{
+      const key=k+'-'+(++n),name=li.textContent.replace(/^[০-৯]+\.\s*/,'').trim(),a=el('a');
+      a.href='#alim-'+key;a.append(el('span','',li.textContent),el('span','','›'));const item=el('li');item.append(a);ul.append(item);
+      const v=el('div','bv');v.id='v-alim-'+key;const w=el('div','wrap');w.style.cssText='padding-top:30px;padding-bottom:20px';
+      const b=el('a','back','← বিষয় তালিকায় ফিরুন');b.href=back;const head=el('div','head');head.append(el('h2','',name),el('p','','আলিম '+label));
+      const body=el('div');w.append(b,head,body);v.append(w);last.after(v);last=v;
+      subs['#alim-'+key]={key,name,label,body};
+    });
+    wrap.append(box);
+  });
+});
+['admin-classes','admin-notes'].forEach(id=>{const box=$('v-'+id)&&$('v-'+id).querySelector('.adm-only');if(!box)return;
+  const a=el('a','btn',id==='admin-classes'?'আলিমের ক্লাস যোগ করুন →':'আলিমের নোট যোগ করুন →');a.href=id==='admin-classes'?'#alim-classes':'#alim-notes';
+  const d=el('div');d.style.cssText='text-align:center;margin-bottom:16px';d.append(a);box.querySelector('.head').after(d)});
+const has=c=>document.body.classList.contains(c);
+function lockCard(msg,btn){const c=el('div','card');c.style.cssText='max-width:760px;margin:0 auto 14px;text-align:center';c.append(el('p','',msg));
+  if(btn){const a=el('a','btn','⭐ প্রিমিয়াম প্যাকেজ নিন');a.href='#premium';c.append(a)}return c}
+function draw(){
+  const s=subs[location.hash];if(!s)return;const b=s.body,adm=has('adm');
+  if(!adm&&!has('pa')){b.replaceChildren(lockCard('🔒 দেখতে আলিম প্রিমিয়াম লাগবে',true));return}
+  if(!data){b.replaceChildren(lockCard('লোড হচ্ছে…'));if(!loading){loading=true;ref.get().then(d=>{data=d.data()||{};loading=false;draw()}).catch(e=>{console.error(e);loading=false;b.replaceChildren(lockCard('লোড করা যায়নি, রিফ্রেশ করুন'))})}return}
+  b.replaceChildren();
+  const items=data[s.key]||[];
+  if(!items.length)b.append(lockCard('শীঘ্রই যোগ করা হবে'));
+  items.forEach(it=>{
+    const c=el('div','card batch');c.style.cssText='max-width:760px;margin:0 auto 14px';
+    const a=el('a','btn','লোড হচ্ছে…');a.target='_blank';a.rel='noopener';c.append(el('h3','',it.t),a);
+    db.collection('notes').doc(it.id).get().then(d=>{const u=d.exists&&d.data().url;if(u&&/^https?:\/\//i.test(u)){a.href=u;a.textContent='দেখুন →'}else a.textContent='শীঘ্রই'}).catch(e=>{console.error(e);a.textContent='লোড করা যায়নি'});
+    if(adm){const x=el('button','btn o','🗑 মুছুন');x.type='button';x.style.marginLeft='8px';
+      x.onclick=()=>{if(!confirm('"'+it.t+'" মুছে ফেলবেন?'))return;const w=db.batch();w.set(ref,{[s.key]:firebase.firestore.FieldValue.arrayRemove(it)},{merge:true});w.delete(db.collection('notes').doc(it.id));
+        w.commit().then(()=>{data[s.key]=data[s.key].filter(y=>y.id!==it.id);draw()}).catch(e=>alert('মোছা যায়নি: '+e.code))};c.append(x)}
+    b.append(c);
+  });
+  if(adm){
+    const f=el('div','card'),t=el('input','ai'),u=el('input','ai'),go=el('button','btn','➕ যোগ করুন');
+    f.style.cssText='max-width:760px;margin:20px auto 0';t.placeholder='শিরোনাম';t.maxLength=120;u.placeholder='https://... লিংক';u.inputMode='url';go.type='button';
+    go.onclick=()=>{const title=t.value.trim(),url=u.value.trim();if(!title||!/^https?:\/\/\S+$/i.test(url)){alert('শিরোনাম ও সঠিক লিংক দিন।');return}
+      go.disabled=true;const id='alim-'+s.key+'-'+Date.now().toString(36),it={id,t:title},w=db.batch();
+      w.set(db.collection('notes').doc(id),{url});w.set(ref,{[s.key]:firebase.firestore.FieldValue.arrayUnion(it)},{merge:true});
+      w.commit().then(()=>{(data[s.key]=data[s.key]||[]).push(it);draw()}).catch(e=>{go.disabled=false;alert('সেভ হয়নি: '+e.code)})};
+    f.append(el('b','','নতুন '+s.label+' যোগ করুন'),t,u,go);b.append(f);
+  }
+}
+addEventListener('hashchange',draw);
+let state='';new MutationObserver(()=>{const n=''+has('pa')+has('adm');if(n!==state){state=n;draw()}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+firebase.auth().onAuthStateChanged(()=>{data=null;draw()});
+route();draw();
+})();
+</script>
 </body>
 </html>
