@@ -650,7 +650,7 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 </div></div></div></div>
 <div class="bv" id="v-admin"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>🛠 অ্যাডমিন প্যানেল</h2><p>কী করতে চান?</p></div><div class="grid bg2"><a class="card batch" href="#admin-users"><span class="tag">অ্যাডমিন</span><h3>👥 ইউজার এক্সেস </h3><p>ইউজারকে প্রিমিয়াম এক্সেস দিন বা বন্ধ করুন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-classes"><span class="tag">অ্যাডমিন</span><h3>🎥 ক্লাসের লিংক <span class="acn" data-g="c"></span></h3><p>ক্লাসের শিরোনাম ও লিংক দিন বা বদলান</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-notes"><span class="tag">অ্যাডমিন</span><h3>📝 নোটের লিংক <span class="acn" data-g="n"></span></h3><p>নোটের শিরোনাম ও লিংক দিন বা বদলান</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-missions"><span class="tag">অ্যাডমিন</span><h3>🎯 দৈনিক মিশন</h3><p>নোটিফিকেশনে দেখানোর টাস্ক আগেই সেট করুন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-posts"><span class="tag">অ্যাডমিন</span><h3>📢 পোস্ট</h3><p>দাখিল, আলিম বা সবার জন্য পোস্ট দিন ও মতামত দেখুন</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a><a class="card batch" href="#admin-stats"><span class="tag">অ্যাডমিন</span><h3>📊 পরিসংখ্যান</h3><p>ব্যাচ ও মাদরাসা অনুযায়ী ইউজারের হিসাব</p><span class="wb" style="background:var(--primary)">খুলুন →</span></a></div></div></div></div>
 <div class="bv" id="v-admin-posts"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>📢 পোস্ট</h2><p>যাদের বেছে নেবেন, শুধু তারাই দেখতে পাবে</p></div>
-<div class="nrow"><small class="nl">পোস্টের লেখা</small><textarea class="ai" id="ptx" rows="4" maxlength="1000" placeholder="যেমন: সবাই কি ঠিকমতো চালাতে পারছেন, এক্সেস পাচ্ছেন?" style="width:100%;resize:vertical;font:inherit"></textarea><small class="nl">কারা দেখবে</small><select class="ai" id="pau" style="width:100%"><option value="">— বেছে নিন —</option><option value="dakhil">দাখিল</option><option value="alim">আলিম</option><option value="all">সবাই</option></select><small class="nl">অপশন ১</small><input class="ai" id="po1" maxlength="40" value="হ্যাঁ"><small class="nl">অপশন ২</small><input class="ai" id="po2" maxlength="40" value="না"><small class="nl">মতামত না চাইলে দুটি অপশনই ফাঁকা রাখুন</small><button class="btn" type="button" id="pgo">পোস্ট করুন</button></div>
+<div class="nrow"><small class="nl">পোস্টের লেখা</small><textarea class="ai" id="ptx" rows="4" maxlength="1000" placeholder="যেমন: সবাই কি ঠিকমতো চালাতে পারছেন, এক্সেস পাচ্ছেন?" style="width:100%;resize:vertical;font:inherit"></textarea><small class="nl">কারা দেখবে</small><select class="ai" id="pau" style="width:100%"><option value="">— বেছে নিন —</option><option value="dakhil">দাখিল</option><option value="alim">আলিম</option><option value="all">সবাই</option></select><small class="nl">অপশন ১</small><input class="ai" id="po1" maxlength="40" value="হ্যাঁ"><small class="nl">অপশন ২</small><input class="ai" id="po2" maxlength="40" value="না"><small class="nl">মতামত না চাইলে দুটি অপশনই ফাঁকা রাখুন</small><button class="btn" type="button" id="pgo">পোস্ট করুন</button> <button class="btn o" type="button" id="pcx" style="display:none">বাতিল</button></div>
 <h3 class="gh">আগের পোস্ট</h3><div id="pal"></div></div></div></div>
 <div class="bv" id="v-admin-stats"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>📊 পরিসংখ্যান</h2><p>কতজন জইন করেছে</p></div><div class="ab"><h3 style="margin-bottom:10px">মোট হিসাব</h3><div id="ast" class="ast" style="white-space:pre-line;line-height:2"></div><button class="btn o" type="button" id="asr" style="margin-top:8px">🔄 রিফ্রেশ</button></div>
 <style>.own-only{display:none}body.own .own-only{display:block}</style>
@@ -2362,6 +2362,7 @@ function drawAdmin(){
     if(p.opts&&p.opts.length){
       const r=el('button','btn','📊 ফলাফল দেখুন');r.type='button';r.onclick=()=>result(p,r);row.append(r);
     }
+    const ed=el('button','btn o','✏️ সংশোধন');ed.type='button';ed.onclick=()=>edit(p);row.append(ed);
     const d=el('button','btn o','🗑 মুছুন');d.type='button';d.onclick=()=>remove(p,d);row.append(d);c.append(row);
     const v=res[p.id];
     if(v)p.opts.forEach((o,i)=>{
@@ -2378,6 +2379,19 @@ async function result(p,b){
   try{const s=await col.doc(p.id).collection('votes').get(),a=[];s.forEach(d=>a.push(d.data()));res[p.id]=a;drawAdmin()}
   catch(e){console.error(e);b.disabled=false;alert('ফলাফল আনা যায়নি: '+(e.code||''))}
 }
+/* সংশোধন: ওপরের ফরমেই পোস্টটা বসে যায় */
+let editing=null;
+function edit(p){
+  editing=p;
+  $('ptx').value=p.text;$('pau').value=p.aud;$('po1').value=(p.opts||[])[0]||'';$('po2').value=(p.opts||[])[1]||'';
+  $('pgo').textContent='আপডেট করুন';$('pcx').style.display='';
+  $('ptx').scrollIntoView({behavior:'smooth',block:'center'});$('ptx').focus({preventScroll:true});
+}
+function clearForm(){
+  editing=null;$('ptx').value='';$('pau').value='';$('po1').value='হ্যাঁ';$('po2').value='না';
+  $('pgo').textContent='পোস্ট করুন';$('pcx').style.display='none';
+}
+$('pcx').onclick=clearForm;
 async function remove(p,b){
   if(!confirm('পোস্টটি মতামতসহ মুছে ফেলবেন?'))return;
   b.disabled=true;
@@ -2385,7 +2399,7 @@ async function remove(p,b){
     const s=await col.doc(p.id).collection('votes').get(),docs=[];s.forEach(d=>docs.push(d.ref));
     for(let i=0;i<docs.length;i+=400){const w=db.batch();docs.slice(i,i+400).forEach(r=>w.delete(r));await w.commit()}
     await col.doc(p.id).delete();
-    posts=posts.filter(x=>x.id!==p.id);delete res[p.id];draw();
+    posts=posts.filter(x=>x.id!==p.id);delete res[p.id];if(editing&&editing.id===p.id)clearForm();draw();
   }catch(e){console.error(e);b.disabled=false;alert('মোছা যায়নি: '+(e.code||''))}
 }
 
@@ -2396,8 +2410,10 @@ $('pgo').onclick=async()=>{
   if(opts.length===1){alert('দুটি অপশনই লিখুন, অথবা দুটিই ফাঁকা রাখুন');return}
   b.disabled=true;
   try{
-    await col.add({text,aud,opts,at:Date.now()});
-    $('ptx').value='';$('pau').value='';alert('✅ পোস্ট হয়েছে');await load();
+    const old=editing;
+    if(old)await col.doc(old.id).set({text,aud,opts,at:old.at});
+    else await col.add({text,aud,opts,at:Date.now()});
+    clearForm();alert(old?'✅ সংশোধন হয়েছে':'✅ পোস্ট হয়েছে');await load();
   }catch(e){console.error(e);alert(e.code==='permission-denied'?'পোস্ট হয়নি। Firestore Rules আপডেট করে Publish করুন।':'পোস্ট হয়নি। আবার চেষ্টা করুন।')}
   b.disabled=false;
 };
