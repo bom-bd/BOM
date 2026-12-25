@@ -649,14 +649,11 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 <style>.own-only{display:none}body.own .own-only{display:block}</style>
 <div class="ab own-only" id="modbox"><h3 style="margin-bottom:10px">🛡 মডারেটর</h3><input class="ai" id="modin" placeholder="মোবাইল নম্বর বা জিমেইল" style="width:100%;margin-bottom:8px"><button class="btn" type="button" id="modadd">➕ মডারেটর যোগ করুন</button><p id="modmsg" style="margin:8px 0;color:var(--muted)"></p><div id="modlist"></div></div>
 <div class="ab" id="mdx"><h3 style="margin-bottom:10px">🏫 মাদরাসা অনুযায়ী ইউজার</h3>
-<input class="ai" id="usq" placeholder="মোবাইল নম্বর বা জিমেইল দিয়ে খুঁজুন" autocomplete="off" style="width:100%;margin-bottom:8px">
-<button class="btn" type="button" id="usb" style="margin-bottom:8px">🔍 ইউজার খুঁজুন</button><div id="usr" style="margin-bottom:12px"></div>
 <button class="btn" type="button" id="mxl">📊 হিসাব দেখুন</button><small id="mxm" style="display:block;margin:6px 0;color:var(--muted)">চাপলে সব ইউজারের তথ্য একবার লোড হবে (যত ইউজার, তত রিড)।</small>
 <div id="mxf" style="display:none"><select class="ai" id="mx0"></select><select class="ai" id="mx1"></select><select class="ai" id="mx2"></select><select class="ai" id="mx3"></select><input class="ai" id="mxq" placeholder="অথবা শুধু মাদরাসার নাম লিখে খুঁজুন"><h3 id="mxt" style="margin:10px 0"></h3><div id="mxg" style="margin-bottom:10px"></div><div id="mxr"></div></div></div>
 </div></div></div>
-<div class="bv" id="v-admin-users"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>👥 ইউজার এক্সেস</h2><p>ইউজারদের প্রিমিয়াম দিন বা বন্ধ করুন</p></div><div class="ab"><h3 style="margin-bottom:10px">ইউজার তালিকা</h3><div id="al"></div>
-<h3 style="margin:18px 0 8px">UID দিয়ে প্রিমিয়াম দিন</h3><input class="ai" id="au" placeholder="ইউজারের UID পেস্ট করুন"><select class="ai" id="aus"><option value="d">দাখিল প্রিমিয়াম</option><option value="a">আলিম প্রিমিয়াম</option><option value="da">দাখিল + আলিম</option></select><button class="btn" id="aub" type="button">প্রিমিয়াম দিন</button></div>
-</div></div></div>
+<div class="bv" id="v-admin-users"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>👥 ইউজার এক্সেস</h2></div><div class="ab" style="padding:14px"><input class="ai" id="usq" placeholder="মোবাইল নম্বর বা জিমেইল দিয়ে খুঁজুন" autocomplete="off" style="width:100%;margin-bottom:8px">
+<button class="btn" type="button" id="usb" style="margin-bottom:8px">🔍 ইউজার খুঁজুন</button><div id="usr" style="margin-bottom:12px"></div></div></div></div></div>
 <div class="bv" id="v-admin-missions"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>🎯 দৈনিক মিশন</h2><p>তারিখ বেছে টাস্ক লিখুন — সেই দিন ইউজারদের 🔔 নোটিফিকেশনে দেখাবে</p></div><div class="ab"><label for="msd" style="font-weight:700">যে তারিখে দেখাবে</label><input type="date" class="ai" id="msd" style="margin:6px 0"><small id="msh" style="display:block;margin-bottom:12px;color:var(--muted)"></small><div id="msr"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn o" id="msa">+ আরেকটি টাস্ক</button><button type="button" class="btn" id="mss">সেভ করুন</button><button type="button" class="btn o" id="msx">এই দিনের সব মুছুন</button></div></div><div class="ab"><h3 style="margin-bottom:10px">সেট করা মিশন (আজ ও আগামী দিন)</h3><div id="msl"></div></div></div></div></div>
 <div class="bv" id="v-admin-classes"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>🎥 দাখিলের ক্লাসের লিংক</h2><p>বিষয় বেছে নিন — ক্লাসের শিরোনাম ও লিংক এখানেই বদলানো যাবে</p></div><div class="sg"><h3>ভাষা ও সাহিত্য</h3><ul><li><a class="sl" href="#admin-c-1"><span>১. আরবি ১ম পত্র</span><span class="acn" data-v="v-admin-c-1"></span></a></li><li><a class="sl" href="#admin-c-2"><span>২. আরবি ২য় পত্র</span><span class="acn" data-v="v-admin-c-2"></span></a></li><li><a class="sl" href="#admin-c-3"><span>৩. বাংলা ১ম পত্র</span><span class="acn" data-v="v-admin-c-3"></span></a></li><li><a class="sl" href="#admin-c-4"><span>৪. বাংলা ২য় পত্র</span><span class="acn" data-v="v-admin-c-4"></span></a></li><li><a class="sl" href="#admin-c-5"><span>৫. ইংরেজি ১ম পত্র</span><span class="acn" data-v="v-admin-c-5"></span></a></li><li><a class="sl" href="#admin-c-6"><span>৬. ইংরেজি ২য় পত্র</span><span class="acn" data-v="v-admin-c-6"></span></a></li></ul></div><div class="sg"><h3>ইসলামি শিক্ষা</h3><ul><li><a class="sl" href="#admin-c-7"><span>৭. কুরআন মাজীদ ও তাজভীদ</span><span class="acn" data-v="v-admin-c-7"></span></a></li><li><a class="sl" href="#admin-c-8"><span>৮. হাদীস শরীফ</span><span class="acn" data-v="v-admin-c-8"></span></a></li><li><a class="sl" href="#admin-c-9"><span>৯. আকাইদ ও ফিকহ</span><span class="acn" data-v="v-admin-c-9"></span></a></li><li><a class="sl" href="#admin-c-10"><span>১০. ইসলামের ইতিহাস</span><span class="acn" data-v="v-admin-c-10"></span></a></li><li><a class="sl" href="#admin-c-11"><span>১১. মানতিক</span><span class="acn" data-v="v-admin-c-11"></span></a></li></ul></div><div class="sg"><h3>গণিত</h3><ul><li><a class="sl" href="#admin-c-12"><span>১২. গণিত</span><span class="acn" data-v="v-admin-c-12"></span></a></li><li><a class="sl" href="#admin-c-13"><span>১৩. উচ্চতর গণিত</span><span class="acn" data-v="v-admin-c-13"></span></a></li></ul></div><div class="sg"><h3>বিজ্ঞান</h3><ul><li><a class="sl" href="#admin-c-14"><span>১৪. পদার্থবিজ্ঞান</span><span class="acn" data-v="v-admin-c-14"></span></a></li><li><a class="sl" href="#admin-c-15"><span>১৫. রসায়ন</span><span class="acn" data-v="v-admin-c-15"></span></a></li><li><a class="sl" href="#admin-c-16"><span>১৬. জীববিজ্ঞান</span><span class="acn" data-v="v-admin-c-16"></span></a></li><li><a class="sl" href="#admin-c-17"><span>১৭. কৃষিশিক্ষা</span><span class="acn" data-v="v-admin-c-17"></span></a></li></ul></div><div class="sg"><h3>সাধারণ বিষয়</h3><ul><li><a class="sl" href="#admin-c-18"><span>১৮. তথ্য ও যোগাযোগ প্রযুক্তি</span><span class="acn" data-v="v-admin-c-18"></span></a></li></ul></div></div></div></div>
 <div class="bv" id="v-admin-notes"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#admin">← অ্যাডমিন প্যানেলে ফিরুন</a><div class="card adm-no" style="max-width:520px;margin:0 auto;text-align:center"><p>এই পেজ শুধু অ্যাডমিনের জন্য।</p></div><div class="adm-only"><div class="head"><h2>📝 দাখিলের নোটের লিংক</h2><p>বিষয় বেছে নিন — নোটের শিরোনাম ও লিংক এখানেই বদলানো যাবে</p></div><div class="sg"><h3>ভাষা ও সাহিত্য</h3><ul><li><a class="sl" href="#admin-n-1"><span>১. আরবি ১ম পত্র</span><span class="acn" data-v="v-admin-n-1"></span></a></li><li><a class="sl" href="#admin-n-2"><span>২. আরবি ২য় পত্র</span><span class="acn" data-v="v-admin-n-2"></span></a></li><li><a class="sl" href="#admin-n-3"><span>৩. বাংলা ১ম পত্র</span><span class="acn" data-v="v-admin-n-3"></span></a></li><li><a class="sl" href="#admin-n-4"><span>৪. বাংলা ২য় পত্র</span><span class="acn" data-v="v-admin-n-4"></span></a></li><li><a class="sl" href="#admin-n-5"><span>৫. ইংরেজি ১ম পত্র</span><span class="acn" data-v="v-admin-n-5"></span></a></li><li><a class="sl" href="#admin-n-6"><span>৬. ইংরেজি ২য় পত্র</span><span class="acn" data-v="v-admin-n-6"></span></a></li></ul></div><div class="sg"><h3>ইসলামি শিক্ষা</h3><ul><li><a class="sl" href="#admin-n-7"><span>৭. কুরআন মাজীদ ও তাজভীদ</span><span class="acn" data-v="v-admin-n-7"></span></a></li><li><a class="sl" href="#admin-n-8"><span>৮. হাদীস শরীফ</span><span class="acn" data-v="v-admin-n-8"></span></a></li><li><a class="sl" href="#admin-n-9"><span>৯. আকাইদ ও ফিকহ</span><span class="acn" data-v="v-admin-n-9"></span></a></li><li><a class="sl" href="#admin-n-10"><span>১০. ইসলামের ইতিহাস</span><span class="acn" data-v="v-admin-n-10"></span></a></li><li><a class="sl" href="#admin-n-11"><span>১১. মানতিক</span><span class="acn" data-v="v-admin-n-11"></span></a></li></ul></div><div class="sg"><h3>গণিত</h3><ul><li><a class="sl" href="#admin-n-12"><span>১২. গণিত</span><span class="acn" data-v="v-admin-n-12"></span></a></li><li><a class="sl" href="#admin-n-13"><span>১৩. উচ্চতর গণিত</span><span class="acn" data-v="v-admin-n-13"></span></a></li></ul></div><div class="sg"><h3>বিজ্ঞান</h3><ul><li><a class="sl" href="#admin-n-14"><span>১৪. পদার্থবিজ্ঞান</span><span class="acn" data-v="v-admin-n-14"></span></a></li><li><a class="sl" href="#admin-n-15"><span>১৫. রসায়ন</span><span class="acn" data-v="v-admin-n-15"></span></a></li><li><a class="sl" href="#admin-n-16"><span>১৬. জীববিজ্ঞান</span><span class="acn" data-v="v-admin-n-16"></span></a></li><li><a class="sl" href="#admin-n-17"><span>১৭. কৃষিশিক্ষা</span><span class="acn" data-v="v-admin-n-17"></span></a></li></ul></div><div class="sg"><h3>সাধারণ বিষয়</h3><ul><li><a class="sl" href="#admin-n-18"><span>১৮. তথ্য ও যোগাযোগ প্রযুক্তি</span><span class="acn" data-v="v-admin-n-18"></span></a></li></ul></div></div></div></div>
@@ -922,7 +919,7 @@ function addMod(){
 }
 $('modadd').onclick=addMod;
 function gate(u){
- [unsubU,unsubA,unsubN,unsubM].forEach(f=>f&&f());unsubU=unsubA=unsubN=unsubM=null;allUsers=[];uLast=null;uMore=false;uBusy=false;
+ [unsubU,unsubA,unsubN,unsubM].forEach(f=>f&&f());unsubU=unsubA=unsubN=unsubM=null;allUsers=[];
  const isA=!!u&&(u.uid===ADMIN_UID||window.modUid===u.uid),isOwn=!!u&&u.uid===ADMIN_UID;document.body.classList.toggle('own',isOwn);cu=u;ud=null;isAdm=isA;navPers();window.ebGate&&window.ebGate(u,isA);rvDirty=false;renderRv();$('dashLi').style.display=u?'':'none';
  document.body.classList.toggle('adm',isA);$('adminLi').style.display=isA?'':'none';
  if(!u){window.obHide&&window.obHide();window.bomTheme&&window.bomTheme.out();setPrem(false,false);return}
@@ -937,47 +934,6 @@ function gate(u){
  if(isOwn){loadMods();rvRefresh().catch(e=>console.error('রিভিউ সারাংশ আপডেট হয়নি',e))}
 }
 function who(x){let id=x.email||'';if(/@phone\.bom\.invalid$/.test(id))id=id.replace(/^88/,'').replace('@phone.bom.invalid','');return id}
-const UPAGE=10;let uLast=null,uMore=false,uBusy=false,uGen=0;const uAsc=()=>($('aso')||{}).value==='old';
-function loadUsers(reset,all){
- if(uBusy||!db)return;
- if(reset){allUsers=[];uLast=null;uMore=false}
- uBusy=true;
- let q=db.collection('users').orderBy('createdAt',uAsc()?'asc':'desc');
- const gen=uGen;
- if(uLast)q=q.startAfter(uLast);
- if(!all)q=q.limit(UPAGE);
- q.get().then(s=>{
-  if(gen!==uGen)return;
-  const seen=new Set(allUsers.map(x=>x.id));
-  s.docs.forEach(d=>{if(!seen.has(d.id))allUsers.push(Object.assign({id:d.id},d.data()))});
-  if(s.docs.length)uLast=s.docs[s.docs.length-1];
-  uMore=!all&&s.docs.length===UPAGE;
-  uBusy=false;renderUsers()
- }).catch(e=>{if(gen!==uGen)return;uBusy=false;console.error(e);renderUsers()})}
-
-function uCtl(box){
- const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
- const w=document.createElement('div');w.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px';
- const info=document.createElement('small');info.style.cssText='color:var(--muted);flex-basis:100%';
- const filtering=false;
- info.textContent=bn(allUsers.length)+' জন লোড হয়েছে'+(uMore?' (আরও আছে)':'')+(uMore&&filtering?' — খোঁজা/ফিল্টার শুধু লোড হওয়া ইউজারের মধ্যে চলছে':'');
- w.appendChild(info);
- const mk=(t,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn o';b.style.fontSize='14px';b.textContent=uBusy?'লোড হচ্ছে...':t;b.disabled=uBusy;b.onclick=fn;w.appendChild(b)};
- if(uMore){
-  mk('⬇ আরও '+bn(UPAGE)+' জন দেখান',()=>loadUsers(false));
-  mk('সবাইকে দেখান',()=>{if(confirm('সব ইউজার একসাথে লোড হবে — ইউজার বেশি হলে অনেক ডেটা রিড খরচ হবে। চালিয়ে যাবেন?'))loadUsers(false,true)})}
- mk('🔄 রিফ্রেশ',()=>{loadUsers(true);window.obStat&&window.obStat()});
- box.appendChild(w)}
-function renderUsers(){
- const q='',box=$('al');box.textContent='';
- const fc=($('afc')||{}).value||'',fb=($('afb')||{}).value||'';
- const list=allUsers.filter(x=>(!q||((x.name||'')+' '+who(x)+' '+x.id+' '+(x.mad||'')+' '+(x.dist||'')+' '+(x.thn||'')+' '+(x.div||'')+' '+(x.ph||'')).toLowerCase().includes(q))&&(!fc||(fc==='none'?!(window.obOK&&window.obOK(x)):x.cls===fc))&&(!fb||x.bat===fb)).sort((a,b)=>(uAsc()?-1:1)*(((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)));
- if(!list.length){const p=document.createElement('p');p.style.color='var(--muted)';p.textContent='কোনো ইউজার পাওয়া যায়নি।';box.appendChild(p);uCtl(box);return}
- list.forEach(x=>{const r=document.createElement('div');r.className='uacc';const l=document.createElement('div');
-  const b=document.createElement('b');b.textContent=x.name||'(নাম নেই)';const tg=document.createElement('span');const L=lv(x);tg.className='tg'+(L.d||L.a?' on':'');tg.textContent=lvT(L);b.appendChild(tg);
-  const sm=document.createElement('small');sm.textContent=(who(x)||x.id)+(x.ph&&x.ph!==who(x)?' · 📞 '+x.ph:'');const sp=document.createElement('small');sp.className='apr'+(window.obOK&&window.obOK(x)?'':' miss');sp.textContent=window.obLine?window.obLine(x):'';const jd=document.createElement('small');jd.textContent='🗓 অ্যাকাউন্ট খোলা: '+(x.createdAt&&x.createdAt.toDate?rvDT(x.createdAt.toDate()):'তথ্য নেই');l.append(b,jd,sm,sp);
-  r.append(l);box.appendChild(r)});uCtl(box)
-}
 function nbSet(ti,t){const r=ti.closest('.nrow'),b=r&&r.querySelector('b');if(b)b.textContent=(ti.dataset.ser?ti.dataset.ser+'. ':'')+(t||ti.dataset.def)}
 function admCounts(){const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),set=(sp,ins)=>{if(!ins.length){sp.textContent='';return}let f=0;ins.forEach(i=>{if(i.value.trim())f++});sp.textContent=bn(f)+'/'+bn(ins.length);sp.classList.toggle('full',f===ins.length)};
  document.querySelectorAll('.acn[data-v]').forEach(sp=>{const v=$(sp.dataset.v);set(sp,v?[...v.querySelectorAll('input[data-nid]')]:[])});
@@ -1023,10 +979,9 @@ function adminStart(){
  if(!adminBuilt){adminBuilt=true;
   
    
-  $('aub').onclick=()=>{const id=$('au').value.trim();if(!id)return;db.collection('users').doc(id).set({pDakhil:/d/.test($('aus').value),pAlim:/a/.test($('aus').value),premium:true},{merge:true}).then(()=>{$('au').value='';loadUsers(true);window.obStat&&window.obStat();alert('প্রিমিয়াম দেওয়া হয়েছে')}).catch(e=>alert('সংরক্ষণ হয়নি: '+e.code))};
   document.addEventListener('click',e=>{const b=e.target.closest('.nsv');if(!b)return;const id=b.dataset.id,i=$('ni-'+id),u=i.value.trim();if(u&&!/^https:\/\//.test(u))return alert('লিংক https:// দিয়ে শুরু হতে হবে');const ti=$('nt-'+id),tv=ti?ti.value.trim():'',data={url:u,title:tv&&tv!==ti.dataset.def?tv:firebase.firestore.FieldValue.delete()};db.collection('notes').doc(id).set(data,{merge:true}).then(()=>{alert('সেভ হয়েছে');admCounts()}).catch(er=>alert('সংরক্ষণ হয়নি: '+er.code))});
   document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('input[data-nid]'))admCounts()})}
- loadUsers(true);window.obStat&&window.obStat();
+ window.obStat&&window.obStat();
  unsubN=db.collection('notes').onSnapshot(s=>{s.forEach(d=>{(window.noteUrls=window.noteUrls||{})[d.id]=d.data().url||'';(window.noteTitles=window.noteTitles||{})[d.id]=d.data().title||'';const i=$('ni-'+d.id);if(i&&document.activeElement!==i)i.value=d.data().url||'';const ti=$('nt-'+d.id);if(ti&&document.activeElement!==ti){ti.value=d.data().title||'';nbSet(ti,ti.value)}});admCounts()},e=>console.error(e));
  msAdmin();
 }
