@@ -656,8 +656,8 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 <style>.own-only{display:none}body.own .own-only{display:block}</style>
 <div class="ab own-only" id="modbox"><h3 style="margin-bottom:10px">🛡 মডারেটর</h3><input class="ai" id="modin" placeholder="মোবাইল নম্বর বা জিমেইল" style="width:100%;margin-bottom:8px"><button class="btn" type="button" id="modadd">➕ মডারেটর যোগ করুন</button><p id="modmsg" style="margin:8px 0;color:var(--muted)"></p><div id="modlist"></div></div>
 <div class="ab" id="mdx"><h3 style="margin-bottom:10px">🏫 মাদরাসা অনুযায়ী ইউজার</h3>
-<button class="btn o" type="button" id="alx" style="margin-bottom:8px">📖 আলিমের ইউজারদের শুধু আলিম দিন</button>
-<button class="btn o" type="button" id="bfx" style="margin-bottom:8px">🛠 ভুল ব্যাচ → দাখিল ২৭ করুন</button><div id="bfb" style="margin-bottom:10px"></div>
+<input class="ai" id="usq" placeholder="মোবাইল নম্বর বা জিমেইল দিয়ে খুঁজুন" autocomplete="off" style="width:100%;margin-bottom:8px">
+<button class="btn" type="button" id="usb" style="margin-bottom:8px">🔍 ইউজার খুঁজুন</button><div id="usr" style="margin-bottom:12px"></div>
 <button class="btn" type="button" id="mxl">📊 হিসাব দেখুন</button><small id="mxm" style="display:block;margin:6px 0;color:var(--muted)">চাপলে সব ইউজারের তথ্য একবার লোড হবে (যত ইউজার, তত রিড)।</small>
 <div id="mxf" style="display:none"><select class="ai" id="mx0"></select><select class="ai" id="mx1"></select><select class="ai" id="mx2"></select><select class="ai" id="mx3"></select><input class="ai" id="mxq" placeholder="অথবা শুধু মাদরাসার নাম লিখে খুঁজুন"><h3 id="mxt" style="margin:10px 0"></h3><div id="mxg" style="margin-bottom:10px"></div><div id="mxr"></div></div></div>
 </div></div></div>
@@ -1869,7 +1869,7 @@ async function save(list,val){
     await b.commit();part.forEach(u=>Object.assign(u,val));
   }
 }
-$('bfx').onclick=async()=>{
+if($('bfx'))$('bfx').onclick=async()=>{
   const btn=$('bfx'),box=$('bfb'),db=firebase.firestore(),col=db.collection('users');
   btn.disabled=true;box.textContent='খোঁজা হচ্ছে…';
   try{
@@ -1906,7 +1906,7 @@ $('mxl').onclick=()=>{
 };
 [0,1,2,3].forEach(i=>$('mx'+i).onchange=()=>{shown=20;fill(i+1);render()});
 $('mxq').oninput=()=>{shown=20;render()};
-firebase.auth().onAuthStateChanged(()=>{rows=[];msel.clear();$('bfb').replaceChildren();$('mxg').replaceChildren();$('mxf').style.display='none';$('mxr').replaceChildren();$('mxm').textContent='চাপলে সব ইউজারের তথ্য একবার লোড হবে (যত ইউজার, তত রিড)।';$('mxl').textContent='📊 হিসাব দেখুন'});
+firebase.auth().onAuthStateChanged(()=>{rows=[];msel.clear();$('usr').replaceChildren();$('usq').value='';$('mxg').replaceChildren();$('mxf').style.display='none';$('mxr').replaceChildren();$('mxm').textContent='চাপলে সব ইউজারের তথ্য একবার লোড হবে (যত ইউজার, তত রিড)।';$('mxl').textContent='📊 হিসাব দেখুন'});
 })();
 </script>
 <script>
@@ -2445,5 +2445,48 @@ route();
 @media (prefers-reduced-motion:reduce){:root:not([data-theme="light"]) :is(.sg>ul>li,.sg>details,.sg .pl,.hk details,.az li,.uacc,.ab,.nrow,#v-missions .mp-it):not(#z#z){animation:none!important}}
 }
 </style>
+<style>
+/* ইউজার এক্সেস পেজ: বড় তালিকা-বাক্সের সোনালি বর্ডার বাদ */
+:root:root:root #v-admin-users .ab:not(#z#z){border:0!important;box-shadow:none!important;outline:0!important}
+:root:root:root #v-admin-users .ab:not(#z#z)::before{display:none!important}
+</style>
+<script>
+/* ===== মোবাইল নম্বর / জিমেইল দিয়ে ইউজার খুঁজে তথ্য সংশোধন ===== */
+(function(){
+const $=i=>document.getElementById(i),OWNER='bSDewGtl43Vbfh1x2YFY5PYWImv2';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+if(!$('usb'))return;
+const login=x=>String(x.email||'').replace(/^88(?=01\d{9}@phone)/,'').replace('@phone.bom.invalid','');
+function show(list){
+  const box=$('usr');box.replaceChildren();
+  if(!list.length){box.textContent='কোনো অ্যাকাউন্ট পাওয়া যায়নি।';return}
+  list.forEach(x=>{
+    const row=el('div','uacc'),info=el('div');
+    info.append(el('b','',x.name||'নাম নেই'),el('small','',login(x)||'—'),el('small','',[({dakhil:'দাখিল',alim:'আলিম'})[x.cls],x.bat,x.mad,x.dist].filter(Boolean).join(' · ')||'তথ্য অসম্পূর্ণ'));
+    row.append(info);
+    const me=firebase.auth().currentUser;
+    if(x.id!==OWNER||(me&&me.uid===OWNER)){const b=el('button','btn o','✏️ তথ্য সংশোধন');b.type='button';b.onclick=()=>window.admEdit(x,()=>show(list));row.append(b)}
+    box.append(row)});
+}
+async function find(){
+  let v=$('usq').value.trim().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+  const box=$('usr'),btn=$('usb');let tries;
+  if(v.includes('@'))tries=[['email',v.toLowerCase()]];
+  else{v=v.replace(/[\s-]/g,'').replace(/^(\+88|88)(?=01)/,'');
+    if(!/^01\d{9}$/.test(v)){box.textContent='১১ সংখ্যার মোবাইল নম্বর অথবা সম্পূর্ণ জিমেইল লিখুন।';return}
+    tries=[['email','88'+v+'@phone.bom.invalid'],['ph',v]]}
+  btn.disabled=true;box.textContent='খোঁজা হচ্ছে…';
+  try{
+    const col=firebase.firestore().collection('users'),found=new Map();
+    for(const [f,val] of tries)(await col.where(f,'==',val).limit(10).get()).docs.forEach(d=>found.set(d.id,Object.assign({},d.data(),{id:d.id})));
+    show([...found.values()]);
+  }catch(e){console.error(e);box.textContent=e.code==='resource-exhausted'?'আজকের Firebase ব্যবহারের সীমা শেষ হয়ে গেছে। পরে আবার চেষ্টা করুন।':'খোঁজা যায়নি ('+(e.code||'error')+')।'}
+  btn.disabled=false;
+}
+$('usb').onclick=find;
+$('usq').onkeydown=e=>{if(e.key==='Enter')find()};
+window.firebase&&firebase.apps&&firebase.apps.length&&firebase.auth().onAuthStateChanged(()=>{$('usr').replaceChildren();$('usq').value=''});
+})();
+</script>
 </body>
 </html>
