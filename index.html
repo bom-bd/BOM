@@ -1230,7 +1230,7 @@ window.obStat=()=>{const el=$('ast');if(!el||!cu)return;
  .catch(e=>{console.error(e);const code=typeof e==='number'?e:((e&&e.code)||'');
   el.textContent='\u26a0\ufe0f \u09aa\u09b0\u09bf\u09b8\u0982\u0996\u09cd\u09af\u09be\u09a8 \u0986\u09a8\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf (\u09a4\u09cd\u09b0\u09c1\u099f\u09bf: '+(code||'?')+') ';
   const bt=document.createElement('button');bt.type='button';bt.className='btn o';bt.style.cssText='font-size:13px;padding:4px 10px';bt.textContent='\u0997\u09c1\u09a8\u09c7 \u09a6\u09c7\u0996\u09c1\u09a8 (\u09b8\u09ac \u0987\u0989\u099c\u09be\u09b0 \u09aa\u09a1\u09bc\u09be \u09b9\u09ac\u09c7)';
-  bt.onclick=()=>{if(!confirm('\u09b8\u09ac \u0987\u0989\u099c\u09be\u09b0\u09c7\u09b0 \u09a1\u09c7\u099f\u09be \u098f\u0995\u09ac\u09be\u09b0 \u09aa\u09a1\u09bc\u09be \u09b9\u09ac\u09c7 \u2014 \u0987\u0989\u099c\u09be\u09b0 \u09af\u09a4, \u09a4\u09be\u09b0 \u09b8\u09ae\u09be\u09a8 \u09b0\u09bf\u09a1 \u0996\u09b0\u099a \u09b9\u09ac\u09c7\u0964 \u099a\u09be\u09b2\u09bf\u09af\u09bc\u09c7 \u09af\u09be\u09ac\u09c7\u09a8?'))return;bt.disabled=true;
+  bt.onclick=()=>{if(!confirm('\u09b8\u09ac \u0987\u0989\u099c\u09be\u09b0\u09c7\u09b0 \u09a1\u09c7\u099f\u09be \u098f\u0995\u09ac\u09be\u09b0 \u09aa\u09a1\u09bc\u09be \u09b9\u09ac\u09c7 \u2014 \u0987\u0989\u099c\u09be\u09b0 \u09af\u09a4, \u09a4\u09be\u09b0 \u09b8\u09ae\u09be\u09a8 \u09b0\u09bf\u09a1 \u0996\u09b0\u099a \u09b9\u09ac\u09c7\u0964 \u099a\u09be\u09b2\u09bf\u09af\u09bc\u09c7 \u09af\u09be\u09ac\u09c7\u09a8?'))return;if(!window.countLimit())return;bt.disabled=true;
    db.collection('users').get().then(sn=>{let n=0,d27=0,d28=0,a27=0,a28=0,pr=0;sn.forEach(d=>{const x=d.data();n++;if(x.cls==='dakhil'&&x.bat==='27')d27++;else if(x.cls==='dakhil'&&x.bat==='28')d28++;else if(x.cls==='alim'&&x.bat==='27')a27++;else if(x.cls==='alim'&&x.bat==='28')a28++;if(x.premium===true)pr++});
     el.textContent='মোট '+bnD(n)+' জন\nদাখিল ২৭: '+bnD(d27)+'\nদাখিল ২৮: '+bnD(d28)+'\nআলিম ২৭: '+bnD(a27)+'\nআলিম ২৮: '+bnD(a28)+'\nতথ্য দেয়নি: '+bnD(Math.max(0,n-d27-d28-a27-a28))+'\nপ্রিমিয়াম ইউজার: '+bnD(pr)},er=>{el.textContent='\u26a0\ufe0f \u0997\u09a3\u09a8\u09be \u09b9\u09af\u09bc\u09a8\u09bf (\u09a4\u09cd\u09b0\u09c1\u099f\u09bf: '+((er&&er.code)||'?')+')'})};
   el.appendChild(bt)})};
@@ -1721,6 +1721,20 @@ on.onclick=()=>{
 
 <!-- ===== মাদরাসা অনুযায়ী হিসাব (অ্যাডমিন) ===== -->
 <script>
+/* সব ইউজার লোড করার বাটন (হিসাব দেখুন / গুনে দেখুন): এই ডিভাইসে দিনে সর্বোচ্চ ৫ বার */
+window.countLimit=(function(){
+  const MAX=5,KEY='bomCountClicks';let mem=null;
+  return function(){
+    const d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+    let x=mem;try{x=JSON.parse(localStorage.getItem(KEY))||mem}catch(e){}
+    if(!x||x.day!==day)x={day:day,n:0};
+    if(x.n>=MAX){alert('আজ ৫ বার দেখা হয়ে গেছে। আগামীকাল আবার চেষ্টা করুন।');return false}
+    x.n++;mem=x;try{localStorage.setItem(KEY,JSON.stringify(x))}catch(e){}
+    return true;
+  };
+})();
+</script>
+<script>
 (function(){
 if(!window.firebase||!firebase.apps.length)return;
 const $=i=>document.getElementById(i);if(!$('mxl'))return;
@@ -1835,6 +1849,7 @@ if($('bfx'))$('bfx').onclick=async()=>{
 $('asr').onclick=()=>window.obStat&&window.obStat();
 addEventListener('hashchange',()=>{if(location.hash==='#admin-stats')window.obStat&&window.obStat()});
 $('mxl').onclick=()=>{
+  if(!window.countLimit())return;
   const b=$('mxl');b.disabled=true;$('mxm').textContent='লোড হচ্ছে...';
   firebase.firestore().collection('users').get().then(s=>{
     rows=s.docs.map(d=>Object.assign(d.data(),{_id:d.id}));msel.clear();shown=20;fill(0);render();$('mxf').style.display='block';
