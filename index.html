@@ -2488,5 +2488,12 @@ $('usq').onkeydown=e=>{if(e.key==='Enter')find()};
 window.firebase&&firebase.apps&&firebase.apps.length&&firebase.auth().onAuthStateChanged(()=>{$('usr').replaceChildren();$('usq').value=''});
 })();
 </script>
+<style>
+/* আলোর ঝলক: না থেমে মসৃণভাবে চলবে */
+@keyframes csmooth{from{left:-45%}to{left:105%}}
+:root:root:root:root .card::after,:root:root:root:root #cdb .cdc::after,:root:root:root:root #tmt .tmi::after{top:0!important;bottom:0!important;width:40%!important;transform:none!important;background:linear-gradient(110deg,transparent,#ffffff18,transparent)!important;animation:csmooth 3.5s linear infinite!important}
+:root[data-theme="light"]:root:root:root .card::after,:root[data-theme="light"]:root:root:root #cdb .cdc::after,:root[data-theme="light"]:root:root:root #tmt .tmi::after{background:linear-gradient(110deg,transparent,#f2c14e40,transparent)!important}
+@media (prefers-reduced-motion:reduce){:root:root:root:root .card::after,:root:root:root:root #cdb .cdc::after,:root:root:root:root #tmt .tmi::after{display:none!important}}
+</style>
 </body>
 </html>
