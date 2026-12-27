@@ -606,8 +606,9 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 <div class="bv" id="v-login"><div class="wrap" style="padding-top:30px;padding-bottom:30px"><a class="back" href="#">← হোমে ফিরুন</a>
 <div class="card lgc">
 <div id="lout">
+<div class="lgh"><i class="lg" role="img" aria-label="BOM লোগো"></i><h2>আসসালামু আলাইকুম</h2><p>Bangladesh Online Madrasah-এ আপনাকে স্বাগতম</p></div>
 <div class="tabs"><button id="tl" class="on" type="button">লগইন</button><button id="ts" type="button">সাইন আপ</button></div>
-<button class="gbtn" id="gb" type="button"><b style="color:#4285f4">G</b> Google (জিমেইল) দিয়ে চালিয়ে যান</button>
+<button class="gbtn" id="gb" type="button"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="20" height="20" onerror="this.remove()"> Google (জিমেইল) দিয়ে চালিয়ে যান</button>
 <div class="or">অথবা মোবাইল নম্বর দিয়ে</div>
 <div id="fn" style="display:none"><label class="fld"><span>আপনার নাম</span><input id="nm" autocomplete="name"></label></div>
 <label class="fld"><span>মোবাইল নম্বর</span><input id="ph" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel"></label>
@@ -2384,6 +2385,31 @@ window.firebase&&firebase.apps&&firebase.apps.length&&firebase.auth().onAuthStat
 @media not all and (prefers-color-scheme:dark){
 :root:not([data-theme="dark"]):root:root :is(#v-dakhil-marks,#v-alim-marks):not(#z#z#z#z) .sg summary,:root:not([data-theme="dark"]):root:root :is(#v-dakhil-marks,#v-alim-marks):not(#z#z#z#z) .sg summary *,:root:not([data-theme="dark"]):root:root :is(#v-dakhil-marks,#v-alim-marks):not(#z#z#z#z) .sg summary::after,:root:not([data-theme="dark"]):root:root :is(#v-dakhil-marks,#v-alim-marks):not(#z#z#z#z) .sg li,:root:not([data-theme="dark"]):root:root :is(#v-dakhil-marks,#v-alim-marks):not(#z#z#z#z) .sg li *,:root:not([data-theme="dark"]):root:root :is(#v-dakhil-marks,#v-alim-marks):not(#z#z#z#z) .sg li::after,:root:not([data-theme="dark"]):root:root :is(#v-dakhil-marks,#v-alim-marks):not(#z#z#z#z) .sg .pl,:root:not([data-theme="dark"]):root:root :is(#v-dakhil-marks,#v-alim-marks):not(#z#z#z#z) .sg .pl *{color:#9a6700!important;-webkit-text-fill-color:#9a6700!important}
 }
+</style>
+<style>
+/* লগইন পেজের নতুন সাজ */
+#v-login .lgc{max-width:420px!important;padding:28px 20px 24px!important;border-radius:22px!important}
+#v-login .lgh{text-align:center;margin-bottom:20px}
+#v-login .lgh .lg{display:block;background-image:url(images/bom-img-1.webp);width:84px!important;height:84px!important;margin:0 auto 10px;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important}
+#v-login .lgh h2{font-size:22px;margin:0 0 4px;color:#f2c14e}
+#v-login .lgh p{font-size:13.5px;margin:0;color:var(--muted)}
+#v-login .tabs{display:flex;gap:6px;padding:5px;margin-bottom:18px;border:1px solid var(--border);border-radius:999px;background:#0000002e}
+#v-login .tabs button{flex:1;border:0!important;border-radius:999px!important;padding:10px!important;margin:0!important;background:transparent;color:var(--muted);font-family:inherit;font-weight:700;cursor:pointer}
+#v-login .tabs button.on{background:linear-gradient(135deg,#2fb87a,#17704a)!important;color:#fff!important;box-shadow:0 4px 12px #0005}
+#v-login #gb{background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0!important;border-radius:999px!important;padding:13px!important;box-shadow:0 3px 10px #0003}
+#v-login .or{display:flex;align-items:center;gap:10px;margin:18px 0;font-size:13px;color:var(--muted)}
+#v-login .or::before,#v-login .or::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#e0a52699,transparent)}
+#v-login .fld{display:block;margin-bottom:14px;text-align:left}
+#v-login .fld span{display:block;margin:0 0 6px 4px;font-size:14px}
+#v-login .fld input{width:100%;box-sizing:border-box;padding:13px 16px!important;font-size:16px;font-family:inherit;border-radius:14px!important;border:1px solid var(--border)!important;background:#00000033!important;color:var(--text)!important;outline:0;transition:border-color .2s,box-shadow .2s}
+#v-login .fld input:focus{border-color:#e0a526!important;box-shadow:0 0 0 3px #e0a52640}
+#v-login #sb{border:0!important;border-radius:999px!important;padding:14px!important;font-size:17px;font-weight:700;color:#1d1400!important;background:linear-gradient(135deg,#fbe08a,#e0a526)!important;box-shadow:0 8px 20px #e0a52640}
+#v-login #sb:active,#v-login #gb:active{transform:scale(.98)}
+:root[data-theme="light"] #v-login .lgh h2{color:#0f5c3c}
+:root[data-theme="light"] #v-login .tabs,:root[data-theme="light"] #v-login .fld input{background:#0f3d280a!important}
+@media not all and (prefers-color-scheme:dark){
+:root:not([data-theme="dark"]) #v-login .lgh h2{color:#0f5c3c}
+:root:not([data-theme="dark"]) #v-login .tabs,:root:not([data-theme="dark"]) #v-login .fld input{background:#0f3d280a!important}}
 </style>
 </body>
 </html>
