@@ -938,7 +938,7 @@ function gate(u){
 }
 function who(x){let id=x.email||'';if(/@phone\.bom\.invalid$/.test(id))id=id.replace(/^88/,'').replace('@phone.bom.invalid','');return id}
 function nbSet(ti,t){const r=ti.closest('.nrow'),b=r&&r.querySelector('b');if(b)b.textContent=(ti.dataset.ser?ti.dataset.ser+'. ':'')+(t||ti.dataset.def)}
-function admCounts(){const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),set=(sp,ins)=>{if(!ins.length){sp.textContent='';return}let f=0;ins.forEach(i=>{if(i.value.trim())f++});sp.textContent=bn(f)+'/'+bn(ins.length);sp.classList.toggle('full',f===ins.length)};
+function admCounts(){const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),set=(sp,ins)=>{if(!ins.length||!window.nReady){sp.textContent='';return}let f=0;ins.forEach(i=>{if(i.value.trim())f++});sp.textContent=bn(f)+'/'+bn(ins.length);sp.classList.toggle('full',f===ins.length)};
  document.querySelectorAll('.acn[data-v]').forEach(sp=>{const v=$(sp.dataset.v);set(sp,v?[...v.querySelectorAll('input[data-nid]')]:[])});
  document.querySelectorAll('.acn[data-g]').forEach(sp=>set(sp,[...document.querySelectorAll('input[data-g="'+sp.dataset.g+'"]')]));
  document.querySelectorAll('.nrow').forEach(r=>{const i=r.querySelector('input[data-nid]');r.classList.toggle('ok',!!(i&&i.value.trim()))})}
@@ -1004,8 +1004,8 @@ function notePublish(b){b.disabled=true;
   const w=db.batch();['dakhil','alim'].forEach(k=>w.set(db.collection('stats').doc('notes-'+k),{links:m[k],at:Date.now()}));return w.commit()})
  .then(()=>alert('রিফ্রেশ হয়েছে — এখন সবাই দেখতে পাবে')).catch(e=>alert('রিফ্রেশ হয়নি: '+(e.code||''))).finally(()=>{b.disabled=false})}
 /* অ্যাডমিন: পুরো notes শুধু অ্যাডমিন পেজ খুললে পড়া হয় */
-function nListen(){if(unsubN||!isAdm||!db||location.hash.indexOf('#admin')!==0)return;
- unsubN=db.collection('notes').onSnapshot(s=>{s.forEach(d=>{(window.noteUrls=window.noteUrls||{})[d.id]=d.data().url||'';(window.noteTitles=window.noteTitles||{})[d.id]=d.data().title||'';const i=$('ni-'+d.id);if(i&&document.activeElement!==i)i.value=d.data().url||'';const ti=$('nt-'+d.id);if(ti&&document.activeElement!==ti){ti.value=d.data().title||'';nbSet(ti,ti.value)}});admCounts()},e=>console.error(e));
+function nListen(){if(unsubN||!isAdm||!db||!/^#admin-(classes|notes|alim-|c-|n-)/.test(location.hash))return;
+ unsubN=db.collection('notes').onSnapshot(s=>{window.nReady=true;s.forEach(d=>{(window.noteUrls=window.noteUrls||{})[d.id]=d.data().url||'';(window.noteTitles=window.noteTitles||{})[d.id]=d.data().title||'';const i=$('ni-'+d.id);if(i&&document.activeElement!==i)i.value=d.data().url||'';const ti=$('nt-'+d.id);if(ti&&document.activeElement!==ti){ti.value=d.data().title||'';nbSet(ti,ti.value)}});admCounts()},e=>console.error(e));
 }
 addEventListener('hashchange',()=>nListen());
 function adminStart(){
