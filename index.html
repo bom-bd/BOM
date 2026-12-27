@@ -805,7 +805,7 @@ const sig=()=>{let h=5381;const t=MS.map(x=>x.t+'~'+(x.d||'')).join('|');for(let
 function msTxt(p,t){const re=/https:\/\/[^\s]+/g;let i=0,m;while((m=re.exec(t))){if(m.index>i)p.appendChild(document.createTextNode(t.slice(i,m.index)));const a=document.createElement('a');a.href=m[0];a.target='_blank';a.rel='noopener';a.textContent=m[0].length>40?m[0].slice(0,38)+'…':m[0];p.appendChild(a);i=m.index+m[0].length}if(i<t.length)p.appendChild(document.createTextNode(t.slice(i)))}
 function msCard(){const cd=mk('div','nfc ms'),h=mk('h5','','🎯 আজকের মিশন');h.appendChild(mk('small','',fd(new Date(),{day:'numeric',month:'long',weekday:'long'})));cd.appendChild(h);
  MS.forEach((x,i)=>{const b=mk('div','nft'),hd=mk('div','nfh');hd.append(mk('span','nfk m',bn(i+1)),mk('b','',x.t));b.appendChild(hd);if(x.d){const p=mk('p','nfn');msTxt(p,x.d);b.appendChild(p)}cd.appendChild(b)});return cd}
-window.nfMissions=function(it){MS=(Array.isArray(it)?it:[]).filter(x=>x&&typeof x.t==='string'&&x.t.trim()).slice(0,20).map(x=>({t:x.t.slice(0,120),d:typeof x.d==='string'?x.d.slice(0,300):''}));nfBadge()};
+window.nfMissions=function(it){MS=(Array.isArray(it)?it:[]).filter(x=>x&&typeof x.t==='string'&&x.t.trim()&&(!window.msFor||window.msFor(x))).slice(0,20).map(x=>({t:x.t.slice(0,120),d:typeof x.d==='string'?x.d.slice(0,300):''}));nfBadge()};
 function nfClose(){NP.hidden=true;NB.setAttribute('aria-expanded','false')}
 function nfFill(){NP.textContent='';
  const hd=mk('div','nfhd'),cl=mk('button','nfcl','✕');cl.type='button';cl.setAttribute('aria-label','বন্ধ করুন');cl.onclick=nfClose;hd.append(mk('b','','🔔 নোটিফিকেশন'),cl);NP.appendChild(hd);
@@ -923,14 +923,14 @@ function addMod(){
 $('modadd').onclick=addMod;
 function gate(u){
  [unsubU,unsubA,unsubN,unsubM].forEach(f=>f&&f());unsubU=unsubA=unsubN=unsubM=null;allUsers=[];
- const isA=!!u&&(u.uid===ADMIN_UID||window.modUid===u.uid),isOwn=!!u&&u.uid===ADMIN_UID;document.body.classList.toggle('own',isOwn);cu=u;ud=null;isAdm=isA;navPers();window.ebGate&&window.ebGate(u,isA);rvDirty=false;renderRv();$('dashLi').style.display=u?'':'none';
+ const isA=!!u&&(u.uid===ADMIN_UID||window.modUid===u.uid),isOwn=!!u&&u.uid===ADMIN_UID;document.body.classList.toggle('own',isOwn);cu=u;ud=null;isAdm=isA;msAud('');navPers();window.ebGate&&window.ebGate(u,isA);rvDirty=false;renderRv();$('dashLi').style.display=u?'':'none';
  document.body.classList.toggle('adm',isA);$('adminLi').style.display=isA?'':'none';
  if(!u){window.obHide&&window.obHide();window.bomTheme&&window.bomTheme.out();setPrem(false,false);return}
  window.bomTheme&&(window.bomTheme.was=true);
  const ref=db.collection('users').doc(u.uid);
  unsubU=ref.onSnapshot(s=>{
   if(!s.exists){ref.set({name:u.displayName||'',email:u.email||'',premium:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});setPrem(isA,isA);return}
-  const x=s.data();ud=x;freeDakhil(u,x,ref);navPers();window.bomTheme&&window.bomTheme.acct(x.theme);window.obCheck&&window.obCheck(u,x);renderDash();if(!x.name&&u.displayName)ref.update({name:u.displayName,email:u.email||''}).catch(()=>{});
+  const x=s.data();ud=x;if(isA||(x.cls||'')!==msCls)msAud(x.cls);freeDakhil(u,x,ref);navPers();window.bomTheme&&window.bomTheme.acct(x.theme);window.obCheck&&window.obCheck(u,x);renderDash();if(!x.name&&u.displayName)ref.update({name:u.displayName,email:u.email||''}).catch(()=>{});
   const L=lv(x);setPrem(L.d||isA,L.a||isA)
  },()=>setPrem(isA,isA));
  if(isA)adminStart();
@@ -942,22 +942,35 @@ function admCounts(){const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫�
  document.querySelectorAll('.acn[data-v]').forEach(sp=>{const v=$(sp.dataset.v);set(sp,v?[...v.querySelectorAll('input[data-nid]')]:[])});
  document.querySelectorAll('.acn[data-g]').forEach(sp=>set(sp,[...document.querySelectorAll('input[data-g="'+sp.dataset.g+'"]')]));
  document.querySelectorAll('.nrow').forEach(r=>{const i=r.querySelector('input[data-nid]');r.classList.toggle('ok',!!(i&&i.value.trim()))})}
+/* মিশন অডিয়েন্স: a = all (সবাই) / dakhil / alim। পুরোনো মিশনে a না থাকলে সবাই। */
+const MS_AUD={all:'সবাই',dakhil:'দাখিল',alim:'আলিম'};
+let msCls='',msToday=[],mpSnap=null;
+function msFor(x){return !x.a||x.a==='all'||isAdm||x.a===msCls}
+window.msFor=msFor;
+function msAud(c){msCls=c||'';window.nfMissions&&window.nfMissions(msToday);if(mpSnap&&location.hash==='#missions')mpLoad(true)}
+/* মিশন সারাংশ (stats/missions): দর্শক শুধু একটি ডকুমেন্ট পড়ে। অ্যাডমিন রিফ্রেশ দিলে নতুন করে তৈরি হয়। */
+const msSumRef=()=>db.collection('stats').doc('missions');
+function msPublish(b){b.disabled=true;
+ db.collection('missions').get({source:'server'}).then(q=>{const days={};q.forEach(d=>{const it=d.data().items;if(Array.isArray(it))days[d.id]=it});return msSumRef().set({days,at:Date.now()})})
+ .then(()=>alert('রিফ্রেশ হয়েছে — এখন সবাই দেখতে পাবে')).catch(e=>alert('রিফ্রেশ হয়নি: '+(e.code||''))).finally(()=>{b.disabled=false})}
 function msAdmin(){
  if(!msAdmin.done){msAdmin.done=true;
   const dI=$('msd'),R=$('msr');
   const hint=()=>{const k=dI.value,t=dayKey(),tm=dayKey(new Date(Date.now()+864e5));$('msh').textContent=!k?'':k===t?'আজকের তারিখ — সেভ করলেই এখনই নোটিফিকেশনে দেখাবে।':k===tm?'আগামীকাল — কাল (রাত ১২টার পর) থেকে ইউজারদের নোটিফিকেশনে দেখাবে।':k<t?'⚠ অতীতের তারিখ — এটা কেউ দেখবে না।':'এই তারিখ এলে ইউজারদের নোটিফিকেশনে দেখাবে।'};
   const num=()=>[...R.children].forEach((r,i)=>r.querySelector('b').textContent='টাস্ক '+bn(i+1));
-  const row=(t,d)=>{const r=document.createElement('div');r.className='mrow';const b=document.createElement('b');
+  const row=(t,d,au)=>{const r=document.createElement('div');r.className='mrow';const b=document.createElement('b');
    const a=document.createElement('input');a.className='ai ms-t';a.maxLength=120;a.placeholder='টাস্কের শিরোনাম (যেমন: আরবি ১ম পত্রের ২টি পাঠ শেষ করো)';a.value=t||'';
    const c=document.createElement('textarea');c.className='ai ms-d';c.rows=2;c.maxLength=300;c.placeholder='বিস্তারিত (ঐচ্ছিক) — চাইলে https:// লিংকও দিতে পারেন';c.value=d||'';
    const x=document.createElement('button');x.type='button';x.className='btn o';x.style.fontSize='14px';x.textContent='🗑 এই টাস্ক মুছুন';x.onclick=()=>{r.remove();num()};
-   r.append(b,a,c,x);R.appendChild(r);num()};
+   const g=document.createElement('select');g.className='ai ms-a';Object.entries(MS_AUD).forEach(([v,n])=>g.add(new Option('অডিয়েন্স: '+n,v)));g.value=MS_AUD[au]?au:'all';
+    r.append(b,g,a,c,x);R.appendChild(r);num()};
   const load=()=>{const k=dI.value;R.textContent='';hint();if(!k)return;
-   db.collection('missions').doc(k).get().then(s=>{if(dI.value!==k)return;const it=s.exists&&Array.isArray(s.data().items)?s.data().items:[];R.textContent='';if(it.length)it.forEach(x=>row(x.t,x.d));else row()}).catch(e=>{R.textContent='';row();console.error(e)})};
+   db.collection('missions').doc(k).get().then(s=>{if(dI.value!==k)return;const it=s.exists&&Array.isArray(s.data().items)?s.data().items:[];R.textContent='';if(it.length)it.forEach(x=>row(x.t,x.d,x.a));else row()}).catch(e=>{R.textContent='';row();console.error(e)})};
   dI.value=dayKey(new Date(Date.now()+864e5));dI.onchange=load;
-  $('msa').onclick=()=>row();
+  $('msa').onclick=()=>row();   {const rb=document.createElement('button');rb.type='button';rb.className='btn';rb.style.margin='0 0 12px';rb.textContent='🔄 রিফ্রেশ — সবার কাছে দেখান';rb.onclick=()=>msPublish(rb);$('msl').before(rb)}
+
   $('mss').onclick=()=>{const k=dI.value;if(!k)return alert('তারিখ বেছে নিন');
-   const items=[...R.querySelectorAll('.mrow')].map(r=>({t:r.querySelector('.ms-t').value.trim(),d:r.querySelector('.ms-d').value.trim()})).filter(x=>x.t);
+   const items=[...R.querySelectorAll('.mrow')].map(r=>({t:r.querySelector('.ms-t').value.trim(),d:r.querySelector('.ms-d').value.trim(),a:r.querySelector('.ms-a').value})).filter(x=>x.t);
    if(!items.length)return alert('কমপক্ষে একটি টাস্ক লিখুন');
    db.collection('missions').doc(k).set({items,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>alert('সেভ হয়েছে — '+k+' তারিখে দেখাবে')).catch(e=>alert('সংরক্ষণ হয়নি: '+e.code+(e.code==='permission-denied'?' (Firestore Rules-এ missions কালেকশনের অনুমতি দিন)':'')))};
   $('msx').onclick=()=>{const k=dI.value;if(!k||!confirm(k+' তারিখের সব মিশন মুছে ফেলবেন?'))return;db.collection('missions').doc(k).delete().then(()=>load()).catch(e=>alert('মোছা যায়নি: '+e.code))};
@@ -971,7 +984,7 @@ function msAdmin(){
   docs.forEach(d=>{const it=Array.isArray(d.data().items)?d.data().items:[],r=document.createElement('div');r.className='uacc';const l=document.createElement('div');
    const b=document.createElement('b');b.textContent=new Date(d.id+'T00:00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'long',weekday:'long'});
    const tg=document.createElement('span');tg.className='tg on';tg.textContent=bn(it.length)+' টি টাস্ক';b.appendChild(tg);
-   const sm=document.createElement('small');sm.textContent=it.map(x=>x.t).join(' • ');l.append(b,sm);
+   const sm=document.createElement('small');sm.textContent=it.map(x=>x.t+' ('+(MS_AUD[x.a]||MS_AUD.all)+')').join(' • ');l.append(b,sm);
    const bw=document.createElement('div');bw.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
    const e1=document.createElement('button');e1.type='button';e1.className='btn';e1.style.fontSize='14px';e1.textContent='সম্পাদনা';e1.onclick=()=>msAdmin.edit(d.id);
    const e2=document.createElement('button');e2.type='button';e2.className='btn o';e2.style.fontSize='14px';e2.textContent='মুছুন';e2.onclick=()=>{if(confirm(b.firstChild.textContent+' তারিখের মিশন মুছবেন?'))db.collection('missions').doc(d.id).delete().then(()=>{if($('msd').value===d.id)msAdmin.edit(d.id)}).catch(er=>alert('মোছা যায়নি: '+er.code))};
@@ -1153,8 +1166,8 @@ function startReviews(){
 }
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 let msUnsub=null,msKey=null;
-function startMissions(){const k=dayKey();if(k===msKey)return;msKey=k;if(msUnsub)msUnsub();window.nfMissions&&window.nfMissions([]);
- msUnsub=db.collection('missions').doc(k).onSnapshot(s=>{const it=s.exists&&Array.isArray(s.data().items)?s.data().items:[];window.nfMissions&&window.nfMissions(it)},e=>console.error(e))}
+function startMissions(){const k=dayKey();if(k===msKey)return;msKey=k;msToday=[];if(msUnsub)msUnsub();window.nfMissions&&window.nfMissions([]);
+ msUnsub=db.collection('missions').doc(k).onSnapshot(s=>{const it=s.exists&&Array.isArray(s.data().items)?s.data().items:[];msToday=it;window.nfMissions&&window.nfMissions(it)},e=>console.error(e))}
 if(db){startReviews();startMissions();setInterval(startMissions,60000)}
 /* ===== 🎯 মিশন পেজ =====
    ১ জানুয়ারি ২০২৭ থেকে শুরু। অ্যাডমিনের দেওয়া মিশন (Firestore 'missions', ডক আইডি = তারিখ) আজ পর্যন্ত যা এসেছে,
@@ -1164,15 +1177,15 @@ function mpBn(n){return String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮�
 function mpDate(k){const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2]).toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})}
 function mpText(p,t){const re=/https:\/\/[^\s]+/g;let i=0,m;while((m=re.exec(t))){if(m.index>i)p.appendChild(document.createTextNode(t.slice(i,m.index)));const a=document.createElement('a');a.href=m[0];a.target='_blank';a.rel='noopener noreferrer';a.textContent=m[0].length>40?m[0].slice(0,37)+'…':m[0];p.appendChild(a);i=m.index+m[0].length}if(i<t.length)p.appendChild(document.createTextNode(t.slice(i)))}
 function mpMsg(em,h,t){const b=$('mpb');if(!b)return;b.textContent='';const c=document.createElement('div'),e=document.createElement('span'),x=document.createElement('h3');c.className='mp-empty';e.className='em';e.textContent=em;x.textContent=h;c.append(e,x);if(t){const p=document.createElement('p');p.textContent=t;c.appendChild(p)}b.appendChild(c)}
-function mpLoad(){const b=$('mpb');if(!b)return;const today=dayKey();
+function mpLoad(reuse){const b=$('mpb');if(!b)return;const today=dayKey();
  if(today<MP_START){mpTok++;mpMsg('🚀','এখন কোনো মিশন নেই','মিশন '+mpDate(MP_START)+' থেকে শুরু হবে।');return}
  if(!db){mpMsg('⚠️','মিশন লোড করা যায়নি','ইন্টারনেট সংযোগ দেখে পেজটি রিফ্রেশ করুন।');return}
  const tok=++mpTok;mpMsg('⏳','লোড হচ্ছে...','');
- db.collection('missions').get().then(s=>{if(tok!==mpTok)return;const days=[];
-  s.forEach(d=>{const k=d.id,x=d.data();if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&k>=MP_START&&k<=today&&x&&Array.isArray(x.items))days.push([k,x.items])});
-  days.sort((p,q)=>p[0]<q[0]?-1:p[0]>q[0]?1:0);
+ (reuse===true&&mpSnap?Promise.resolve(mpSnap):msSumRef().get()).then(s=>{if(tok!==mpTok)return;mpSnap=s;const days=[];
+   Object.entries((s.exists&&s.data().days)||{}).forEach(([k,items])=>{if(k>=MP_START&&k<=today&&Array.isArray(items))days.push([k,items])});
+   days.sort((p,q)=>p[0]<q[0]?-1:p[0]>q[0]?1:0);
   const list=document.createElement('div');list.className='mp-list';let n=0;
-  days.forEach(dd=>dd[1].forEach(it=>{if(!it||typeof it.t!=='string'||!it.t.trim())return;n++;
+  days.forEach(dd=>dd[1].forEach(it=>{if(!it||typeof it.t!=='string'||!it.t.trim()||!msFor(it))return;n++;
    const c=document.createElement('div'),nb=document.createElement('div'),bd=document.createElement('div'),h=document.createElement('b'),dt=document.createElement('span');
    c.className='mp-it'+(dd[0]===today?' now':'');nb.className='mp-n';nb.textContent=mpBn(n);bd.className='mp-b';h.textContent=it.t.slice(0,120);bd.appendChild(h);
    if(typeof it.d==='string'&&it.d.trim()){const p=document.createElement('p');mpText(p,it.d.slice(0,300));bd.appendChild(p)}
