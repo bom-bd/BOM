@@ -1108,6 +1108,8 @@ function rvCard(r,admin){
  const st=document.createElement('div');st.className='rst';st.textContent=stars(r.rating);
  const p=document.createElement('p');p.style.cssText='color:var(--text);margin:6px 0';p.textContent='“'+r.text+'”';
  const w=document.createElement('div');w.className='rv';const av=document.createElement('span');av.className='av';av.textContent=(r.name||'শ').trim().charAt(0)||'শ';
+ if(r.photo){const im=new Image();im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover;display:block';
+  im.onload=()=>{av.textContent='';av.style.overflow='hidden';av.style.padding='0';av.append(im)};im.loading='eager';im.src=r.photo}
  const d=document.createElement('div');const b=document.createElement('b');b.textContent=r.name||'শিক্ষার্থী';const sm=document.createElement('small');sm.textContent=r.date;d.append(b,sm);w.append(av,d);
  c.append(st,p,w);
  if(admin){const x=document.createElement('button');x.type='button';x.className='btn o rvdel';x.textContent='🗑 মুছুন';
@@ -1116,7 +1118,7 @@ function rvCard(r,admin){
 let rvDst=null,rvTotal=null,rvAvg=null,rvUnsub=null,rvOwn=null,rvOwnUid=null,rvOwnUnsub=null;
 /* রিভিউয়ের সময়: তারিখ • ১২-ঘণ্টার সময় (AM/PM) */
 const rvDT=d=>{let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;return d.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})+' • '+bn(h)+':'+bn(String(d.getMinutes()).padStart(2,'0'))+' '+ap};
-const rvMap=d=>{const x=d.data({serverTimestamps:'estimate'});return {id:d.id,name:x.name,rating:Math.min(5,Math.max(1,x.rating|0)),text:x.text||'',date:x.createdAt?rvDT(x.createdAt.toDate()):'',ms:x.createdAt?x.createdAt.toMillis():0}};
+const rvMap=d=>{const x=d.data({serverTimestamps:'estimate'});return {id:d.id,name:x.name,rating:Math.min(5,Math.max(1,x.rating|0)),text:x.text||'',photo:x.photo||'',date:x.createdAt?rvDT(x.createdAt.toDate()):'',ms:x.createdAt?x.createdAt.toMillis():0}};
 /* মোট রিভিউ ও গড় রেটিং: সব রিভিউ ডাউনলোড না করে সার্ভার থেকে হিসাব */
 /* প্রতিটি স্টারের সংখ্যা: সার্ভারের count দিয়ে (সব রিভিউ ডাউনলোড না করে) */
 function rvDist(o){const u='https://firestore.googleapis.com/v1/projects/'+o.projectId+'/databases/(default)/documents:runAggregationQuery?key='+o.apiKey;
@@ -1180,13 +1182,20 @@ function renderRv(){
 }
 function drawStars(){const sp=$('sp');sp.textContent='';for(let k=1;k<=5;k++){const b=document.createElement('button');b.type='button';b.textContent=k<=rvStars?'★':'☆';b.setAttribute('aria-label',k+' স্টার');b.onclick=()=>{rvStars=k;rvDirty=true;drawStars()};sp.appendChild(b)}}
 function rmsg(t,ok){const m=$('rvm');m.textContent=t||'';m.className='rmsg '+(ok?'o':'e')}
+/* রিভিউর জন্য প্রোফাইল ছবির ছোট সংস্করণ (৬৪×৬৪) */
+function rvThumb(){const src=(ud&&ud.photo)||(cu&&cu.photoURL)||'';
+ const url=/^https:\/\//.test(src)&&src.length<1000?src:'';
+ if(src.indexOf('data:image/')!==0)return Promise.resolve(url);
+ return new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=64;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,64,64);const d=c.toDataURL('image/jpeg',.7);res(d.length<8000?d:'')}catch(e){res('')}};im.onerror=()=>res('');im.src=src})}
 function startReviews(){
  $('rvx').oninput=()=>{rvDirty=true};
  $('rvmore').onclick=()=>{rvShown+=10;rvListen()};
  $('rvb').onclick=()=>{if(!cu)return;const t=$('rvx').value.trim();
   if(!rvStars)return rmsg('স্টার বেছে নিন।');if(!t)return rmsg('কিছু মন্তব্য লিখুন।');
   $('rvb').disabled=true;
-  db.collection('reviews').doc(cu.uid).set({uid:cu.uid,name:(cu.displayName||'শিক্ষার্থী').slice(0,60),rating:rvStars,text:t.slice(0,300),createdAt:firebase.firestore.FieldValue.serverTimestamp()})
+  const rr=db.collection('reviews').doc(cu.uid),body={uid:cu.uid,name:(cu.displayName||'শিক্ষার্থী').slice(0,60),rating:rvStars,text:t.slice(0,300),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+  /* ছবিসহ অনুমতি না পেলে ছবি ছাড়াই সেভ */
+  rvThumb().then(ph=>ph?rr.set(Object.assign({photo:ph},body)).catch(e=>{if(e.code!=='permission-denied')throw e;return rr.set(body)}):rr.set(body))
   .then(()=>{rvDirty=false;rmsg('ধন্যবাদ! আপনার রিভিউ প্রকাশিত হয়েছে।',true)}).catch(e=>rmsg('সংরক্ষণ হয়নি: '+e.code)).finally(()=>$('rvb').disabled=false)};
  const sb=document.createElement('button');sb.type='button';sb.id='rvsync';sb.className='btn o';sb.textContent='🔄 রিভিউ সারাংশ আপডেট করুন';sb.style.display='none';
   sb.onclick=()=>{sb.disabled=true;rvRefresh(true).then(ok=>{if(ok)alert('আপডেট হয়েছে')}).catch(e=>alert('আপডেট হয়নি: '+(e.code||e))).finally(()=>sb.disabled=false)};
