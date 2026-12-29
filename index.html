@@ -549,8 +549,8 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 </div>
 <div class="head" style="margin-top:44px"><h2>অনলাইন ব্যাচ আসছে!</h2></div>
 <div class="grid g3">
-<a class="card batch" href="#dakhil-28"><span class="tag">দাখিল ২৮</span><h3>ক্লাস ৯–১০</h3><p>দাখিল পরীক্ষার পূর্ণ প্রস্তুতি</p></a>
-<a class="card batch" href="#alim-27"><span class="tag">আলিম ২৭</span><h3>ক্লাস ১১–১২</h3><p>আলিম পরীক্ষার পূর্ণ প্রস্তুতি</p></a>
+<a class="card batch soon" href="#batches" aria-haspopup="dialog"><span class="tag">দাখিল ২৮</span><h3>ক্লাস ৯–১০</h3><p>দাখিল পরীক্ষার পূর্ণ প্রস্তুতি</p></a>
+<a class="card batch soon" href="#batches" aria-haspopup="dialog"><span class="tag">আলিম ২৭</span><h3>ক্লাস ১১–১২</h3><p>আলিম পরীক্ষার পূর্ণ প্রস্তুতি</p></a>
 </div>
 </div></section>
 
@@ -2515,6 +2515,16 @@ addEventListener('hashchange',load);
 new MutationObserver((m)=>{if(m.some(r=>!/(^| )adm( |$)/.test(r.oldValue||'')))load()}).observe(document.body,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
 load();
 })();
+</script>
+<dialog id="soon" aria-labelledby="soon-t" style="margin:auto;width:min(320px,86vw);padding:24px 20px;text-align:center;border:2px solid var(--accent);border-radius:16px;background:var(--surface);color:var(--text)">
+<h3 id="soon-t" style="color:var(--accent);margin-bottom:8px"></h3>
+<p style="margin-bottom:16px">শীঘ্রই ভর্তি শুরু হবে</p>
+<form method="dialog"><button class="btn" type="submit">ঠিক আছে</button></form>
+</dialog>
+<script>
+(function(){var d=document.getElementById('soon');
+document.querySelectorAll('a.soon').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();document.getElementById('soon-t').textContent=a.querySelector('.tag').textContent;d.showModal()})});
+d.addEventListener('click',function(e){if(e.target===d)d.close()})})();
 </script>
 </body>
 </html>
