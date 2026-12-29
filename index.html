@@ -544,8 +544,8 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 <section id="batches"><div class="wrap">
 <div class="head"><h2>অনলাইন ব্যাচ চলছে!</h2><p>আজই আপনার আসন নিশ্চিত করুন</p></div>
 <div class="grid g3">
-<a class="card batch" href="#dakhil-27"><span class="tag">দাখিল</span><h3>ক্লাস ৯–১০</h3><p>দাখিল পরীক্ষার পূর্ণ প্রস্তুতি</p></a>
-<a class="card batch" href="#alim-27"><span class="tag">আলিম</span><h3>ক্লাস ১১–১২</h3><p>আলিম পরীক্ষার পূর্ণ প্রস্তুতি</p></a>
+<a class="card batch" href="#dakhil-27"><span class="tag">দাখিল ২৭</span><h3>ক্লাস ৯–১০</h3><p>দাখিল পরীক্ষার পূর্ণ প্রস্তুতি</p></a>
+<a class="card batch" href="#alim-28"><span class="tag">আলিম ২৮</span><h3>ক্লাস ১১–১২</h3><p>আলিম পরীক্ষার পূর্ণ প্রস্তুতি</p></a>
 </div>
 </div></section>
 
@@ -1110,7 +1110,7 @@ function rvCard(r,admin){
  const w=document.createElement('div');w.className='rv';const av=document.createElement('span');av.className='av';av.textContent=(r.name||'শ').trim().charAt(0)||'শ';
  if(r.photo){const im=new Image();im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover;display:block';
   im.onload=()=>{av.textContent='';av.style.overflow='hidden';av.style.padding='0';av.append(im)};im.loading='eager';im.src=r.photo}
- const d=document.createElement('div');const b=document.createElement('b');b.textContent=r.name||'শিক্ষার্থী';const sm=document.createElement('small');sm.textContent=r.date;d.append(b,sm);w.append(av,d);
+ const d=document.createElement('div');const b=document.createElement('b');b.textContent=r.name||'শিক্ষার্থী';const sm=document.createElement('small');sm.textContent=r.date;d.append(b);if((r.cls==='dakhil'||r.cls==='alim')&&(r.bat==='27'||r.bat==='28')){const tg=document.createElement('small');tg.className='rvt';tg.textContent=(r.cls==='dakhil'?'\u09a6\u09be\u0996\u09bf\u09b2':'\u0986\u09b2\u09bf\u09ae')+' '+bn(r.bat);tg.style.cssText='display:block;color:var(--primary);font-weight:600';d.append(tg)}d.append(sm);w.append(av,d);
  c.append(st,p,w);
  if(admin){const x=document.createElement('button');x.type='button';x.className='btn o rvdel';x.textContent='🗑 মুছুন';
   x.onclick=()=>{if(confirm((r.name||'এই')+' এর রিভিউ মুছে ফেলবেন?'))db.collection('reviews').doc(r.id).delete().then(()=>{if(rvLive)return;rvAll=rvAll.filter(y=>y.id!==r.id);renderRv();return rvRefresh(true)}).catch(e=>alert('মোছা যায়নি: '+e.code))};c.appendChild(x)}
@@ -1118,7 +1118,7 @@ function rvCard(r,admin){
 let rvDst=null,rvTotal=null,rvAvg=null,rvUnsub=null,rvOwn=null,rvOwnUid=null,rvOwnUnsub=null;
 /* রিভিউয়ের সময়: তারিখ • ১২-ঘণ্টার সময় (AM/PM) */
 const rvDT=d=>{let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;return d.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})+' • '+bn(h)+':'+bn(String(d.getMinutes()).padStart(2,'0'))+' '+ap};
-const rvMap=d=>{const x=d.data({serverTimestamps:'estimate'});return {id:d.id,name:x.name,rating:Math.min(5,Math.max(1,x.rating|0)),text:x.text||'',photo:x.photo||'',date:x.createdAt?rvDT(x.createdAt.toDate()):'',ms:x.createdAt?x.createdAt.toMillis():0}};
+const rvMap=d=>{const x=d.data({serverTimestamps:'estimate'});return {id:d.id,name:x.name,rating:Math.min(5,Math.max(1,x.rating|0)),text:x.text||'',photo:x.photo||'',cls:x.cls||'',bat:x.bat||'',date:x.createdAt?rvDT(x.createdAt.toDate()):'',ms:x.createdAt?x.createdAt.toMillis():0}};
 /* মোট রিভিউ ও গড় রেটিং: সব রিভিউ ডাউনলোড না করে সার্ভার থেকে হিসাব */
 /* প্রতিটি স্টারের সংখ্যা: সার্ভারের count দিয়ে (সব রিভিউ ডাউনলোড না করে) */
 function rvDist(o){const u='https://firestore.googleapis.com/v1/projects/'+o.projectId+'/databases/(default)/documents:runAggregationQuery?key='+o.apiKey;
@@ -1195,7 +1195,7 @@ function startReviews(){
   $('rvb').disabled=true;
   const rr=db.collection('reviews').doc(cu.uid),body={uid:cu.uid,name:(cu.displayName||'শিক্ষার্থী').slice(0,60),rating:rvStars,text:t.slice(0,300),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
   /* ছবিসহ অনুমতি না পেলে ছবি ছাড়াই সেভ */
-  rvThumb().then(ph=>ph?rr.set(Object.assign({photo:ph},body)).catch(e=>{if(e.code!=='permission-denied')throw e;return rr.set(body)}):rr.set(body))
+  rvThumb().then(ph=>{const cb=(ud&&(ud.cls==='dakhil'||ud.cls==='alim')&&(ud.bat==='27'||ud.bat==='28'))?{cls:ud.cls,bat:ud.bat}:{},w=x=>rr.set(Object.assign({},x,body)),pd=e=>{if(e.code!=='permission-denied')throw e};return w(Object.assign(ph?{photo:ph}:{},cb)).catch(e=>{pd(e);return w(ph?{photo:ph}:{}).catch(e2=>{pd(e2);return w({})})})})
   .then(()=>{rvDirty=false;rmsg('ধন্যবাদ! আপনার রিভিউ প্রকাশিত হয়েছে।',true)}).catch(e=>rmsg('সংরক্ষণ হয়নি: '+e.code)).finally(()=>$('rvb').disabled=false)};
  const sb=document.createElement('button');sb.type='button';sb.id='rvsync';sb.className='btn o';sb.textContent='🔄 রিভিউ সারাংশ আপডেট করুন';sb.style.display='none';
   sb.onclick=()=>{sb.disabled=true;rvRefresh(true).then(ok=>{if(ok)alert('আপডেট হয়েছে')}).catch(e=>alert('আপডেট হয়নি: '+(e.code||e))).finally(()=>sb.disabled=false)};
