@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Bangladesh Online Madrasah is a Bengali-language online edtech homepage with course batches, stats, learning paths, student reviews and contact footer. Visitors browse madrasah and general education courses. It uses a green and gold theme with light and dark modes, similar to an online coaching platform.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d1612">
-  <script>(function(){var r=document.documentElement,t="dark";try{if(localStorage.getItem("bom-theme")==="light")t="light"}catch(e){}r.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0d1612":"#0f7a4a")})()</script>
+  <script>(function(){var r=document.documentElement,t="dark",s="";try{s=localStorage.getItem("bom-theme")||"";if(s==="light")t="light"}catch(e){}r.setAttribute("data-theme",t);if(s==="blue")r.setAttribute("data-skin","blue");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#0f7a4a":(s==="blue"?"#0d1016":"#0d1612"))})()</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BOM">
@@ -519,10 +519,16 @@ a.card.batch{display:block;cursor:pointer;color:inherit}
 </style>
 </head>
 <body>
+<div id="tpm" class="tpm" hidden role="dialog" aria-modal="true" aria-label="থিম বেছে নিন"><div class="tpb"><button class="tpx" type="button" aria-label="বন্ধ করুন">✕</button><h3>🎨 থিম বেছে নিন</h3><div class="tpl">
+<button type="button" class="tpo" data-th="dark" aria-pressed="false"><i class="tsw tg"></i><span>সবুজ</span><em>✓</em></button>
+<button type="button" class="tpo" data-th="light" aria-pressed="false"><i class="tsw tl"></i><span>সাদা</span><em>✓</em></button>
+<button type="button" class="tpo" data-th="blue" aria-pressed="false"><i class="tsw tb"></i><span>নীল</span><em>✓</em></button>
+</div></div></div>
+
 <header><div class="wrap nav">
 <a href="#" class="logo"><i class="lg" role="img" aria-label="BOM লোগো"></i>Bangladesh Online Madrasah</a>
 <nav id="nav"><ul>
-<li><a href="#">🏠 হোম</a></li><li><a href="#syllabus" id="navSyl">📋 সিলেবাস</a></li><li><a href="#marks" id="navMarks">📊 মানবন্টন</a></li><li><a href="#missions">🎯 মিশন</a></li><li id="adminLi" style="display:none"><a href="#admin">🛠 অ্যাডমিন</a></li><li id="dashLi" style="display:none"><a href="#dashboard" class="pm">👤 প্রোফাইল</a></li><li><a href="#teachers">👨‍🏫 শিক্ষকবৃন্দ</a></li><li><a href="#">✍️ পরীক্ষা</a></li><li><a href="#">🏆 ফলাফল</a></li><li><a href="#ebook">📖 ই-বুক</a></li><li id="thLi"><div class="thp" role="group" aria-label="থিম"><button type="button" data-th="dark" aria-pressed="true">🌙 সবুজ</button><button type="button" data-th="light" aria-pressed="false">☀️ সাদা</button></div></li><li id="instLi" style="display:none"><a href="#" id="instBtn" class="pm">📲 অ্যাপ ইনস্টল করুন</a></li><li class="mo"><a href="#login">🔑 লগইন / সাইন আপ</a></li>
+<li><a href="#">🏠 হোম</a></li><li><a href="#syllabus" id="navSyl">📋 সিলেবাস</a></li><li><a href="#marks" id="navMarks">📊 মানবন্টন</a></li><li><a href="#missions">🎯 মিশন</a></li><li id="adminLi" style="display:none"><a href="#admin">🛠 অ্যাডমিন</a></li><li id="dashLi" style="display:none"><a href="#dashboard" class="pm">👤 প্রোফাইল</a></li><li><a href="#teachers">👨‍🏫 শিক্ষকবৃন্দ</a></li><li><a href="#">✍️ পরীক্ষা</a></li><li><a href="#">🏆 ফলাফল</a></li><li><a href="#ebook">📖 ই-বুক</a></li><li id="thLi"><a href="#" id="thOpen">🎨 থিম</a></li><li id="instLi" style="display:none"><a href="#" id="instBtn" class="pm">📲 অ্যাপ ইনস্টল করুন</a></li><li class="mo"><a href="#login">🔑 লগইন / সাইন আপ</a></li>
 </ul></nav>
 <a href="#dashboard" class="av" id="hav" style="display:none" aria-label="আমার প্রোফাইল"></a>
 <a href="#login" class="btn hd" id="lb">লগইন</a>
@@ -1261,16 +1267,24 @@ bt.addEventListener('click',e=>{e.preventDefault();document.getElementById('nav'
  else alert('ব্রাউজারের মেনু (⋮) থেকে "অ্যাপ ইনস্টল করুন" বা "হোম স্ক্রিনে যোগ করুন" চাপুন।')})
 }catch(_){}})();
 
-/* ===== থিম: ডার্ক / সাদা (অ্যাকাউন্টে সংরক্ষিত) ===== */
-(function(){const KEY='bom-theme',root=document.documentElement;
-let cur=root.getAttribute('data-theme')==='light'?'light':'dark';
-function paint(t){cur=t;root.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0d1612':'#0f7a4a');document.querySelectorAll('.thp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t?'true':'false'))}
+/* ===== থিম: সবুজ / সাদা / নীল (অ্যাকাউন্টে সংরক্ষিত) ===== */
+(function(){const KEY='bom-theme',root=document.documentElement,OK=['dark','light','blue'];
+const TC={dark:'#0d1612',light:'#0f7a4a',blue:'#0d1016'};
+let cur=root.getAttribute('data-theme')==='light'?'light':(root.getAttribute('data-skin')==='blue'?'blue':'dark');
+function paint(t){if(OK.indexOf(t)<0)t='dark';cur=t;root.setAttribute('data-theme',t==='light'?'light':'dark');
+if(t==='blue')root.setAttribute('data-skin','blue');else root.removeAttribute('data-skin');
+const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',TC[t]);
+document.querySelectorAll('.tpo').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t?'true':'false'))}
 function keep(t){try{localStorage.setItem(KEY,t)}catch(_){}}
 window.bomTheme={was:false,last:undefined,
- acct(t){if(t!==this.last){this.last=t;if(t==='light'||t==='dark'){paint(t);keep(t)}}},
- out(){if(this.was){this.was=false;this.last=undefined;try{localStorage.removeItem(KEY)}catch(_){}paint('dark')}}};
+acct(t){if(t!==this.last){this.last=t;if(OK.indexOf(t)>=0){paint(t);keep(t)}}},
+out(){if(this.was){this.was=false;this.last=undefined;try{localStorage.removeItem(KEY)}catch(_){}paint('dark')}}};
 window.thSave=t=>{try{if(cu&&db)db.collection('users').doc(cu.uid).set({theme:t},{merge:true}).catch(e=>console.warn('থিম অ্যাকাউন্টে সংরক্ষণ হয়নি',e&&e.code))}catch(_){}};
-document.querySelectorAll('.thp button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.th;paint(t);keep(t);window.thSave(t)}));
+const pm=document.getElementById('tpm'),closeM=()=>{pm.hidden=true};
+document.getElementById('thOpen').addEventListener('click',e=>{e.preventDefault();document.getElementById('nav').classList.remove('open');pm.hidden=false});
+pm.addEventListener('click',e=>{if(e.target===pm||e.target.closest('.tpx'))closeM()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+document.querySelectorAll('.tpo').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.th;paint(t);keep(t);window.thSave(t);setTimeout(closeM,200)}));
 paint(cur)})();
 
 /* ===== প্রথমবারের তথ্য (ক্লাস, ব্যাচ, মাদরাসা...) ===== */
@@ -2526,5 +2540,62 @@ load();
 document.querySelectorAll('a.soon').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();document.getElementById('soon-t').textContent=a.querySelector('.tag').textContent;d.showModal()})});
 d.addEventListener('click',function(e){if(e.target===d)d.close()})})();
 </script>
+<style id="themeui">
+.tpm{position:fixed;inset:0;z-index:300;background:#000b;display:flex;align-items:center;justify-content:center;padding:20px}
+.tpm[hidden]{display:none}
+.tpb{position:relative;width:min(380px,100%);background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:20px;padding:22px 18px 18px;box-shadow:0 20px 60px #000a}
+.tpb h3{text-align:center;margin:0 0 16px;font-size:20px;color:var(--text)}
+.tpx{position:absolute;top:10px;right:12px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:6px}
+.tpl{display:grid;gap:10px}
+.tpo{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border:2px solid var(--border);border-radius:14px;background:var(--bg);color:var(--text);font:inherit;font-size:18px;font-weight:700;cursor:pointer;text-align:left}
+.tpo em{margin-left:auto;font-style:normal;color:#e0a526;font-size:20px;opacity:0}
+.tpo[aria-pressed="true"]{border-color:#e0a526}
+.tpo[aria-pressed="true"] em{opacity:1}
+.tsw{width:40px;height:40px;border-radius:50%;border:2px solid #e0a526;flex:none}
+.tsw.tg{background:radial-gradient(circle at 30% 30%,#2fb577,#0d2b20 60%,#06140e)}
+.tsw.tl{background:radial-gradient(circle at 30% 30%,#fff,#dfe8e2);border-color:#c9d3cd}
+.tsw.tb{background:radial-gradient(circle at 30% 30%,#5aa2ff,#1d355f 60%,#060b14)}
+/* ===== নীল থিম (সবুজ রংগুলোকে নীলে বদলে) ===== */
+:root:where([data-skin="blue"]){--bg:#f7f9fa;--text:#141c26;--muted:#5b646e;--primary:#0f367a;--primary-d:#0a265a;--border:#dfe4e8}
+:root[data-theme="dark"]:where([data-skin="blue"]){--bg:#0d1016;--surface:#151a21;--text:#e8ecf1;--muted:#9ba5b0;--primary:#2f62b5;--primary-d:#1f4b8f;--border:#252d36}
+:where(:root[data-skin="blue"]) .rsr{color:#cfdbe8}
+:where(:root[data-skin="blue"]) .rsr em{color:#b9c7d6}
+:where(:root[data-skin="blue"]) [id^="v-admin"] .card{background:radial-gradient(120% 140% at 0% 0%,#1d355f 0%,#0d152b 55%,#060b14 100%)}
+:where(:root[data-skin="blue"]) [id^="v-admin"] .card p{color:#cfdbe8}
+:where(:root[data-skin="blue"]) [id^="v-admin"] .sg li{background:radial-gradient(120% 160% at 0% 0%,#1d355f 0%,#0d152b 55%,#060b14 100%)}
+:where(:root[data-skin="blue"]) .acn.full{background:#2f62b533;color:#7ba5e0}
+:where(:root[data-skin="blue"]) .phd{background:linear-gradient(135deg,#0a265a,#0f367a 55%,#c98a0a)}
+:where(:root[data-skin="blue"]) .dpf{background:linear-gradient(135deg,#0a265a,#0f367a)}
+:where(:root[data-skin="blue"]) body.prem .dpf{background:linear-gradient(120deg,#0a265a 0%,#0f367a 28%,#1f52a2 50%,#0f367a 72%,#0a265a 100%)}
+:where(:root[data-skin="blue"]) .cdc{background:radial-gradient(120% 140% at 0% 0%,#1d355f 0%,#0d152b 55%,#060b14 100%)}
+:where(:root[data-skin="blue"]) .cdu small{color:#cfdbe8}
+:where(:root[data-skin="blue"]) #paths .card,:where(:root[data-skin="blue"]) #rsw .card,:where(:root[data-skin="blue"]) #rvh .card,:where(:root[data-skin="blue"]) #rva .card,:where(:root[data-skin="blue"]) #tview .card,:where(:root[data-skin="blue"]) #batches .card,:where(:root[data-skin="blue"]) #dview .card,:where(:root[data-skin="blue"]) #aview .card,:where(:root[data-skin="blue"]) #v-dakhil-27 .card,:where(:root[data-skin="blue"]) #v-dakhil-28 .card,:where(:root[data-skin="blue"]) #v-alim-27 .card,:where(:root[data-skin="blue"]) #v-alim-28 .card,:where(:root[data-skin="blue"]) #sview .card,:where(:root[data-skin="blue"]) #v-marks .card,:where(:root[data-skin="blue"]) :is(#v-dakhil-notes,#v-alim-notes) .card,:where(:root[data-skin="blue"]) :is(#v-dakhil-classes,#v-alim-classes) .card,:where(:root[data-skin="blue"]) #v-alim-notes .card,:where(:root[data-skin="blue"]) #v-dakhil-marks .card,:where(:root[data-skin="blue"]) #v-alim-marks .card,:where(:root[data-skin="blue"]) #v-alim-syllabus .card,:where(:root[data-skin="blue"]) #v-bangla-1-notes .card,:where(:root[data-skin="blue"]) #v-premium .card{background:radial-gradient(120% 140% at 0% 0%,#1d355f 0%,#0d152b 55%,#060b14 100%)}
+:where(:root[data-skin="blue"]) #paths .card p,:where(:root[data-skin="blue"]) #rsw .card p,:where(:root[data-skin="blue"]) #rvh .card p,:where(:root[data-skin="blue"]) #rva .card p,:where(:root[data-skin="blue"]) #tview .card p,:where(:root[data-skin="blue"]) #batches .card p,:where(:root[data-skin="blue"]) #dview .card p,:where(:root[data-skin="blue"]) #aview .card p,:where(:root[data-skin="blue"]) #v-dakhil-27 .card p,:where(:root[data-skin="blue"]) #v-dakhil-28 .card p,:where(:root[data-skin="blue"]) #v-alim-27 .card p,:where(:root[data-skin="blue"]) #v-alim-28 .card p,:where(:root[data-skin="blue"]) #sview .card p,:where(:root[data-skin="blue"]) #v-marks .card p,:where(:root[data-skin="blue"]) :is(#v-dakhil-notes,#v-alim-notes) .card p,:where(:root[data-skin="blue"]) :is(#v-dakhil-classes,#v-alim-classes) .card p,:where(:root[data-skin="blue"]) #v-alim-notes .card p,:where(:root[data-skin="blue"]) #v-dakhil-marks .card p,:where(:root[data-skin="blue"]) #v-alim-marks .card p,:where(:root[data-skin="blue"]) #v-alim-syllabus .card p,:where(:root[data-skin="blue"]) #v-bangla-1-notes .card p,:where(:root[data-skin="blue"]) #v-premium .card p{color:#cfdbe8}
+:where(:root[data-skin="blue"]) #paths .card small,:where(:root[data-skin="blue"]) #rsw .card small,:where(:root[data-skin="blue"]) #rvh .card small,:where(:root[data-skin="blue"]) #rva .card small,:where(:root[data-skin="blue"]) #tview .card small,:where(:root[data-skin="blue"]) #batches .card small,:where(:root[data-skin="blue"]) #dview .card small,:where(:root[data-skin="blue"]) #aview .card small,:where(:root[data-skin="blue"]) #v-dakhil-27 .card small,:where(:root[data-skin="blue"]) #v-dakhil-28 .card small,:where(:root[data-skin="blue"]) #v-alim-27 .card small,:where(:root[data-skin="blue"]) #v-alim-28 .card small,:where(:root[data-skin="blue"]) #sview .card small,:where(:root[data-skin="blue"]) #v-marks .card small,:where(:root[data-skin="blue"]) :is(#v-dakhil-notes,#v-alim-notes) .card small,:where(:root[data-skin="blue"]) :is(#v-dakhil-classes,#v-alim-classes) .card small,:where(:root[data-skin="blue"]) #v-alim-notes .card small,:where(:root[data-skin="blue"]) #v-dakhil-marks .card small,:where(:root[data-skin="blue"]) #v-alim-marks .card small,:where(:root[data-skin="blue"]) #v-alim-syllabus .card small,:where(:root[data-skin="blue"]) #v-bangla-1-notes .card small,:where(:root[data-skin="blue"]) #v-premium .card small{color:#b9c7d6}
+:where(:root[data-skin="blue"]) #paths .card .rv small,:where(:root[data-skin="blue"]) #rsw .card .rv small,:where(:root[data-skin="blue"]) #rvh .card .rv small,:where(:root[data-skin="blue"]) #rva .card .rv small,:where(:root[data-skin="blue"]) #tview .card .rv small,:where(:root[data-skin="blue"]) #batches .card .rv small,:where(:root[data-skin="blue"]) #dview .card .rv small,:where(:root[data-skin="blue"]) #aview .card .rv small,:where(:root[data-skin="blue"]) #v-dakhil-27 .card .rv small,:where(:root[data-skin="blue"]) #v-dakhil-28 .card .rv small,:where(:root[data-skin="blue"]) #v-alim-27 .card .rv small,:where(:root[data-skin="blue"]) #v-alim-28 .card .rv small,:where(:root[data-skin="blue"]) #sview .card .rv small,:where(:root[data-skin="blue"]) #v-marks .card .rv small,:where(:root[data-skin="blue"]) :is(#v-dakhil-notes,#v-alim-notes) .card .rv small,:where(:root[data-skin="blue"]) :is(#v-dakhil-classes,#v-alim-classes) .card .rv small,:where(:root[data-skin="blue"]) #v-alim-notes .card .rv small,:where(:root[data-skin="blue"]) #v-dakhil-marks .card .rv small,:where(:root[data-skin="blue"]) #v-alim-marks .card .rv small,:where(:root[data-skin="blue"]) #v-alim-syllabus .card .rv small,:where(:root[data-skin="blue"]) #v-bangla-1-notes .card .rv small,:where(:root[data-skin="blue"]) #v-premium .card .rv small{color:#b9c7d6}
+:where(:root[data-skin="blue"]) #rsw .card p,:where(:root[data-skin="blue"]) #rvh .card p,:where(:root[data-skin="blue"]) #rva .card p{color:#e9eef4!important}
+:where(:root[data-skin="blue"]) #sview .sg li,:where(:root[data-skin="blue"]) #yview .sg li,:where(:root[data-skin="blue"]) :is(#v-dakhil-notes,#v-alim-notes) .sg li,:where(:root[data-skin="blue"]) :is(#v-dakhil-classes,#v-alim-classes) .sg li,:where(:root[data-skin="blue"]) #v-alim-notes .sg li,:where(:root[data-skin="blue"]) #v-dakhil-marks .sg li,:where(:root[data-skin="blue"]) #v-alim-marks .sg li,:where(:root[data-skin="blue"]) #v-alim-syllabus .sg li,:where(:root[data-skin="blue"]) #sview .sg .pl,:where(:root[data-skin="blue"]) #yview .sg .pl,:where(:root[data-skin="blue"]) :is(#v-dakhil-notes,#v-alim-notes) .sg .pl,:where(:root[data-skin="blue"]) :is(#v-dakhil-classes,#v-alim-classes) .sg .pl,:where(:root[data-skin="blue"]) #v-alim-notes .sg .pl,:where(:root[data-skin="blue"]) #v-dakhil-marks .sg .pl,:where(:root[data-skin="blue"]) #v-alim-marks .sg .pl,:where(:root[data-skin="blue"]) #v-alim-syllabus .sg .pl,:where(:root[data-skin="blue"]) #sview .sg details,:where(:root[data-skin="blue"]) #yview .sg details,:where(:root[data-skin="blue"]) :is(#v-dakhil-notes,#v-alim-notes) .sg details,:where(:root[data-skin="blue"]) :is(#v-dakhil-classes,#v-alim-classes) .sg details,:where(:root[data-skin="blue"]) #v-alim-notes .sg details,:where(:root[data-skin="blue"]) #v-dakhil-marks .sg details,:where(:root[data-skin="blue"]) #v-alim-marks .sg details,:where(:root[data-skin="blue"]) #v-alim-syllabus .sg details{background:radial-gradient(120% 160% at 0% 0%,#1d355f 0%,#0d152b 55%,#060b14 100%)}
+:where(:root[data-skin="blue"]) #sview .sg details p,:where(:root[data-skin="blue"]) #yview .sg details p,:where(:root[data-skin="blue"]) :is(#v-dakhil-notes,#v-alim-notes) .sg details p,:where(:root[data-skin="blue"]) :is(#v-dakhil-classes,#v-alim-classes) .sg details p,:where(:root[data-skin="blue"]) #v-alim-notes .sg details p,:where(:root[data-skin="blue"]) #v-dakhil-marks .sg details p,:where(:root[data-skin="blue"]) #v-alim-marks .sg details p,:where(:root[data-skin="blue"]) #v-alim-syllabus .sg details p{color:#cfdbe8}
+:where(:root[data-skin="blue"]) #v-premium .pr s{color:#b9c7d6}
+:where(:root[data-skin="blue"]) #v-premium .st{background:radial-gradient(120% 160% at 0% 0%,#1d355f 0%,#0d152b 55%,#060b14 100%)}
+:where(:root[data-skin="blue"]) #v-premium .st p{color:#cfdbe8!important}
+@keyframes glowb__b{0%,100%{box-shadow:0 0 0 0 #2f62b555}50%{box-shadow:0 0 20px 4px #2f62b5aa}}
+:where(:root[data-skin="blue"]) #v-premium .phd{background:linear-gradient(120deg,#0a265a,#0f367a,#c98a0a,#0f367a,#0a265a)}
+:where(:root[data-skin="blue"]) #v-premium .pr s{-webkit-text-fill-color:#b9c7d6;color:#b9c7d6}
+:where(:root[data-skin="blue"]) #v-premium .pc .btn{animation:glowb__b 2.2s ease-in-out infinite}
+:where(:root[data-skin="blue"]) .tmi{background:radial-gradient(120% 160% at 0% 0%,#1d355f 0%,#0d152b 55%,#060b14 100%)}
+:where(:root[data-skin="blue"]) .tmi small{color:#b9c7d6}
+:where(:root[data-skin="blue"]) .card.tc.fd{background:radial-gradient(120% 140% at 50% 0%,#1d355f 0%,#0d152b 55%,#060b14 100%)}
+:where(:root[data-skin="blue"]) .card.tc.fd .tp img{border:5px solid #0d152b}
+:where(:root[data-skin="blue"]) .card.tc.fd p{color:#d5e1ea!important}
+:where(:root[data-skin="blue"]) [id^="v-dc-"] .card,:where(:root[data-skin="blue"]) #v-alim-classes .card{background:radial-gradient(120% 140% at 0% 0%,#1d355f 0%,#0d152b 55%,#060b14 100%)}
+:where(:root[data-skin="blue"]) [id^="v-dc-"] .card p,:where(:root[data-skin="blue"]) #v-alim-classes .card p{color:#cfdbe8}
+:where(:root[data-skin="blue"]) .hlp{background:linear-gradient(135deg,#143899,#0a265a)}
+:root[data-theme="dark"]:where([data-skin="blue"]) :is(.sg>ul>li,.sg>details,.sg .pl,.hk details,.az li,.uacc,.ab,.nrow,#v-missions .mp-it):not(#z#z){background:linear-gradient(100deg,transparent 40%,#ffffff1c 50%,transparent 60%) padding-box,radial-gradient(120% 160% at 0% 0%,#1d355f 0%,#0d152b 55%,#060b14 100%) padding-box,conic-gradient(from var(--ga),#9a6b12,#e0a526,#fff0b0,#e0a526,#9a6b12,#e0a526,#fff0b0,#e0a526,#9a6b12) border-box!important}
+:root[data-theme="dark"]:where([data-skin="blue"]) :is(.card,.cdc,.tmi):not(#z#z){background:radial-gradient(120% 160% at 0% 0%,#1d355f 0%,#0d152b 55%,#060b14 100%)!important}
+:root:where([data-skin="blue"]):root:root [id^="v-admin"] .ab:not(#z#z#z#z){background:radial-gradient(120% 160% at 0% 0%,#1d355f 0%,#0d152b 55%,#060b14 100%)!important}
+:where(:root[data-skin="blue"]) #v-login .tabs button.on{background:linear-gradient(135deg,#2f62b8,#173670)!important}
+:root[data-theme="dark"]:where([data-skin="blue"]){--primary:#5b9bf0;--primary-d:#3a78d0}
+</style>
 </body>
 </html>
