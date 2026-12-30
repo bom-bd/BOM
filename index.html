@@ -2598,5 +2598,11 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()})})();
 :where(:root[data-skin="blue"]) #v-login .tabs button.on{background:linear-gradient(135deg,#2f62b8,#173670)!important}
 :root[data-theme="dark"]:where([data-skin="blue"]){--primary:#5b9bf0;--primary-d:#3a78d0}
 </style>
+<style>
+/* বাক্সের সাদা ঝলক আটকে যাওয়া ঠিক করা */
+@property --sx{syntax:'<percentage>';inherits:false;initial-value:150%}
+@keyframes bsx{0%,55%{--sx:150%}100%{--sx:-50%}}
+:root:root:root #yview li:not(#z#z#z#z#z#z#z#z),:root:root:root #v-alim-syllabus li:not(#z#z#z#z#z#z#z#z),:root:root:root #v-alim-marks li:not(#z#z#z#z#z#z#z#z),:root:root:root :is(#v-dakhil-notes,#v-alim-notes) li:not(#z#z#z#z#z#z#z#z),:root:root:root #v-alim-notes li:not(#z#z#z#z#z#z#z#z),:root:root:root #v-dakhil-marks .sg > details:not(#z#z#z#z#z#z#z#z),:root:root:root :is(#v-admin-classes,#v-admin-alim-classes) li:not(#z#z#z#z#z#z#z#z),:root:root:root :is(#v-admin-notes,#v-admin-alim-notes) li:not(#z#z#z#z#z#z#z#z),:root:root:root .uacc:not(#z#z#z#z#z#z#z#z),:root[data-theme="dark"] :is(.sg>ul>li,.sg>details,.sg .pl,.hk details,.az li,.uacc,.ab,.nrow,#v-missions .mp-it):not(#z#z):not(#z#z#z#z#z#z#z#z),:root:not([data-theme="light"]) :is(.sg>ul>li,.sg>details,.sg .pl,.hk details,.az li,.uacc,.ab,.nrow,#v-missions .mp-it):not(#z#z):not(#z#z#z#z#z#z#z#z){background-size:250% 100%,auto,auto!important;background-position:var(--sx) 0,0 0,0 0!important;background-repeat:no-repeat!important;animation:gspin 4s linear infinite,bsx 6s ease-in-out infinite!important}
+</style>
 </body>
 </html>
